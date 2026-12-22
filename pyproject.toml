@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "othello-arena"
+version = "0.1.0"
+description = "Game master for comparing LLM-written Othello players"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn", "httpx", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+arena = "gamemaster.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gamemaster*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

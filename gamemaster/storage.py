@@ -63,8 +63,11 @@ class Storage:
     def __init__(self, root: str | Path = "data"):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(self.root / "arena.db")
+        # Shared by the tournament runner and the viewer API (possibly in another
+        # process): WAL lets readers proceed while games are being written.
+        self.db = sqlite3.connect(self.root / "arena.db", check_same_thread=False, timeout=30)
         self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript(SCHEMA)
 
     def close(self) -> None:

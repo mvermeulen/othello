@@ -25,6 +25,7 @@
 | D14 | **Fresh containers for every game (made during phase 3):** each game starts new containers for both players and removes them afterwards, which takes about 0.5 s per container. Games are therefore fully isolated: a crash or leak can't carry into another game, and parallel games never share one container's CPU quota. Containers run on the internal Docker network `othello-players`, which has no route out; the game master reaches each container by its IP. Limits: 1 CPU, 512 MB of memory, 64 processes, read-only root filesystem, all capabilities dropped, uid 65534. The base image `othello-player-python:1` is pinned by digest, and its ID is recorded with each tournament. |
 | D15 | **Openings v1 (made during phase 3):** `openings/generate.py` enumerates every 4-ply line, removes positions that are the same up to the 8 board symmetries (60 remain), scores each with a depth-6 alpha-beta search, and keeps the 8 closest to even (scores from −2 to +2). |
 | D16 | **Resumable tournaments (made during phase 3):** game IDs are deterministic (`<tournament>.<track>.<opening>.<black>.vs.<white>`). Re-running a config skips finished games, and adding players later plays only the new pairings. Changing `time_per_move_ms`, the openings version or the retry policy is refused unless `--fresh` is given. Baselines run in a shared process pool, so they don't compete with the game master for the GIL. |
+| D17 | **Viewer (made during phase 4):** a static single-page app (plain HTML, CSS and JS, no build step) served by FastAPI. It has three pages: an overview (live games and tournaments), a tournament page (leaderboard per track, model best/median, cross-table, filterable games list) and a game page (SVG board with highlighted flips and last move, replay controls, keyboard shortcuts, move list with timings, forfeit details, player `debug` output). Live viewing needs the tournament and the viewer in one process (`arena tournament run --serve`), because the event bus is in-memory. `arena serve` shows stored results, including those of a tournament running in another process (SQLite WAL). `--watch-delay-ms` paces games for watching; the delay comes after a move has been timed, so it never counts against a player. Untrusted text, such as player responses in forfeit details, is always HTML-escaped. |
 
 ---
 
@@ -322,7 +323,7 @@ othello/
 | ✅ **1. Core** | Rules engine with tests, baseline players, a match runner using in-process players, and a CLI that prints the result of one game. |
 | ✅ **2. Protocol** | HTTP player adapter, the Player Protocol v1 spec document, a Python reference player template, and the conformance suite. |
 | ✅ **3. Tournament** | Scheduler, opening sets, storage, ratings, and the Docker-based player launcher. |
-| **4. Viewer** | REST and WebSocket API, a live web viewer, replay and the leaderboard. |
+| ✅ **4. Viewer** | REST and WebSocket API, a live web viewer, replay and the leaderboard. |
 | **5. Generation harness** | opencode + Ollama runner, workspace templates, metrics capture, and the first multi-model run. |
 | **Optional** | "Direct play" track (the LLM picks each move through an adapter that prompts it); an "assisted" track (`legal_moves` provided); repeated generations per model to measure variance. |
 

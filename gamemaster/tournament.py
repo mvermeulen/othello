@@ -253,8 +253,30 @@ def _forfeit_record(game: ScheduledGame, config: TournamentConfig, loser_color: 
 Progress = Callable[[str], None]
 
 
+def _tagged(game: ScheduledGame, config: TournamentConfig, on_event: EventCallback | None,
+            watch_delay_ms: int) -> EventCallback | None:
+    """Add tournament/track/opening to every event; optionally pace moves for viewers.
+
+    The delay happens after a move has been timed, so it never counts against a player.
+    """
+    if on_event is None and not watch_delay_ms:
+        return None
+    tags = {"tournament_id": config.id, "track": game.track, "opening_id": game.opening.id}
+
+    async def handler(event: dict[str, Any]) -> None:
+        if on_event is not None:
+            r = on_event({**event, **tags})
+            if asyncio.iscoroutine(r):
+                await r
+        if watch_delay_ms and event.get("type") == "move":
+            await asyncio.sleep(watch_delay_ms / 1000)
+
+    return handler
+
+
 async def _play_one(game: ScheduledGame, config: TournamentConfig,
-                    on_event: EventCallback | None) -> GameRecord:
+                    on_event: EventCallback | None, watch_delay_ms: int = 0) -> GameRecord:
+    on_event = _tagged(game, config, on_event, watch_delay_ms)
     black, white = game.black.make(), game.white.make()
     started: list[Player] = []
     try:
@@ -300,7 +322,8 @@ async def gate_players(config: TournamentConfig, storage: Storage, progress: Pro
 
 async def run_tournament(config: TournamentConfig, storage: Storage, *, fresh: bool = False,
                          progress: Progress = print, on_event: EventCallback | None = None,
-                         on_game: Callable[[GameRecord], Awaitable[None] | None] | None = None) -> dict[str, Any]:
+                         on_game: Callable[[GameRecord], Awaitable[None] | None] | None = None,
+                         watch_delay_ms: int = 0) -> dict[str, Any]:
     existing = storage.get_tournament(config.id)
     if existing and fresh:
         storage.delete_tournament(config.id)
@@ -343,7 +366,7 @@ async def run_tournament(config: TournamentConfig, storage: Storage, *, fresh: b
 
         async def worker(game: ScheduledGame) -> None:
             async with sem:
-                record = await _play_one(game, config, on_event)
+                record = await _play_one(game, config, on_event, watch_delay_ms)
                 storage.save_game(config.id, game.opening.id, record)
                 counter["n"] += 1
                 inf = f"  [{record.termination} by {record.infraction['player']}]" if record.infraction else ""

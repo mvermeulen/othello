@@ -128,7 +128,9 @@ async def play_game(
         time_per_move_ms=config.time_per_move_ms,
     )
     await _emit(on_event, {"type": "game_start", "game_id": record.game_id, "black": black.name,
-                           "white": white.name, "board": position.to_rows(), "to_move": position.to_move})
+                           "white": white.name, "board": position.to_rows(), "to_move": position.to_move,
+                           "opening": list(history), "track": record.track,
+                           "time_per_move_ms": config.time_per_move_ms})
 
     loser: str | None = None
     while not position.is_game_over():

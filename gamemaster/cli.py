@@ -4,9 +4,12 @@ Commands:
   arena players                         list the built-in baseline players
   arena play BLACK WHITE [options]      play one game and print the result
   arena conformance PLAYER [--json]     run the conformance suite against a player
-  arena tournament run CONFIG [--fresh] run (or resume) a tournament from a YAML config
+  arena tournament run CONFIG [--fresh] [--serve]
+                                        run (or resume) a tournament from a YAML config,
+                                        optionally with the live web viewer
   arena tournament list                 list stored tournaments
   arena tournament standings ID         standings, ratings and cross-table
+  arena serve [--port 8000]             web viewer for stored results
   arena docker cleanup                  remove leftover player containers
 
 PLAYER / BLACK / WHITE may be a baseline name, an http:// URL of a running
@@ -96,12 +99,61 @@ def _cmd_tournament_run(args: argparse.Namespace) -> int:
     config = load_config(args.config)
     storage = Storage(args.data)
     try:
-        asyncio.run(run_tournament(config, storage, fresh=args.fresh))
+        if args.serve:
+            asyncio.run(_run_with_viewer(config, storage, args))
+        else:
+            asyncio.run(run_tournament(config, storage, fresh=args.fresh,
+                                       watch_delay_ms=args.watch_delay_ms))
     except KeyboardInterrupt:
         print("interrupted; run the same command again to resume", file=sys.stderr)
         return 130
     print()
     _print_standings(storage, config.id)
+    return 0
+
+
+async def _run_with_viewer(config, storage, args) -> None:
+    """Run a tournament and the viewer in one event loop, so games can be watched live."""
+    import uvicorn
+
+    from .api.bus import EventBus
+    from .api.server import create_app
+    from .tournament import run_tournament
+
+    bus = EventBus()
+    server = uvicorn.Server(uvicorn.Config(create_app(storage, bus), host=args.host, port=args.port,
+                                           log_level="warning", timeout_graceful_shutdown=3))
+    server_task = asyncio.create_task(server.serve())
+    await asyncio.sleep(0.5)
+    if server_task.done():
+        server_task.result()  # surface startup errors (e.g. port in use)
+    print(f"viewer: http://{args.host}:{args.port}/#/t/{config.id}")
+    tournament_task = asyncio.create_task(
+        run_tournament(config, storage, fresh=args.fresh, on_event=bus.publish,
+                       watch_delay_ms=args.watch_delay_ms))
+    done, _ = await asyncio.wait({server_task, tournament_task}, return_when=asyncio.FIRST_COMPLETED)
+    if tournament_task in done:
+        tournament_task.result()
+        print(f"tournament finished; viewer still running at http://{args.host}:{args.port}/ (Ctrl-C to quit)")
+        await server_task
+    else:  # the server stopped (Ctrl-C): stop the tournament too
+        tournament_task.cancel()
+        try:
+            await tournament_task
+        except asyncio.CancelledError:
+            pass
+        raise KeyboardInterrupt
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from .api.server import create_app
+    from .storage import Storage
+
+    print(f"viewer: http://{args.host}:{args.port}/")
+    uvicorn.run(create_app(Storage(args.data)), host=args.host, port=args.port, log_level="warning",
+                timeout_graceful_shutdown=3)
     return 0
 
 
@@ -117,43 +169,40 @@ def _cmd_tournament_list(args: argparse.Namespace) -> int:
 
 
 def _print_standings(storage, tournament_id: str) -> None:
-    from .ratings import cross_table, group_summary, standings
+    from .report import standings_report
 
-    t = storage.get_tournament(tournament_id)
-    if t is None:
-        raise ValueError(f"no tournament {tournament_id!r}")
-    players = storage.players(tournament_id)
-    groups = {p["name"]: p["model_group"] for p in players}
-    anchor = t["config"].get("anchor", "random")
-    ineligible = [p["name"] for p in players if not p["eligible"]]
-    print(f"Tournament {tournament_id} ({t['status']})")
+    try:
+        rep = standings_report(storage, tournament_id)
+    except KeyError:
+        raise ValueError(f"no tournament {tournament_id!r}") from None
+    anchor = rep["anchor"]
+    print(f"Tournament {tournament_id} ({rep['tournament']['status']})")
+    ineligible = [p["name"] for p in rep["players"] if not p["eligible"]]
     if ineligible:
         print(f"Failed conformance (not playing): {', '.join(ineligible)}")
-    for track in storage.tracks(tournament_id):
-        games = storage.games(tournament_id, track)
-        table = standings(games, groups, anchor=anchor)
-        print(f"\nTrack: {track}   ({len(games)} games; rating = Bradley-Terry on the Elo scale, {anchor} = 0)")
-        width = max(len(s.player) for s in table)
+    for tr in rep["tracks"]:
+        table = tr["standings"]
+        print(f"\nTrack: {tr['track']}   ({tr['games']} games; rating = Bradley-Terry on the Elo scale, {anchor} = 0)")
+        width = max(len(s["player"]) for s in table)
         print(f"  {'#':>2}  {'player':<{width}}  {'rating':>7}  {'games':>5}  {'W-D-L':>11}  {'pts':>6}  "
               f"{'discs':>6}  infractions")
         for i, s in enumerate(table, 1):
-            inf = ", ".join(f"{k}={v}" for k, v in sorted(s.infractions.items())) or "-"
-            rating = f"{s.rating:7.0f}" if s.rating is not None else "      -"
-            print(f"  {i:>2}  {s.player:<{width}}  {rating}  {s.games:>5}  "
-                  f"{f'{s.wins}-{s.draws}-{s.losses}':>11}  {s.points:>6.1f}  {s.avg_disc_diff:>+6.1f}  {inf}")
-        summary = group_summary(table)
-        if summary:
+            inf = ", ".join(f"{k}={v}" for k, v in sorted(s["infractions"].items())) or "-"
+            rating = f"{s['rating']:7.0f}" if s["rating"] is not None else "      -"
+            wdl = f"{s['wins']}-{s['draws']}-{s['losses']}"
+            print(f"  {i:>2}  {s['player']:<{width}}  {rating}  {s['games']:>5}  "
+                  f"{wdl:>11}  {s['points']:>6.1f}  {s['avg_disc_diff']:>+6.1f}  {inf}")
+        if tr["groups"]:
             print("\n  by model group (best / median rating):")
-            for g in summary:
+            for g in tr["groups"]:
                 print(f"    {g['group']:<24} players={g['players']}  best={g['best_rating']} ({g['best']})  "
                       f"median={g['median_rating']}")
-        order = [s.player for s in table]
+        order, cells = tr["cross_table"]["players"], tr["cross_table"]["cells"]
         if len(order) <= 16:
             print("\n  cross-table (row vs column, W-D-L):")
-            cells = cross_table(games, order)
             cw = max([7] + [len(c) for row in cells for c in row])
             print("  " + " " * (width + 2) + "".join(f"{i + 1:>{cw + 1}}" for i in range(len(order))))
-            for i, (name, row) in enumerate(zip(order, cells), 1):
+            for name, row in zip(order, cells):
                 print(f"  {name:<{width}}  " + "".join(f"{c:>{cw + 1}}" for c in row))
 
 
@@ -203,6 +252,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("config")
     p.add_argument("--fresh", action="store_true", help="discard stored results for this tournament first")
     p.add_argument("--data", default="data", help="data directory (default: data)")
+    p.add_argument("--serve", action="store_true", help="serve the live web viewer while the tournament runs")
+    p.add_argument("--host", default="127.0.0.1", help="viewer host (default 127.0.0.1)")
+    p.add_argument("--port", type=int, default=8000, help="viewer port (default 8000)")
+    p.add_argument("--watch-delay-ms", type=int, default=0,
+                   help="pause after each move so games can be followed (not counted against players)")
     p.set_defaults(func=_cmd_tournament_run)
     p = tsub.add_parser("list", help="list stored tournaments")
     p.add_argument("--data", default="data")
@@ -211,6 +265,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.add_argument("--data", default="data")
     p.set_defaults(func=_cmd_tournament_standings)
+
+    p = sub.add_parser("serve", help="serve the web viewer for stored results")
+    p.add_argument("--data", default="data")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(func=_cmd_serve)
 
     d = sub.add_parser("docker", help="Docker helpers")
     dsub = d.add_subparsers(dest="docker_command", required=True)

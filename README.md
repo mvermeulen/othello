@@ -25,6 +25,8 @@ is built automatically on first use from `docker/player-base/`.
 .venv/bin/arena tournament run configs/smoke.yaml         # small tournament (Docker), resumable
 .venv/bin/arena tournament standings smoke               # standings, ratings, cross-table
 .venv/bin/arena tournament list
+.venv/bin/arena serve                                    # web viewer for stored results: http://127.0.0.1:8000/
+.venv/bin/arena tournament run configs/smoke.yaml --fresh --serve --watch-delay-ms 200   # watch games live
 .venv/bin/pytest                                         # run the tests
 ```
 
@@ -50,5 +52,7 @@ Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting
 | `openings/` | Versioned opening set and its generator |
 | `configs/` | Tournament configs (`smoke.yaml`, `tournament.example.yaml`) |
 | `docker/player-base/` | Shared player runtime image (Python 3.12, pinned digest) |
+| `gamemaster/api/` | FastAPI server (REST and WebSockets) and the live event bus |
+| `gamemaster/viewer/` | Web viewer (static HTML/CSS/JS) |
 | `gamemaster/cli.py` | The `arena` command |
 | `tests/` | Engine (perft and a cross-check against a naive reference), match runner, baselines, HTTP players, conformance |

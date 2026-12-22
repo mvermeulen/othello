@@ -15,7 +15,7 @@ name: llm-v1
 tracks: [main]                 # D1: players must implement the rules (no legal_moves)
 time_per_move_ms: 5000         # D5
 openings: openings/v1.json     # D10: standard start + 8 balanced openings, both colours
-concurrency: 6                 # 6 games x 2 containers x 1 CPU = 12 of 16 cores; leaves headroom
+concurrency: 4                 # one game per full-speed physical core on this machine (DESIGN.md D22)
 launcher: docker               # D3/D14: fresh locked-down container per player per game
 require_conformance: true      # players that fail the full conformance suite are recorded, not played
 anchor: random                 # rating scale: random = 0

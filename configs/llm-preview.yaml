@@ -14,7 +14,7 @@ tracks: [main]
 time_per_move_ms: 5000
 openings: openings/v1.json
 opening_ids: [standard]
-concurrency: 6
+concurrency: 4                 # one game per full-speed physical core on this machine (DESIGN.md D22)
 launcher: docker
 require_conformance: true
 anchor: random

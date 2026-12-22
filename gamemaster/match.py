@@ -17,7 +17,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Awaitable, Callable
 
 from .engine import BLACK, PASS, WHITE, IllegalMove, Position, opponent, parse_square, square_name
-from .players.base import Player
+from .players.base import MalformedResponse, Player
 
 PROTOCOL_VERSION = 1
 
@@ -200,15 +200,17 @@ async def _request_move(player: Player, request: dict[str, Any], position: Posit
     for attempt in range(attempts):
         start = time.perf_counter()
         try:
-            raw = await asyncio.wait_for(player.move(request), timeout=config.time_per_move_ms / 1000)
-        except asyncio.TimeoutError:
-            raise _Forfeit(TIMEOUT, f"no move within {config.time_per_move_ms} ms") from None
-        except IllegalMove as e:
-            raise _Forfeit(ILLEGAL_MOVE, str(e)) from None
-        except Exception as e:  # player crashed, connection refused, ...
-            raise _Forfeit(CRASH, f"{type(e).__name__}: {e}") from None
-        elapsed_ms = int((time.perf_counter() - start) * 1000)
-        try:
+            try:
+                raw = await asyncio.wait_for(player.move(request), timeout=config.time_per_move_ms / 1000)
+            except asyncio.TimeoutError:
+                raise _Forfeit(TIMEOUT, f"no move within {config.time_per_move_ms} ms") from None
+            except MalformedResponse as e:
+                raise _Forfeit(MALFORMED, str(e), e.raw) from None
+            except IllegalMove as e:
+                raise _Forfeit(ILLEGAL_MOVE, str(e)) from None
+            except Exception as e:  # player crashed, connection refused, ...
+                raise _Forfeit(CRASH, f"{type(e).__name__}: {e}") from None
+            elapsed_ms = int((time.perf_counter() - start) * 1000)
             index, debug = _parse_response(raw, position)
             return index, debug, elapsed_ms
         except _Forfeit as f:

@@ -15,6 +15,15 @@ from typing import Any
 from ..engine import Position
 
 
+class MalformedResponse(Exception):
+    """The player answered, but not with a usable response (HTTP error status,
+    non-JSON body, ...). The match runner retries once, then forfeits (D7)."""
+
+    def __init__(self, detail: str, raw: Any = None):
+        super().__init__(detail)
+        self.raw = raw
+
+
 class Player(abc.ABC):
     """Anything that can answer ``POST /move``."""
 

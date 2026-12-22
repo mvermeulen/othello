@@ -19,6 +19,9 @@
 | D8 | **Models are config-driven:** the initial set is `qwen2.5-coder` (7B), `qwen3.5:9b` and `gemma4:12b`. Models are listed in `configs/models.yaml`, not in code (see §8.1), so other machines can run different models. |
 | D9 | **Generation budget:** **60 minutes of wall-clock time** per opencode run (`generation_timeout_min` in the config). With 3 models × 3 players, a full generation pass is about 9 hours, so it runs overnight. |
 | D10 | **Openings:** the standard start plus **8 balanced openings**, each played with both colours, so every pair plays 18 games. That is about 1,400 games per track with 13 players. The set is versioned in `openings/v1.json`. |
+| D11 | **Player packaging (made during phase 2):** a player is **one file, `player.py`, using the Python 3.12 standard library only**. There is no `requirements.txt` and no allow-list. Players start from `templates/python-player/player.py`, which already handles the HTTP side. This keeps the Docker image identical for every player and the comparison about code alone. |
+| D12 | **Local launcher (made during phase 2):** before Docker is in place, `SubprocessPlayer` runs `player.py` as a local process on a free port. Docker becomes the tournament launcher in phase 3; the subprocess launcher stays for conformance self-tests and development. |
+| D13 | **Conformance set:** `conformance/positions-v1.json` holds 77 positions, generated deterministically by `conformance/generate.py`. It includes handcrafted trap positions for the usual rules bugs: row wrap-around in a flat array, Python negative indexes, lines with no anchor, and lines broken by a gap. |
 
 ---
 
@@ -230,8 +233,8 @@ A terminal viewer (ASCII board) is a cheap extra for headless runs.
 ## 8. Generation harness (phase 2: opencode + local LLMs)
 
 1. **Inputs:** a model ID served by Ollama, `PLAYER_SPEC.md` (the task prompt, generated from §3–§4), a starter template (empty directory or a minimal skeleton), and a budget (wall clock and/or number of agent turns).
-2. **Run:** create a fresh workspace `players/<model-slug>/` and run opencode headless with the model and the spec. The workspace contains a `selftest` command that runs the conformance suite against the player under development, so the model can iterate.
-3. **Package:** the player is Python (D4). It provides `player.py` (plus an optional `requirements.txt` that may list only packages on an allow-list), and its server listens on `$PORT`. The harness builds it on top of the shared base image.
+2. **Run:** create a fresh, isolated workspace (a temporary directory outside this repository, so the model cannot read the reference player or other models' players). It contains only `PLAYER_SPEC.md` and the template. Run opencode headless with the model and the spec. The workspace contains a `selftest` command that runs the conformance suite against the player under development, so the model can iterate.
+3. **Package:** the player is a single standard-library `player.py` (D4, D11) whose server listens on `$PORT`. The harness copies it into the shared base image.
 4. **Gate:** run the conformance suite. A player that passes is registered for tournaments. A player that fails is still recorded, as "failed to produce a working player", which is a result in its own right.
 5. **Record:** store the opencode transcript, token counts and timing alongside the player.
 
@@ -313,8 +316,8 @@ othello/
 
 | Phase | Deliverable |
 |---|---|
-| **1. Core** | Rules engine with tests, baseline players, a match runner using in-process players, and a CLI that prints the result of one game. |
-| **2. Protocol** | HTTP player adapter, the Player Protocol v1 spec document, a Python reference player template, and the conformance suite. |
+| ✅ **1. Core** | Rules engine with tests, baseline players, a match runner using in-process players, and a CLI that prints the result of one game. |
+| ✅ **2. Protocol** | HTTP player adapter, the Player Protocol v1 spec document, a Python reference player template, and the conformance suite. |
 | **3. Tournament** | Scheduler, opening sets, storage, ratings, and the Docker-based player launcher. |
 | **4. Viewer** | REST and WebSocket API, a live web viewer, replay and the leaderboard. |
 | **5. Generation harness** | opencode + Ollama runner, workspace templates, metrics capture, and the first multi-model run. |

@@ -1,0 +1,41 @@
+# LLM tournament v1: every player written by the registry models (configs/models.yaml)
+# against each other and against a fixed ladder of reference players.
+#
+# Prerequisite:  arena generate          (9 models x 3 generations -> players/generated/)
+# Run:           arena tournament run configs/llm-tournament.yaml --serve
+# Results:       arena tournament standings llm-v1     (or the web viewer)
+#
+# Size: with 27 generated players + 6 reference players = 33 players,
+# 528 pairs x 9 openings x 2 colours = about 9,500 games. That can take a day or more,
+# because search-based players may use up to 5 s per move. The run is resumable: stop it
+# with Ctrl-C and run the same command again to continue. Check the result first with
+# configs/llm-preview.yaml.
+
+name: llm-v1
+tracks: [main]                 # D1: players must implement the rules (no legal_moves)
+time_per_move_ms: 5000         # D5
+openings: openings/v1.json     # D10: standard start + 8 balanced openings, both colours
+concurrency: 6                 # 6 games x 2 containers x 1 CPU = 12 of 16 cores; leaves headroom
+launcher: docker               # D3/D14: fresh locked-down container per player per game
+require_conformance: true      # players that fail the full conformance suite are recorded, not played
+anchor: random                 # rating scale: random = 0
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  # Reference ladder: fixed strength points that make ratings comparable across runs.
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+
+  # Every generated player: players/generated/<model-slug>/gen-<n>/player.py.
+  # Named <model-slug>/gen-<n> and grouped by model for the best/median table (D6).
+  # Generations that produced no player.py are skipped.
+  - glob: players/generated/*/gen-*
+    group_from: parent

@@ -40,6 +40,16 @@ Generation (phase 5) needs Ollama, opencode (`~/.opencode/bin/opencode` or on PA
 Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting from
 `templates/python-player/player.py`. `players/reference/` is a complete example.
 
+## Running the LLM comparison
+
+```bash
+.venv/bin/arena models check                                   # all registry models installed?
+.venv/bin/arena generate                                       # 9 models x 3 players, up to 60 min each (overnight)
+.venv/bin/arena generate --report                              # which generations produced working players
+.venv/bin/arena tournament run configs/llm-preview.yaml --serve     # ~1,000 games: quick look
+.venv/bin/arena tournament run configs/llm-tournament.yaml --serve  # ~9,500 games: final result (resumable)
+```
+
 ## Layout
 
 | Path | What it is |

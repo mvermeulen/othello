@@ -1,0 +1,35 @@
+# Quick preview of the LLM tournament: same players as configs/llm-tournament.yaml,
+# but only the standard start position (2 games per pair, one with each colour).
+# About 1,000 games with 33 players; expect an hour or a few, depending on how much
+# of the 5 s per move the players use.
+#
+# Run: arena tournament run configs/llm-preview.yaml --serve
+#
+# Deterministic players repeat the same game from the same start, so these ratings
+# are noisier than the full tournament's; use them to spot broken or very strong
+# players early, not as the final result.
+
+name: llm-preview
+tracks: [main]
+time_per_move_ms: 5000
+openings: openings/v1.json
+opening_ids: [standard]
+concurrency: 6
+launcher: docker
+require_conformance: true
+anchor: random
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+  - glob: players/generated/*/gen-*
+    group_from: parent

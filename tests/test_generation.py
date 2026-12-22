@@ -23,7 +23,8 @@ needs_bwrap = pytest.mark.skipif(not bwrap_available(), reason="bubblewrap not i
 
 def test_default_registry():
     reg = load_registry()
-    assert [m.slug for m in reg.models] == ["qwen25-coder-7b", "qwen35-9b", "gemma4-12b"]
+    assert len(reg.models) == 9
+    assert {"gemma4-12b", "qwen35-9b", "qwen25-coder-7b", "llama32-3b"} <= {m.slug for m in reg.models}
     assert reg.generations_per_model == 3 and reg.generation_timeout_min == 60 and reg.feedback_turns == 3
     assert reg.find("gemma4-12b").id == "gemma4:12b-ctx256k"
     assert reg.find("gemma4:12b-ctx256k").slug == "gemma4-12b"

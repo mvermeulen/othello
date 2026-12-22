@@ -255,19 +255,20 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     from .generation.models import load_registry
     from .generation.sandbox import bwrap_available
 
+    reg = load_registry(args.registry)
     if args.report:
-        _print_generation_report(load_reports())
+        _print_generation_report(load_reports(reg.output_dir))
         return 0
     if not bwrap_available():
         raise ValueError("bubblewrap (bwrap) is required for the generation sandbox: sudo apt install bubblewrap")
-    reg = load_registry(args.registry)
     models = [reg.find(k) for k in args.model] if args.model else reg.models
     count = args.generations or reg.generations_per_model
     gens = [args.gen] if args.gen else list(range(1, count + 1))
     settings = GenerationSettings(
         timeout_min=args.timeout_min if args.timeout_min is not None else reg.generation_timeout_min,
         feedback_turns=args.feedback_turns if args.feedback_turns is not None else reg.feedback_turns,
-        force=args.force)
+        force=args.force,
+        output_root=reg.output_dir)
     print(f"generating {len(models)} model(s) x {len(gens)} generation(s), "
           f"{settings.timeout_min:g} min each, up to {settings.feedback_turns} feedback turn(s)")
     try:
@@ -276,7 +277,7 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         print("interrupted; finished generations are kept, run again to continue", file=sys.stderr)
         return 130
     print()
-    _print_generation_report(load_reports())
+    _print_generation_report(load_reports(reg.output_dir))
     return 0
 
 

@@ -42,6 +42,20 @@ def test_local_override(tmp_path):
     assert len(reg.sources) == 2
 
 
+def test_registry_output_dir(tmp_path):
+    assert load_registry().output_dir == ROOT / "players" / "generated"
+    p = tmp_path / "models.yaml"
+    p.write_text("output_dir: players/generated-x\nmodels: [a]\n")
+    assert load_registry(p).output_dir == ROOT / "players" / "generated-x"
+
+
+def test_niwot_registry():
+    reg = load_registry(ROOT / "configs" / "models-niwot.yaml")
+    assert len(reg.models) == 21
+    assert reg.output_dir == ROOT / "players" / "generated-niwot"
+    assert reg.find("qwen3-coder-30b").id == "qwen3-coder:30b-ctx192k"
+
+
 def test_registry_rejects_bad_slugs(tmp_path):
     p = tmp_path / "models.yaml"
     p.write_text("models:\n  - id: a\n    slug: Bad Slug\n")

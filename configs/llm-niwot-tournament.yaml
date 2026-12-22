@@ -1,0 +1,44 @@
+# LLM tournament for the "niwot" machine: every player written by the models in
+# configs/models-niwot.yaml against each other and the fixed reference ladder.
+# Same rules as configs/llm-tournament.yaml (llm-v1), but a separate id and player set,
+# so results from the two machines never mix.
+#
+# Prerequisite:  arena generate --registry configs/models-niwot.yaml
+#                (21 models x 3 generations -> players/generated-niwot/)
+# Run:           arena tournament run configs/llm-niwot-tournament.yaml --serve
+# Results:       arena tournament standings llm-niwot-v1     (or the web viewer)
+#
+# Size: with 63 generated players + 6 reference players = 69 players,
+# 2,346 pairs x 9 openings x 2 colours = about 42,000 games. That can take several days,
+# because search-based players may use up to 5 s per move. The run is resumable: stop it
+# with Ctrl-C and run the same command again to continue. Check the result first with
+# configs/llm-niwot-preview.yaml.
+
+name: llm-niwot-v1
+tracks: [main]                 # D1: players must implement the rules (no legal_moves)
+time_per_move_ms: 5000         # D5
+openings: openings/v1.json     # D10: standard start + 8 balanced openings, both colours
+concurrency: 6                 # 6 games x 2 containers x 1 CPU = 12 of 16 cores; leaves headroom
+launcher: docker               # D3/D14: fresh locked-down container per player per game
+require_conformance: true      # players that fail the full conformance suite are recorded, not played
+anchor: random                 # rating scale: random = 0
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  # Reference ladder: fixed strength points that make ratings comparable across runs.
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+
+  # Every player generated on this machine: players/generated-niwot/<model-slug>/gen-<n>/.
+  # Named <model-slug>/gen-<n> and grouped by model for the best/median table (D6).
+  # Generations that produced no player.py are skipped.
+  - glob: players/generated-niwot/*/gen-*
+    group_from: parent

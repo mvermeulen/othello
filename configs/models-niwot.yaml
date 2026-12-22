@@ -1,0 +1,76 @@
+# Model registry for the "niwot" machine: Ryzen AI 7 350, Radeon 860M iGPU with
+# ~32 GB of GPU-addressable memory (GTT), 60 GB RAM. configs/models.yaml was chosen for
+# a machine with 14 GB; this one also fits the 20-35B models.
+#
+#   arena models check --registry configs/models-niwot.yaml
+#   arena generate     --registry configs/models-niwot.yaml
+#   arena generate     --registry configs/models-niwot.yaml --report
+#   arena tournament run configs/llm-niwot-preview.yaml --serve
+#
+# Players go to players/generated-niwot/ (output_dir), so they never mix with the
+# players/generated/ set from the other machine, even for the models both lists share.
+# A local override can go in configs/models-niwot.local.yaml (git-ignored pattern below).
+
+provider: ollama
+ollama_url: http://127.0.0.1:11434
+output_dir: players/generated-niwot
+generations_per_model: 3        # D6
+generation_timeout_min: 60      # D9
+feedback_turns: 3
+
+# Selection (2026-12-22): installed models that (1) support tool calling, which opencode
+# requires, (2) are general or coding chat models (not OCR, translation, embedding or base
+# models), (3) have a context window of at least 32k (the explicit -ctx variant is used),
+# and (4) load 100% on the GPU at that context here. Measured footprint (ollama ps,
+# q8_0 KV cache, flash attention) is in the comments. Excluded: glm-ocr, deepseek-ocr,
+# translategemma, nomic-embed-text, qwen3-embedding, qwen2.5-coder:1.5b-base (base model),
+# qwen32b-kilo (same weights as qwen3-coder:30b) and gemma4:asst (gemma4:26b plus a
+# draft model).
+models:
+  # 24-40B
+  - id: flint-1.1:40b-a2b-ctx256k        # 24 GB loaded
+    slug: flint-11-40b
+  - id: qwen3.6:35b-ctx256k              # 22 GB
+    slug: qwen36-35b
+  - id: ornith-1.5:35b-ctx256k           # 24 GB
+    slug: ornith-15-35b
+  - id: laguna-xs-2.1:latest-ctx96k      # 20 GB
+    slug: laguna-xs-21-33b
+  - id: gemma4:31b-ctx192k
+    slug: gemma4-31b
+  - id: qwen3-coder:30b-ctx192k          # 28 GB
+    slug: qwen3-coder-30b
+  - id: glm-4.7-flash:latest-ctx198k     # 24 GB
+    slug: glm-47-flash-30b
+  - id: qwen3.8:27b-mtp-q4_K_M-ctx256k   # 18 GB
+    slug: qwen38-27b
+  - id: inkling-2-mini:latest-ctx256k    # 18 GB
+    slug: inkling-2-mini-26b
+  - id: gemma4:26b-ctx256k
+    slug: gemma4-26b
+  - id: devstral-small-2:24b-ctx128k     # 25 GB
+    slug: devstral-small-2-24b
+  # 20B
+  - id: gpt-oss:20b-ctx128k              # 13 GB
+    slug: gpt-oss-20b
+  # 9-12B (same models as configs/models.yaml)
+  - id: gemma4:12b-ctx256k
+    slug: gemma4-12b
+  - id: qwen3.5:9b-ctx256k
+    slug: qwen35-9b
+  - id: mimo-v2.6:9b-ctx256k
+    slug: mimo-v26-9b
+  - id: ornith-1.5:9b-ctx256k
+    slug: ornith-15-9b
+  # 7-8B
+  - id: qwen2.5-coder:latest-ctx32k
+    slug: qwen25-coder-7b
+  # 3-4B
+  - id: qwen3.5:4b-ctx256k
+    slug: qwen35-4b
+  - id: phi4-mini:latest-ctx128k
+    slug: phi4-mini-4b
+  - id: llama3.2:3b-ctx128k
+    slug: llama32-3b
+  - id: qwen2.5-coder:3b-ctx32k
+    slug: qwen25-coder-3b

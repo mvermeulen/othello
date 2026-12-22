@@ -10,6 +10,9 @@ Commands:
   arena tournament list                 list stored tournaments
   arena tournament standings ID         standings, ratings and cross-table
   arena serve [--port 8000]             web viewer for stored results
+  arena models discover | check         compare installed Ollama models with configs/models.yaml
+  arena generate [--model SLUG] ...     local models write players with opencode (phase 5)
+  arena generate --report               summary of all generations so far
   arena docker cleanup                  remove leftover player containers
 
 PLAYER / BLACK / WHITE may be a baseline name, an http:// URL of a running
@@ -221,6 +224,77 @@ def _cmd_docker_cleanup(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_models(args: argparse.Namespace) -> int:
+    from .generation.models import Ollama, load_registry
+
+    reg = load_registry(args.registry)
+    try:
+        installed = Ollama(reg.ollama_url).installed()
+    except Exception as e:
+        raise ValueError(f"cannot reach Ollama at {reg.ollama_url}: {e}") from None
+    listed = {m.id: m for m in reg.models}
+    if args.models_command == "discover":
+        print(f"Installed in Ollama ({reg.ollama_url}); * = in the registry ({', '.join(reg.sources)})")
+        for name, info in sorted(installed.items()):
+            mark = "*" if name in listed else " "
+            size = info.get("size", 0) / 1e9
+            slug = f"  slug={listed[name].slug}" if name in listed else ""
+            print(f"  {mark} {name:<36} {size:5.1f} GB{slug}")
+        return 0
+    missing = [m for m in reg.models if m.id not in installed]
+    for m in reg.models:
+        print(f"  {'ok     ' if m.id in installed else 'MISSING'} {m.slug:<20} {m.id}")
+    if missing:
+        print(f"{len(missing)} registry model(s) not installed; `arena generate` will skip them "
+              f"(install with: ollama pull <model>)")
+    return 1 if missing else 0
+
+
+def _cmd_generate(args: argparse.Namespace) -> int:
+    from .generation.harness import GenerationSettings, generate, load_reports
+    from .generation.models import load_registry
+    from .generation.sandbox import bwrap_available
+
+    if args.report:
+        _print_generation_report(load_reports())
+        return 0
+    if not bwrap_available():
+        raise ValueError("bubblewrap (bwrap) is required for the generation sandbox: sudo apt install bubblewrap")
+    reg = load_registry(args.registry)
+    models = [reg.find(k) for k in args.model] if args.model else reg.models
+    count = args.generations or reg.generations_per_model
+    gens = [args.gen] if args.gen else list(range(1, count + 1))
+    settings = GenerationSettings(
+        timeout_min=args.timeout_min if args.timeout_min is not None else reg.generation_timeout_min,
+        feedback_turns=args.feedback_turns if args.feedback_turns is not None else reg.feedback_turns,
+        force=args.force)
+    print(f"generating {len(models)} model(s) x {len(gens)} generation(s), "
+          f"{settings.timeout_min:g} min each, up to {settings.feedback_turns} feedback turn(s)")
+    try:
+        asyncio.run(generate(reg, settings, models, gens))
+    except KeyboardInterrupt:
+        print("interrupted; finished generations are kept, run again to continue", file=sys.stderr)
+        return 130
+    print()
+    _print_generation_report(load_reports())
+    return 0
+
+
+def _print_generation_report(reports: list[dict]) -> None:
+    if not reports:
+        print("no generations yet")
+        return
+    print(f"{'model':<20} {'gen':>3}  {'status':<22} {'min':>5}  {'runs':>4}  {'selftests':>9}  "
+          f"{'out tokens':>10}  {'lines':>5}  failed checks")
+    for r in sorted(reports, key=lambda r: (r.get("slug", ""), r.get("generation", 0))):
+        failed = "; ".join((r.get("final_check") or {}).get("failed_checks", [])[:3])
+        tokens = (r.get("totals") or {}).get("tokens", {}).get("output", "")
+        wall = r.get("wall_s")
+        print(f"{r.get('slug', ''):<20} {r.get('generation', ''):>3}  {r.get('status', ''):<22} "
+              f"{(wall or 0) / 60:5.1f}  {r.get('opencode_runs', ''):>4}  {r.get('selftest_calls', ''):>9}  "
+              f"{tokens:>10}  {r.get('player_lines') or '':>5}  {failed}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="arena", description="Othello LLM Arena game master")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -272,6 +346,25 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(func=_cmd_serve)
 
+    m = sub.add_parser("models", help="compare installed Ollama models with the registry")
+    msub = m.add_subparsers(dest="models_command", required=True)
+    for name, text in (("discover", "list installed models; mark those in the registry"),
+                       ("check", "list registry models that are not installed")):
+        p = msub.add_parser(name, help=text)
+        p.add_argument("--registry", default=None, help="registry file (default configs/models.yaml)")
+        p.set_defaults(func=_cmd_models)
+
+    p = sub.add_parser("generate", help="have local models write players with opencode")
+    p.add_argument("--model", action="append", help="model slug or id (repeatable; default: all in registry)")
+    p.add_argument("--generations", type=int, default=None, help="generations per model (default from registry)")
+    p.add_argument("--gen", type=int, default=None, help="run only this generation number")
+    p.add_argument("--timeout-min", type=float, default=None, help="time budget per generation (default 60)")
+    p.add_argument("--feedback-turns", type=int, default=None, help="self-test feedback turns (default 3)")
+    p.add_argument("--force", action="store_true", help="redo generations that already exist")
+    p.add_argument("--report", action="store_true", help="only print the summary of existing generations")
+    p.add_argument("--registry", default=None, help="registry file (default configs/models.yaml)")
+    p.set_defaults(func=_cmd_generate)
+
     d = sub.add_parser("docker", help="Docker helpers")
     dsub = d.add_subparsers(dest="docker_command", required=True)
     p = dsub.add_parser("cleanup", help="remove leftover player containers")
@@ -283,7 +376,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (ValueError, PlayerUnavailable) as e:
+    except (ValueError, KeyError, PlayerUnavailable) as e:
         print(f"arena: error: {e}", file=sys.stderr)
         return 2
 

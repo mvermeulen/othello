@@ -149,6 +149,9 @@ def load_config(path: str | Path) -> TournamentConfig:
                 if not paths:
                     print(f"warning: glob {item['glob']!r} matched no players")
             for p in paths:
+                if "glob" in item and p.is_dir() and not (p / "player.py").is_file():
+                    print(f"note: {p} has no player.py (generation produced no player); skipped")
+                    continue
                 f = player_file(p)
                 d = f.parent
                 if "path" in item and item.get("name"):

@@ -13,6 +13,9 @@ python3 -m venv .venv
 Tournaments run each player in Docker (`docker` group membership required). The player base image
 is built automatically on first use from `docker/player-base/`.
 
+Generation (phase 5) needs Ollama, opencode (`~/.opencode/bin/opencode` or on PATH) and bubblewrap
+(`bwrap`). Each model works in a sandbox with no network except Ollama, and sees only its workspace.
+
 ## Usage
 
 ```bash
@@ -27,6 +30,10 @@ is built automatically on first use from `docker/player-base/`.
 .venv/bin/arena tournament list
 .venv/bin/arena serve                                    # web viewer for stored results: http://127.0.0.1:8000/
 .venv/bin/arena tournament run configs/smoke.yaml --fresh --serve --watch-delay-ms 200   # watch games live
+.venv/bin/arena models discover                          # installed Ollama models vs configs/models.yaml
+.venv/bin/arena generate --model gemma4-12b --gen 1      # one model writes one player (up to 60 min)
+.venv/bin/arena generate                                 # every registry model x 3 generations
+.venv/bin/arena generate --report                        # status, time, tokens per generation
 .venv/bin/pytest                                         # run the tests
 ```
 
@@ -54,5 +61,8 @@ Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting
 | `docker/player-base/` | Shared player runtime image (Python 3.12, pinned digest) |
 | `gamemaster/api/` | FastAPI server (REST and WebSockets) and the live event bus |
 | `gamemaster/viewer/` | Web viewer (static HTML/CSS/JS) |
+| `gamemaster/generation/` | Generation harness: model registry, bubblewrap sandboxes, opencode runner, prompt |
+| `configs/models.yaml` | Model registry (override per machine in `configs/models.local.yaml`) |
+| `players/generated/` | Players written by the models, each with `generation.json` metrics |
 | `gamemaster/cli.py` | The `arena` command |
 | `tests/` | Engine (perft and a cross-check against a naive reference), match runner, baselines, HTTP players, conformance |

@@ -26,6 +26,10 @@
 | D15 | **Openings v1 (made during phase 3):** `openings/generate.py` enumerates every 4-ply line, removes positions that are the same up to the 8 board symmetries (60 remain), scores each with a depth-6 alpha-beta search, and keeps the 8 closest to even (scores from −2 to +2). |
 | D16 | **Resumable tournaments (made during phase 3):** game IDs are deterministic (`<tournament>.<track>.<opening>.<black>.vs.<white>`). Re-running a config skips finished games, and adding players later plays only the new pairings. Changing `time_per_move_ms`, the openings version or the retry policy is refused unless `--fresh` is given. Baselines run in a shared process pool, so they don't compete with the game master for the GIL. |
 | D17 | **Viewer (made during phase 4):** a static single-page app (plain HTML, CSS and JS, no build step) served by FastAPI. It has three pages: an overview (live games and tournaments), a tournament page (leaderboard per track, model best/median, cross-table, filterable games list) and a game page (SVG board with highlighted flips and last move, replay controls, keyboard shortcuts, move list with timings, forfeit details, player `debug` output). Live viewing needs the tournament and the viewer in one process (`arena tournament run --serve`), because the event bus is in-memory. `arena serve` shows stored results, including those of a tournament running in another process (SQLite WAL). `--watch-delay-ms` paces games for watching; the delay comes after a move has been timed, so it never counts against a player. Untrusted text, such as player responses in forfeit details, is always HTML-escaped. |
+| D18 | **Feedback turns (chosen by the user during phase 5):** when opencode stops and the full conformance suite still fails, the harness sends the report back to the model in the same session, **at most 3 times**, while time remains in the 60-minute budget. The number of feedback turns used is recorded as a metric. |
+| D19 | **Generation sandbox (made during phase 5):** opencode and everything the model runs execute in a **bubblewrap** sandbox:<br>• no network at all, apart from a relay that exposes only Ollama's port;<br>• a read-only system;<br>• `/home`, `/run`, `/tmp` and `/opt` replaced with empty tmpfs mounts, which hides the user's files, this repository and the Docker socket;<br>• the workspace (read-write) at `/home/player`;<br>• a fresh opencode home at `/home/agent`, so the user's opencode config and sessions are never touched.<br>Inside the sandbox, `arena conformance .` is a stub that asks the harness to run the self-test. The harness runs it in a separate checker sandbox, so the model sees only the report, never the game master's source or the baselines. Testing showed this is necessary: with plain `--auto`, a model (qwen3.5) wrote outside its workspace. |
+| D20 | **Untimed model loading (made during phase 5):** the harness loads each model in Ollama, and unloads the others, before the clock starts. Load time is recorded but doesn't count against the 60-minute budget. |
+| D21 | **Self-test modes (made during phase 5):** `arena conformance .` inside the sandbox is fast: API, rules and positions only. `--full` adds the 4 complete games. The harness always judges a player with the full suite. |
 
 ---
 
@@ -234,17 +238,33 @@ A terminal viewer (ASCII board) is a cheap extra for headless runs.
 
 ---
 
-## 8. Generation harness (phase 2: opencode + local LLMs)
+## 8. Generation harness (phase 5: opencode + local LLMs)
 
-1. **Inputs:** a model ID served by Ollama, `PLAYER_SPEC.md` (the task prompt, generated from §3–§4), a starter template (empty directory or a minimal skeleton), and a budget (wall clock and/or number of agent turns).
-2. **Run:** create a fresh, isolated workspace (a temporary directory outside this repository, so the model cannot read the reference player or other models' players). It contains only `PLAYER_SPEC.md` and the template. Run opencode headless with the model and the spec. The workspace contains a `selftest` command that runs the conformance suite against the player under development, so the model can iterate.
-3. **Package:** the player is a single standard-library `player.py` (D4, D11) whose server listens on `$PORT`. The harness copies it into the shared base image.
-4. **Gate:** run the conformance suite. A player that passes is registered for tournaments. A player that fails is still recorded, as "failed to produce a working player", which is a result in its own right.
-5. **Record:** store the opencode transcript, token counts and timing alongside the player.
+Command: `arena generate [--model SLUG] [--gen N] [--timeout-min M] [--force]`; `arena generate --report` prints the summary.
+Code: `gamemaster/generation/`.
 
-Fairness rules: the same spec, template, budget and hardware for every model, no internet access during generation, and the model's sampling parameters recorded.
+For each model in the registry (§8.1) and each generation number `n`:
 
-Each model is generated `generations_per_model` times (default 3, D6). The workspaces are `players/<model-slug>/gen-<n>/`, and each generation is an independent player in the tournament.
+1. **Prepare:**
+   - the workspace `data/generation/<slug>/gen-<n>/work/` with `PLAYER_SPEC.md` and the template `player.py`;
+   - a fresh opencode home whose config has one provider (local Ollama), one model, no auto-update or sharing, and `external_directory`, `webfetch` and `websearch` denied.
+2. **Load** the model in Ollama, untimed (D20).
+3. **Run:** `opencode run --standalone --auto --format json` with the generation prompt (`gamemaster/generation/prompt.md`), inside the sandbox (D19). Progress (tool calls and self-test results) is printed live, and the JSON event stream is saved as `run-<k>.jsonl`.
+4. **Check:** when opencode stops, the harness runs the full conformance suite in the checker sandbox. If the player fails and time remains, the report goes back to the model (`--continue`), at most 3 times (D18). The budget is 60 minutes of wall-clock time per generation (D9). If it runs out, opencode is stopped and a final check is run untimed.
+5. **Record:** `players/generated/<slug>/gen-<n>/player.py` (if the model changed the template) and `generation.json`. The JSON holds:
+   - the status: `passed`, `failed_conformance`, `timeout`, `passed_after_timeout`, `no_player` or `not_installed`;
+   - wall time, model load time, and the number of opencode runs and feedback turns;
+   - how often the model ran the self-test itself;
+   - tokens, steps and tool calls, per run and in total;
+   - the final check;
+   - the model digest, the opencode and Ollama versions, and the host;
+   - the hashes of the prompt, spec and template.
+
+   Transcripts and workspaces stay in `data/generation/` (git-ignored).
+
+The tournament config picks the players up with `glob: players/generated/*/gen-*` and `group_from: parent`. Generations with no `player.py` are skipped, and players that fail conformance are recorded as ineligible.
+
+Fairness rules: every model gets the same spec, template, prompt, budget, feedback policy and hardware, with no internet access during generation, and the model digest and any sampling options are recorded.
 
 ### 8.1 Model registry (D8)
 
@@ -310,9 +330,10 @@ othello/
 | Python 3.14 | ✅ installed | Game master |
 | Ollama + coding-capable models (qwen2.5-coder, qwen3.5, gpt-oss:20b, gemma4:12b, ...) | ✅ installed | Phase 5 |
 | `fastapi`, `uvicorn`, `httpx`, `pytest` | ❌ missing. Install them into a project venv (`python3 -m venv .venv`). | Phases 1–4 |
-| Docker | ❌ missing. **Install it (D3).** | Player isolation |
-| opencode (and Node.js, if installed through npm) | ❌ missing | Phase 5 only |
-| Hardware | 16 cores, 14 GB RAM, no NVIDIA GPU detected | gpt-oss:20b (13 GB) will be tight. Prefer the models of 12B parameters or fewer. |
+| Docker | ✅ installed (29.1.3) | Player isolation (D3) |
+| opencode | ✅ installed: v2.6.6 at `~/.opencode/bin/opencode` (on PATH through `~/.bashrc`) | Phase 5 |
+| Hardware | 16 cores, 14 GB RAM, AMD Radeon 840M/860M integrated GPU (Ollama runs models 100% on it, sharing system RAM) | gpt-oss:20b (13 GB) will be tight. Prefer the models of 12B parameters or fewer. The 256k-context model variants load slowly. |
+| bubblewrap (`bwrap`) | ✅ installed | Generation sandbox (D19) |
 
 ---
 
@@ -324,7 +345,7 @@ othello/
 | ✅ **2. Protocol** | HTTP player adapter, the Player Protocol v1 spec document, a Python reference player template, and the conformance suite. |
 | ✅ **3. Tournament** | Scheduler, opening sets, storage, ratings, and the Docker-based player launcher. |
 | ✅ **4. Viewer** | REST and WebSocket API, a live web viewer, replay and the leaderboard. |
-| **5. Generation harness** | opencode + Ollama runner, workspace templates, metrics capture, and the first multi-model run. |
+| ✅ **5. Generation harness** | opencode + Ollama runner, workspace templates, metrics capture, and the first multi-model run. |
 | **Optional** | "Direct play" track (the LLM picks each move through an adapter that prompts it); an "assisted" track (`legal_moves` provided); repeated generations per model to measure variance. |
 
 ---

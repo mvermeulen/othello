@@ -132,16 +132,18 @@ Some ideas for playing well:
 
 ## 7. Testing your player
 
-A conformance self-test checks the API, the rules (including tricky edge cases) and complete games:
+A conformance self-test checks the API, the rules (including tricky edge cases) and the response time:
 
 ```bash
-arena conformance .            # from the directory containing player.py
+arena conformance .            # from the directory containing player.py (fast)
+arena conformance . --full     # additionally plays 4 complete games (can take a few minutes)
 ```
 
-Your player must pass the conformance test to enter the tournament. You can also run it by hand:
+It prints one line per check and ends with `RESULT: PASS` or `RESULT: FAIL`.
+Your player must pass the full test to enter the tournament. You can also run it by hand:
 
 ```bash
-PORT=8080 python player.py &
+PORT=8080 python3 player.py &
 curl -s localhost:8080/health
 curl -s -X POST localhost:8080/move -H 'Content-Type: application/json' \
   -d '{"board":["........","........","........","...WB...","...BW...","........","........","........"],"to_move":"B"}'

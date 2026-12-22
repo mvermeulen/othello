@@ -1,0 +1,22 @@
+# Model registry (DESIGN.md D8). Shared by every machine.
+# A machine-specific override can go in configs/models.local.yaml (git-ignored):
+# any top-level key there replaces the one here (for example a different
+# `models:` list).
+#
+#   arena models discover   models installed in Ollama, and which are listed here
+#   arena models check      models listed here that are not installed
+#   arena generate          run the generation harness (phase 5)
+
+provider: ollama
+ollama_url: http://127.0.0.1:11434
+generations_per_model: 3        # D6
+generation_timeout_min: 60      # D9
+feedback_turns: 3               # re-prompt with the self-test report at most this many times
+
+models:
+  - id: qwen2.5-coder:latest-ctx32k
+    slug: qwen25-coder-7b
+  - id: qwen3.5:9b-ctx256k
+    slug: qwen35-9b
+  - id: gemma4:12b-ctx256k
+    slug: gemma4-12b

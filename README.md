@@ -50,6 +50,23 @@ Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting
 .venv/bin/arena tournament run configs/llm-tournament.yaml --serve  # ~9,500 games: final result (resumable)
 ```
 
+## Reference players
+
+The tournaments include a fixed ladder of known strengths, so every LLM-written player
+gets a rating on the same scale (Bradley–Terry on the Elo scale, with `random` fixed at 0).
+They're built in (`gamemaster/players/baselines.py`) and run in-process, except `reference`.
+
+| Player | How it plays | Typical rating |
+|---|---|---|
+| `random` | A uniformly random legal move. Seeded from the game and move number, so games replay exactly. | 0 (anchor) |
+| `greedy` | The move that flips the most discs. Ties go to the lowest square. | about 0–70 |
+| `positional` | One ply deep: the best static square-weight score after the move. The weights favour corners (+100) and punish the squares diagonally next to them (−50) and beside them (−20). | about 250–300 |
+| `minimax2`, `minimax4` | Fixed-depth (2 or 4 ply) alpha-beta negamax. It scores square weights plus 5 × the difference in mobility, handles passes, and scores finished games exactly by disc count. | about 450–530, 625–745 |
+| `minimax6` | The same at depth 6. It's available for `arena play` but left out of the tournament configs, because it's slow. | – |
+| `reference` | `players/reference/player.py`: a complete standard-library HTTP player, one ply deep, using square weights plus the number of discs flipped. It plays through the same HTTP and Docker path as the generated players (group `human`), so it also checks that pipeline end to end. | about 285 |
+
+The ratings come from test runs on the main track over all 9 openings; they shift a little with the rest of the field.
+
 ## Layout
 
 | Path | What it is |

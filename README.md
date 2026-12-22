@@ -10,6 +10,9 @@ python3 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
 ```
 
+Tournaments run each player in Docker (`docker` group membership required). The player base image
+is built automatically on first use from `docker/player-base/`.
+
 ## Usage
 
 ```bash
@@ -19,6 +22,9 @@ python3 -m venv .venv
 .venv/bin/arena play random greedy --seed 7 --opening f5,d6 --assisted --json
 .venv/bin/arena play players/reference minimax2          # an HTTP player (started as a subprocess)
 .venv/bin/arena conformance players/reference            # conformance self-test (gate for tournaments)
+.venv/bin/arena tournament run configs/smoke.yaml         # small tournament (Docker), resumable
+.venv/bin/arena tournament standings smoke               # standings, ratings, cross-table
+.venv/bin/arena tournament list
 .venv/bin/pytest                                         # run the tests
 ```
 
@@ -37,5 +43,12 @@ Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting
 | `conformance/` | Versioned conformance positions and their generator |
 | `templates/python-player/` | Starter template given to the LLMs |
 | `players/reference/` | Complete standard-library reference player |
+| `gamemaster/players/docker.py` | Docker launcher: one locked-down container per player per game |
+| `gamemaster/tournament.py` | Config loading, conformance gate, round-robin schedule, parallel resumable runs |
+| `gamemaster/storage.py` | SQLite (`data/arena.db`) plus one JSON record per game (`data/games/`) |
+| `gamemaster/ratings.py` | Standings, Bradley–Terry ratings (Elo scale, random = 0), best/median per model, cross-table |
+| `openings/` | Versioned opening set and its generator |
+| `configs/` | Tournament configs (`smoke.yaml`, `tournament.example.yaml`) |
+| `docker/player-base/` | Shared player runtime image (Python 3.12, pinned digest) |
 | `gamemaster/cli.py` | The `arena` command |
 | `tests/` | Engine (perft and a cross-check against a naive reference), match runner, baselines, HTTP players, conformance |

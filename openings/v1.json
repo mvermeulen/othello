@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "plies": 4,
+ "search_depth": 6,
+ "openings": [
+  {
+   "id": "standard",
+   "moves": [],
+   "eval_black": null
+  },
+  {
+   "id": "o1",
+   "moves": [
+    "c4",
+    "e3",
+    "f5",
+    "b4"
+   ],
+   "eval_black": 0
+  },
+  {
+   "id": "o2",
+   "moves": [
+    "c4",
+    "e3",
+    "f6",
+    "b4"
+   ],
+   "eval_black": 0
+  },
+  {
+   "id": "o3",
+   "moves": [
+    "c4",
+    "c3",
+    "f5",
+    "f4"
+   ],
+   "eval_black": -1
+  },
+  {
+   "id": "o4",
+   "moves": [
+    "c4",
+    "c5",
+    "c6",
+    "b5"
+   ],
+   "eval_black": 1
+  },
+  {
+   "id": "o5",
+   "moves": [
+    "c4",
+    "e3",
+    "f2",
+    "b4"
+   ],
+   "eval_black": -1
+  },
+  {
+   "id": "o6",
+   "moves": [
+    "c4",
+    "e3",
+    "f3",
+    "g3"
+   ],
+   "eval_black": 1
+  },
+  {
+   "id": "o7",
+   "moves": [
+    "c4",
+    "e3",
+    "f5",
+    "c6"
+   ],
+   "eval_black": 1
+  },
+  {
+   "id": "o8",
+   "moves": [
+    "c4",
+    "c3",
+    "c2",
+    "e3"
+   ],
+   "eval_black": -2
+  }
+ ]
+}

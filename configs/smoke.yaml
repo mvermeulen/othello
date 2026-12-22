@@ -1,0 +1,13 @@
+# Quick end-to-end check of the tournament pipeline (a few minutes at most).
+name: smoke
+tracks: [main]
+opening_ids: [standard, o1]
+concurrency: 4
+launcher: docker
+players:
+  - baseline: random
+  - baseline: greedy
+  - baseline: minimax2
+  - path: players/reference
+    name: reference
+    group: human

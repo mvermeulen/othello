@@ -32,14 +32,19 @@ def _weight_sum(bb: int) -> int:
 
 
 class RandomPlayer(LocalPlayer):
-    """Plays a uniformly random legal move."""
+    """Plays a uniformly random legal move.
+
+    Stateless: the choice is seeded from (seed, game_id, move_number), so a
+    game replays identically and the player can run in any worker process.
+    """
 
     def __init__(self, seed: int | None = None, name: str = "random"):
         self.name = name
-        self.rng = random.Random(seed)
+        self.seed = seed if seed is not None else random.randrange(1 << 30)
 
     def choose(self, position: Position, request: dict[str, Any]) -> str:
-        return square_name(self.rng.choice(position.legal_moves()))
+        key = f"{self.seed}:{request.get('game_id')}:{request.get('move_number')}:{position.to_rows()}"
+        return square_name(random.Random(key).choice(position.legal_moves()))
 
 
 class GreedyPlayer(LocalPlayer):

@@ -1,0 +1,29 @@
+# Example tournament config. Run with:  arena tournament run configs/tournament.example.yaml
+# Re-running the same command resumes; add --fresh to start over.
+
+name: example                 # tournament id: letters, digits, '.', '_', '-'
+tracks: [main, assisted]      # main: no legal_moves; assisted: legal_moves included (D1)
+time_per_move_ms: 5000        # D5
+openings: openings/v1.json    # D10: standard start + 8 balanced openings
+# opening_ids: [standard, o1] # optional subset
+concurrency: 4                # games played at once
+launcher: docker              # docker (D3) | subprocess (no isolation; development only)
+require_conformance: true     # non-baseline players must pass the conformance suite
+anchor: random                # this player is rated 0
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+  # LLM-generated players (phase 5): players/generated/<model-slug>/gen-<n>/player.py
+  # Each becomes a player named <model-slug>/gen-<n>, grouped by model for best/median (D6).
+  # - glob: players/generated/*/gen-*
+  #   group_from: parent

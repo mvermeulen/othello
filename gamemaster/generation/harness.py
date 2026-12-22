@@ -202,6 +202,44 @@ def _environment(opencode: Path, ollama: Ollama) -> dict[str, Any]:
             "ollama": ollama.version(), "git_commit": commit}
 
 
+FALLBACK_CANDIDATES = 3
+
+
+async def _fallback(snapshots: list[dict[str, Any]], final_sha: str | None, run_dir: Path,
+                    progress: Progress, label: str) -> dict[str, Any]:
+    """Re-check versions that passed a self-test, newest first, with the full suite.
+
+    The model may have passed only the fast self-test with a version, and the full suite
+    plays games, so every candidate is checked again before it can be submitted. At most
+    FALLBACK_CANDIDATES distinct versions are tried; identical copies and the final file
+    itself (already known to fail) are skipped.
+    """
+    seen = {final_sha}
+    candidates = []
+    for snap in reversed(snapshots):
+        if snap["sha256"] not in seen:
+            seen.add(snap["sha256"])
+            candidates.append(snap)
+    tried: list[dict[str, Any]] = []
+    check_dir = run_dir / "fallback-check"
+    for snap in candidates[:FALLBACK_CANDIDATES]:
+        progress(f"{label}: final player.py fails; re-checking {snap['path'].name} "
+                 f"(passed self-test{' --full' if snap['full'] else ''} at {snap['t'] / 60:.1f} min) ...")
+        shutil.rmtree(check_dir, ignore_errors=True)
+        check_dir.mkdir()
+        shutil.copy(snap["path"], check_dir / "player.py")
+        _, report = await run_checker(check_dir, full=True)
+        (run_dir / f"check-{snap['path'].stem}.txt").write_text(report)
+        summary = _summarise_report(report)
+        tried.append({"snapshot": snap["path"].name, "passed": summary["passed"]})
+        if summary["passed"]:
+            progress(f"{label}: {snap['path'].name} passes; submitting it instead of the final file")
+            return {"passed": True, "snapshot": snap["path"].name, "selftest_t": snap["t"],
+                    "selftest_full": snap["full"], "sha256": snap["sha256"], "check": summary,
+                    "tried": tried, "player": check_dir / "player.py"}
+    return {"passed": False, "tried": tried}
+
+
 async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: GenerationSettings,
                        progress: Progress = print) -> dict[str, Any]:
     out_dir = settings.output_root / model.slug / f"gen-{n}"
@@ -247,9 +285,20 @@ async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: 
     selftests: list[dict[str, Any]] = []
     status = "failed_conformance"
 
-    def on_selftest(full: bool, code: int, output: str) -> None:
+    snapshots: list[dict[str, Any]] = []
+    snap_dir = run_dir / "snapshots"
+
+    def on_selftest(full: bool, code: int, output: str, source: bytes | None) -> None:
         summary = _summarise_report(output)
-        selftests.append({"t": round(time.monotonic() - start, 1), "full": full, "passed": summary["passed"]})
+        entry = {"t": round(time.monotonic() - start, 1), "full": full, "passed": summary["passed"]}
+        selftests.append(entry)
+        if summary["passed"] and source is not None:
+            # Keep every version that passed a self-test, as a fallback (see _fallback).
+            snap_dir.mkdir(exist_ok=True)
+            path = snap_dir / f"selftest-{len(selftests):02d}.py"
+            path.write_bytes(source)
+            entry["snapshot"] = path.name
+            snapshots.append({**entry, "path": path, "sha256": hashlib.sha256(source).hexdigest()})
         progress(f"    [model ran self-test{' --full' if full else ''}: "
                  f"{'PASS' if summary['passed'] else 'FAIL'}]")
 
@@ -298,11 +347,23 @@ async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: 
         final = turns[-1].get("check") or {"passed": False, "failed_checks": [], "result_line": ""}
 
     player = work / "player.py"
-    changed = player.exists() and sha256(player) != sha256(TEMPLATE)
-    if not changed:
-        status = "no_player"
-    elif status == "timeout" and final["passed"]:
-        status = "passed_after_timeout"
+    final_sha = sha256(player) if player.exists() else None
+    fallback = None
+    if not final["passed"] and snapshots:
+        fallback = await _fallback(snapshots, final_sha, run_dir, progress, f"{model.slug} gen-{n}")
+    if fallback and fallback["passed"]:
+        # The model's last file fails, but an earlier version passed: submit that one.
+        player = fallback.pop("player")
+        status = "passed_snapshot"
+        changed = True
+    else:
+        changed = player.exists() and final_sha != sha256(TEMPLATE)
+        if not changed:
+            status = "no_player"
+        elif status == "timeout" and final["passed"]:
+            status = "passed_after_timeout"
+        if fallback:
+            fallback.pop("player", None)
 
     totals = {"tokens": {k: sum(t["tokens"][k] for t in turns) for k in ("input", "output", "reasoning")},
               "steps": sum(t["steps"] for t in turns),
@@ -311,6 +372,7 @@ async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: 
         status=status, finished_at=time.time(), wall_s=round(elapsed, 1),
         opencode_runs=len(turns), feedback_used=max(0, len(turns) - 1),
         selftest_calls=selftest_calls, selftests=selftests, totals=totals, turns=turns, final_check=final,
+        final_player_sha256=final_sha, fallback=fallback,
         player_sha256=sha256(player) if changed else None,
         player_lines=len(player.read_text().splitlines()) if changed else None,
         run_dir=str(run_dir),
@@ -320,6 +382,9 @@ async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: 
     out_dir.mkdir(parents=True)
     if changed:
         shutil.copy(player, out_dir / "player.py")
+    if status == "passed_snapshot" and (work / "player.py").exists():
+        # Keep the model's last (failing) file next to the submitted one, for inspection.
+        shutil.copy(work / "player.py", out_dir / "final-player.py.txt")
     meta_path.write_text(json.dumps(meta, indent=2) + "\n")
     progress(f"{model.slug} gen-{n}: {status} in {elapsed / 60:.1f} min "
              f"({len(turns)} opencode run(s), {selftest_calls} self-test call(s) by the model, "

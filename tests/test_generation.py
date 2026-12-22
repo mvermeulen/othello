@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from gamemaster.generation.harness import TranscriptStats, _summarise_report, opencode_config
+from gamemaster.generation.harness import TranscriptStats, _fallback, _summarise_report, opencode_config
 from gamemaster.generation.models import ModelEntry, load_registry, slugify
 from gamemaster.generation.sandbox import HostServices, agent_command, bwrap_available, run_checker
 from gamemaster.tournament import load_config
@@ -157,7 +157,7 @@ def test_agent_sandbox_isolation_and_stub(tmp_path):
 
     async def go():
         calls = []
-        async with HostServices(work, on_selftest=lambda full, code, out: calls.append((full, code))) as hs:
+        async with HostServices(work, on_selftest=lambda full, code, out, src: calls.append((full, code))) as hs:
             code, out = await _run(agent_command(work, home, hs.rundir, Path("/usr/bin/python3"), ["-c", probe]))
             assert code == 0, out
             # Exactly what the prompt tells the model to type, through a shell, relying on PATH.
@@ -171,3 +171,43 @@ def test_agent_sandbox_isolation_and_stub(tmp_path):
                             "repo": False, "docker": False, "internet": False}
     assert code == 0 and "RESULT: PASS" in out
     assert calls == [(False, 0)] and n == 1
+
+
+@needs_bwrap
+def test_fallback_submits_newest_snapshot_that_passes_full_check(tmp_path):
+    import hashlib
+    snaps = tmp_path / "run" / "snapshots"
+    snaps.mkdir(parents=True)
+
+    def snap(name, src, t):
+        path = snaps / name
+        path.write_text(src)
+        return {"t": t, "full": False, "passed": True, "path": path,
+                "sha256": hashlib.sha256(src.encode()).hexdigest()}
+
+    good = REFERENCE.read_text()
+    # Newest snapshot "passed" a self-test but is broken in later positions.
+    slow = good.replace("    best, best_score = None, None\n",
+                        "    if request.get('move_number', 0) > 20: raise RuntimeError('broken')\n"
+                        "    best, best_score = None, None\n", 1)
+    assert slow != good
+    snapshots = [snap("selftest-01.py", good, 60), snap("selftest-02.py", good, 90),
+                 snap("selftest-03.py", slow, 120)]
+    log = []
+    result = asyncio.run(_fallback(snapshots, final_sha="0" * 64, run_dir=tmp_path / "run",
+                                   progress=log.append, label="t"))
+    assert result["passed"] and result["snapshot"] == "selftest-02.py"
+    # Duplicate copies are checked once: the slow one, then the newest good one.
+    assert [x["snapshot"] for x in result["tried"]] == ["selftest-03.py", "selftest-02.py"]
+    assert result["player"].read_text() == good
+
+
+@needs_bwrap
+def test_fallback_skips_the_final_file_itself(tmp_path):
+    import hashlib
+    path = tmp_path / "selftest-01.py"
+    path.write_text(REFERENCE.read_text())
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    result = asyncio.run(_fallback([{"t": 1, "full": True, "passed": True, "path": path, "sha256": sha}],
+                                   final_sha=sha, run_dir=tmp_path, progress=lambda m: None, label="t"))
+    assert result == {"passed": False, "tried": []}

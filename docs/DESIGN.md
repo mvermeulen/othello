@@ -252,7 +252,8 @@ For each model in the registry (§8.1) and each generation number `n`:
 3. **Run:** `opencode run --standalone --auto --format json` with the generation prompt (`gamemaster/generation/prompt.md`), inside the sandbox (D19). Progress (tool calls and self-test results) is printed live, and the JSON event stream is saved as `run-<k>.jsonl`.
 4. **Check:** when opencode stops, the harness runs the full conformance suite in the checker sandbox. If the player fails and time remains, the report goes back to the model (`--continue`), at most 3 times (D18). The budget is 60 minutes of wall-clock time per generation (D9). If it runs out, opencode is stopped and a final check is run untimed.
 5. **Record:** `players/generated/<slug>/gen-<n>/player.py` (if the model changed the template) and `generation.json`. The JSON holds:
-   - the status: `passed`, `failed_conformance`, `timeout`, `passed_after_timeout`, `no_player` or `not_installed`;
+   - the status: `passed`, `failed_conformance`, `timeout`, `passed_after_timeout`, `passed_snapshot`, `no_player` or `not_installed`;
+   - `passed_snapshot` means the model's last file failed, but an earlier version that passed one of its own self-tests also passes a fresh full check, so that version is submitted. Every passing self-test version is saved under `data/generation/<slug>/gen-<n>/snapshots/`, and at most 3 distinct versions are re-checked, newest first. `final_check` and `final_player_sha256` still describe the last file, which is kept as `final-player.py.txt`, and `fallback` records which version was used. Strict scoring can count only `passed` and `passed_after_timeout`;
    - wall time, model load time, and the number of opencode runs and feedback turns;
    - how often the model ran the self-test itself;
    - tokens, steps and tool calls, per run and in total;

@@ -139,7 +139,7 @@ class HostServices:
     """
 
     def __init__(self, work: Path, ollama_host: str = "127.0.0.1", ollama_port: int = 11434,
-                 on_selftest: Callable[[bool, int, str], Awaitable[None] | None] | None = None):
+                 on_selftest: Callable[[bool, int, str, bytes | None], Awaitable[None] | None] | None = None):
         self.work = work
         self.ollama = (ollama_host, ollama_port)
         self.on_selftest = on_selftest
@@ -191,9 +191,15 @@ class HostServices:
             request = {}
         full = bool(request.get("full"))
         self.selftest_calls += 1
+        # Read the file before checking, so the callback gets exactly the source that was
+        # tested even if the agent rewrites player.py while the suite runs.
+        try:
+            source = (self.work / "player.py").read_bytes()
+        except OSError:
+            source = None
         code, output = await run_checker(self.work, full=full)
         if self.on_selftest:
-            r = self.on_selftest(full, code, output)
+            r = self.on_selftest(full, code, output, source)
             if asyncio.iscoroutine(r):
                 await r
         try:

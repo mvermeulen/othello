@@ -1,7 +1,9 @@
 # Shared runtime for every LLM-written player (DESIGN.md D3, D4, D11).
 # Players are a single standard-library player.py, bind-mounted read-only at
 # /player/player.py by the game master. Nothing else is installed.
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+# Python 3.14, the same minor version as the generation checker (the host's Python),
+# so a player's self-test speed matches its tournament speed (DESIGN.md D22).
+FROM python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

@@ -24,7 +24,9 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
+from pathlib import Path
 
 from .engine import Position, parse_square
 from .match import MatchConfig, play_game
@@ -95,12 +97,54 @@ def _cmd_conformance(args: argparse.Namespace) -> int:
     return 0 if report.passed else 1
 
 
+def _generation_running() -> bool:
+    """True if an `arena generate` process is running on this machine."""
+    me = os.getpid()
+    for d in Path("/proc").glob("[0-9]*"):
+        if int(d.name) == me:
+            continue
+        try:
+            argv = (d / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if any(a.endswith(b"arena") for a in argv) and b"generate" in argv:
+            return True
+    return False
+
+
+def _quiet_ollama() -> None:
+    """Unload Ollama models before a tournament (DESIGN.md D22).
+
+    A loaded model keeps the integrated GPU and some CPU busy and shares the power
+    budget with the CPU, which slows the players' 5 s moves. A model is never
+    unloaded while `arena generate` may be using it.
+    """
+    if _generation_running():
+        print("warning: `arena generate` is running; Ollama models are left loaded, and players will run "
+              "slower than in a quiet tournament (timeouts and search depth are affected)", file=sys.stderr)
+        return
+    try:
+        from .generation.models import Ollama, load_registry
+        ollama = Ollama(load_registry().ollama_url)
+        loaded = ollama.running()
+    except Exception:
+        return  # Ollama not installed or not running: nothing to unload
+    for model in loaded:
+        print(f"unloading Ollama model {model} before the tournament")
+        try:
+            ollama.unload(model)
+        except Exception as e:
+            print(f"warning: could not unload {model}: {e}", file=sys.stderr)
+
+
 def _cmd_tournament_run(args: argparse.Namespace) -> int:
     from .storage import Storage
     from .tournament import load_config, run_tournament
 
     config = load_config(args.config)
     storage = Storage(args.data)
+    if not args.keep_ollama:
+        _quiet_ollama()
     try:
         if args.serve:
             asyncio.run(_run_with_viewer(config, storage, args))
@@ -331,6 +375,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--port", type=int, default=8000, help="viewer port (default 8000)")
     p.add_argument("--watch-delay-ms", type=int, default=0,
                    help="pause after each move so games can be followed (not counted against players)")
+    p.add_argument("--keep-ollama", action="store_true",
+                   help="do not unload Ollama models first (they slow the players down)")
     p.set_defaults(func=_cmd_tournament_run)
     p = tsub.add_parser("list", help="list stored tournaments")
     p.add_argument("--data", default="data")

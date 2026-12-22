@@ -85,7 +85,7 @@ The ratings come from test runs on the main track over all 9 openings; they shif
 | `gamemaster/ratings.py` | Standings, Bradley–Terry ratings (Elo scale, random = 0), best/median per model, cross-table |
 | `openings/` | Versioned opening set and its generator |
 | `configs/` | Tournament configs (`smoke.yaml`, `tournament.example.yaml`) |
-| `docker/player-base/` | Shared player runtime image (Python 3.12, pinned digest) |
+| `docker/player-base/` | Shared player runtime image (Python 3.14, pinned digest) |
 | `gamemaster/api/` | FastAPI server (REST and WebSockets) and the live event bus |
 | `gamemaster/viewer/` | Web viewer (static HTML/CSS/JS) |
 | `gamemaster/generation/` | Generation harness: model registry, bubblewrap sandboxes, opencode runner, prompt |

@@ -27,6 +27,7 @@ from typing import Any, Awaitable, Callable
 
 import yaml
 
+from . import cpus
 from .conformance import run_conformance
 from .match import CRASH, EventCallback, GameRecord, MatchConfig, apply_opening, play_game
 from .players.base import Player, shutdown_process_pool, use_process_pool
@@ -58,14 +59,14 @@ class PlayerEntry:
     sha256: str | None = None
     docker_limits: DockerLimits | None = None
 
-    def make(self) -> Player:
-        """A fresh player instance for one game."""
+    def make(self, cpuset: int | None = None) -> Player:
+        """A fresh player instance for one game; ``cpuset`` pins a Docker player to one core."""
         if self.kind == "baseline":
             p = make_baseline(self.spec, seed=0)
             p.name = self.name
             return p
         if self.kind == "docker":
-            return DockerPlayer(self.spec, name=self.name, limits=self.docker_limits)
+            return DockerPlayer(self.spec, name=self.name, limits=self.docker_limits, cpuset=cpuset)
         if self.kind == "subprocess":
             return SubprocessPlayer(self.spec, name=self.name)
         if self.kind == "http":
@@ -92,6 +93,7 @@ class TournamentConfig:
     require_conformance: bool = True
     launcher: str = "docker"
     anchor: str = "random"
+    pin_cores: bool = True
     raw: dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -197,7 +199,7 @@ def load_config(path: str | Path) -> TournamentConfig:
         malformed_retries=int(raw.get("malformed_retries", 1)),
         concurrency=max(1, int(raw.get("concurrency", 4))),
         require_conformance=bool(raw.get("require_conformance", True)), launcher=launcher,
-        anchor=raw.get("anchor", "random"), raw=raw)
+        anchor=raw.get("anchor", "random"), pin_cores=bool(dl.get("pin_cores", True)), raw=raw)
 
 
 # ---------------------------------------------------------------------------
@@ -223,7 +225,8 @@ def schedule(config: TournamentConfig, eligible: list[PlayerEntry]) -> list[Sche
     return games
 
 
-def environment(config: TournamentConfig, image_id: str | None) -> dict[str, Any]:
+def environment(config: TournamentConfig, image_id: str | None,
+                game_cores: list[int] | None = None) -> dict[str, Any]:
     try:
         commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True,
                                 text=True, timeout=5).stdout.strip() or None
@@ -231,7 +234,8 @@ def environment(config: TournamentConfig, image_id: str | None) -> dict[str, Any
         commit = None
     return {"host": socket.gethostname(), "platform": platform.platform(), "cpus": os.cpu_count(),
             "python": platform.python_version(), "git_commit": commit, "launcher": config.launcher,
-            "player_image_id": image_id}
+            "player_image_id": image_id, "game_cores": game_cores,
+            "core_max_khz": cpus.max_freqs() or None}
 
 
 def _forfeit_record(game: ScheduledGame, config: TournamentConfig, loser_color: str, detail: str) -> GameRecord:
@@ -278,9 +282,11 @@ def _tagged(game: ScheduledGame, config: TournamentConfig, on_event: EventCallba
 
 
 async def _play_one(game: ScheduledGame, config: TournamentConfig,
-                    on_event: EventCallback | None, watch_delay_ms: int = 0) -> GameRecord:
+                    on_event: EventCallback | None, watch_delay_ms: int = 0,
+                    core: int | None = None) -> GameRecord:
     on_event = _tagged(game, config, on_event, watch_delay_ms)
-    black, white = game.black.make(), game.white.make()
+    # Both players of a game share its core: only the side to move is thinking.
+    black, white = game.black.make(cpuset=core), game.white.make(cpuset=core)
     started: list[Player] = []
     try:
         for color, p in (("B", black), ("W", white)):
@@ -303,14 +309,20 @@ async def _play_one(game: ScheduledGame, config: TournamentConfig,
                 pass
 
 
-async def gate_players(config: TournamentConfig, storage: Storage, progress: Progress) -> list[PlayerEntry]:
+async def gate_players(config: TournamentConfig, storage: Storage, progress: Progress,
+                       pool: cpus.CorePool | None = None) -> list[PlayerEntry]:
     eligible = []
     for entry in config.players:
         report = None
         ok = True
         if entry.kind != "baseline" and config.require_conformance:
             progress(f"conformance: {entry.name} ...")
-            report = await run_conformance(entry.make(), time_per_move_ms=config.time_per_move_ms)
+            core = await pool.acquire() if pool else None
+            try:
+                report = await run_conformance(entry.make(cpuset=core), time_per_move_ms=config.time_per_move_ms)
+            finally:
+                if pool:
+                    pool.release(core)
             ok = report.passed
             failed = [c.name for c in report.checks if not c.passed]
             progress(f"conformance: {entry.name} {'PASS' if ok else 'FAIL: ' + '; '.join(failed)}")
@@ -344,17 +356,29 @@ async def run_tournament(config: TournamentConfig, storage: Storage, *, fresh: b
         image_id = await ensure_base_image()
         await cleanup_containers()
 
+    # Pin player containers to the fastest cores, one per concurrent game, and keep
+    # the game master and the baseline process pool off them (DESIGN.md D22).
+    pool = None
+    previous_affinity = None
+    if uses_docker and config.pin_cores:
+        game_cores = cpus.choose_game_cores(config.concurrency)
+        pool = cpus.CorePool(game_cores)
+        previous_affinity = cpus.keep_off(game_cores)
+        progress(f"player containers pinned to cores {game_cores}"
+                 + (f" (fewer than concurrency {config.concurrency})"
+                    if len(game_cores) < config.concurrency else ""))
+
     stored_config = {**config.raw, **config.immutable(), "name": config.name}
     if existing:
         progress(f"resuming tournament {config.id}")
         storage.set_status(config.id, "running")
     else:
-        storage.create_tournament(config.id, config.name, stored_config, environment(config, image_id))
+        storage.create_tournament(config.id, config.name, stored_config, environment(config, image_id, pool.cores if pool else None))
 
     workers = max(2, min(os.cpu_count() or 2, config.concurrency * 2))
     use_process_pool(workers)
     try:
-        eligible = await gate_players(config, storage, progress)
+        eligible = await gate_players(config, storage, progress, pool)
         if len(eligible) < 2:
             raise ConfigError("fewer than two eligible players")
         all_games = schedule(config, eligible)
@@ -369,7 +393,14 @@ async def run_tournament(config: TournamentConfig, storage: Storage, *, fresh: b
 
         async def worker(game: ScheduledGame) -> None:
             async with sem:
-                record = await _play_one(game, config, on_event, watch_delay_ms)
+                # Only games with a Docker player need a core; baseline-only games run in the pool.
+                pinned = pool is not None and "docker" in (game.black.kind, game.white.kind)
+                core = await pool.acquire() if pinned else None
+                try:
+                    record = await _play_one(game, config, on_event, watch_delay_ms, core)
+                finally:
+                    if pinned:
+                        pool.release(core)
                 storage.save_game(config.id, game.opening.id, record)
                 counter["n"] += 1
                 inf = f"  [{record.termination} by {record.infraction['player']}]" if record.infraction else ""
@@ -391,5 +422,6 @@ async def run_tournament(config: TournamentConfig, storage: Storage, *, fresh: b
                 "eligible": [p.name for p in eligible]}
     finally:
         shutdown_process_pool()
+        cpus.restore(previous_affinity)
         if uses_docker:
             await cleanup_containers()

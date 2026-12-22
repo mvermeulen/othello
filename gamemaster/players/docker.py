@@ -8,6 +8,8 @@ base image, with:
   the game master reaches the container by its IP on that network
 * CPU, memory and process limits, a read-only root filesystem, no
   capabilities, and an unprivileged user
+* optionally pinned to one CPU core (tournaments pin both players of a game to
+  one of the fastest cores; see gamemaster/cpus.py)
 
 Tournaments start fresh containers for every game.
 """
@@ -24,7 +26,7 @@ from typing import Any
 
 from .http import HttpPlayer, PlayerUnavailable
 
-BASE_IMAGE = "othello-player-python:1"
+BASE_IMAGE = "othello-player-python:2"
 NETWORK = "othello-players"
 CONTAINER_PORT = 8000
 DOCKERFILE_DIR = Path(__file__).resolve().parents[2] / "docker" / "player-base"
@@ -81,7 +83,8 @@ def file_sha256(path: Path) -> str:
 class DockerPlayer(HttpPlayer):
     def __init__(self, path: str | Path, name: str | None = None, image: str = BASE_IMAGE,
                  network: str = NETWORK, limits: DockerLimits | None = None,
-                 startup_timeout_s: float = 10.0):
+                 startup_timeout_s: float = 10.0, cpuset: int | None = None):
+        self.cpuset = cpuset
         self.file = player_file(path)
         self.sha256 = file_sha256(self.file)
         self.image = image
@@ -101,6 +104,7 @@ class DockerPlayer(HttpPlayer):
             "--name", self.container_name,
             "--network", self.network,
             f"--cpus={self.limits.cpus}",
+            *([f"--cpuset-cpus={self.cpuset}"] if self.cpuset is not None else []),
             f"--memory={self.limits.memory}", f"--memory-swap={self.limits.memory}",
             f"--pids-limit={self.limits.pids}",
             "--read-only", "--tmpfs", "/tmp:size=16m",

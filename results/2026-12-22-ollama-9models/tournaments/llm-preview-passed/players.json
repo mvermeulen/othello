@@ -1,0 +1,607 @@
+[
+  {
+    "name": "gemma4-12b/gen-1",
+    "kind": "docker",
+    "spec": "results/2026-12-22-ollama-9models/players/gemma4-12b/gen-1",
+    "model_group": "gemma4-12b",
+    "sha256": "9e1e2a2ff83ca58060e2b71838fafc1cbe18576531f87c26a072a7eb94ff9c06",
+    "info": {
+      "name": "GemmaOthello",
+      "version": "1.0",
+      "author_model": "gemma4:12b-ctx256k",
+      "protocol": 1
+    },
+    "conformance": {
+      "player": "gemma4-12b/gen-1",
+      "passed": true,
+      "info": {
+        "name": "GemmaOthello",
+        "version": "1.0",
+        "author_model": "gemma4:12b-ctx256k",
+        "protocol": 1
+      },
+      "latency_ms": {
+        "median": 2.070727990940213,
+        "p95": 263,
+        "max": 627
+      },
+      "checks": [
+        {
+          "name": "startup and /health",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "/info",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [after-pass] (6/6 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [basic] (3/3 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [endgame] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [midgame] (30/30 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [opening] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [single] (11/11 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [trap] (7/7 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "accepts legal_moves field (assisted track)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ignores unknown request fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "handles concurrent requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "full game vs random as black (main track)",
+          "passed": true,
+          "detail": "result B, 44-20"
+        },
+        {
+          "name": "full game vs random as white (main track)",
+          "passed": true,
+          "detail": "result B, 40-24"
+        },
+        {
+          "name": "full game vs random as black (assisted track)",
+          "passed": true,
+          "detail": "result B, 41-23"
+        },
+        {
+          "name": "full game vs random as white (assisted track)",
+          "passed": true,
+          "detail": "result W, 21-43"
+        }
+      ]
+    },
+    "eligible": true
+  },
+  {
+    "name": "gemma4-12b/gen-2",
+    "kind": "docker",
+    "spec": "results/2026-12-22-ollama-9models/players/gemma4-12b/gen-2",
+    "model_group": "gemma4-12b",
+    "sha256": "8cc0d9988476d70501286e1f6fbdb9bb38ed344ab807a31d11f2b3a7eaeebffe",
+    "info": {
+      "name": "gemma4-othello",
+      "version": "1.0",
+      "author_model": "gemma4:12b-ctx256k",
+      "protocol": 1
+    },
+    "conformance": {
+      "player": "gemma4-12b/gen-2",
+      "passed": true,
+      "info": {
+        "name": "gemma4-othello",
+        "version": "1.0",
+        "author_model": "gemma4:12b-ctx256k",
+        "protocol": 1
+      },
+      "latency_ms": {
+        "median": 4,
+        "p95": 665.0412799790502,
+        "max": 2002.1777290094178
+      },
+      "checks": [
+        {
+          "name": "startup and /health",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "/info",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [after-pass] (6/6 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [basic] (3/3 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [endgame] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [midgame] (30/30 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [opening] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [single] (11/11 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [trap] (7/7 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "accepts legal_moves field (assisted track)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ignores unknown request fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "handles concurrent requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "full game vs random as black (main track)",
+          "passed": true,
+          "detail": "result B, 61-3"
+        },
+        {
+          "name": "full game vs random as white (main track)",
+          "passed": true,
+          "detail": "result W, 19-45"
+        },
+        {
+          "name": "full game vs random as black (assisted track)",
+          "passed": true,
+          "detail": "result B, 54-10"
+        },
+        {
+          "name": "full game vs random as white (assisted track)",
+          "passed": true,
+          "detail": "result W, 15-49"
+        }
+      ]
+    },
+    "eligible": true
+  },
+  {
+    "name": "gemma4-12b/gen-3",
+    "kind": "docker",
+    "spec": "results/2026-12-22-ollama-9models/players/gemma4-12b/gen-3",
+    "model_group": "gemma4-12b",
+    "sha256": "e189859316d5d2c5fe94332bd1865fec1b63e98debcc6ecbe09ddabcd6f3e869",
+    "info": {
+      "name": "GemmaOthello",
+      "version": "1.0",
+      "author_model": "gemma4:12b-ctx256k",
+      "protocol": 1
+    },
+    "conformance": {
+      "player": "gemma4-12b/gen-3",
+      "passed": true,
+      "info": {
+        "name": "GemmaOthello",
+        "version": "1.0",
+        "author_model": "gemma4:12b-ctx256k",
+        "protocol": 1
+      },
+      "latency_ms": {
+        "median": 76.3183715059422,
+        "p95": 491,
+        "max": 2806.078825989971
+      },
+      "checks": [
+        {
+          "name": "startup and /health",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "/info",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [after-pass] (6/6 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [basic] (3/3 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [endgame] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [midgame] (30/30 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [opening] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [single] (11/11 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [trap] (7/7 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "accepts legal_moves field (assisted track)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ignores unknown request fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "handles concurrent requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "full game vs random as black (main track)",
+          "passed": true,
+          "detail": "result B, 53-11"
+        },
+        {
+          "name": "full game vs random as white (main track)",
+          "passed": true,
+          "detail": "result W, 11-53"
+        },
+        {
+          "name": "full game vs random as black (assisted track)",
+          "passed": true,
+          "detail": "result B, 37-27"
+        },
+        {
+          "name": "full game vs random as white (assisted track)",
+          "passed": true,
+          "detail": "result W, 18-45"
+        }
+      ]
+    },
+    "eligible": true
+  },
+  {
+    "name": "greedy",
+    "kind": "baseline",
+    "spec": "greedy",
+    "model_group": null,
+    "sha256": null,
+    "info": null,
+    "conformance": null,
+    "eligible": true
+  },
+  {
+    "name": "minimax2",
+    "kind": "baseline",
+    "spec": "minimax2",
+    "model_group": null,
+    "sha256": null,
+    "info": null,
+    "conformance": null,
+    "eligible": true
+  },
+  {
+    "name": "minimax4",
+    "kind": "baseline",
+    "spec": "minimax4",
+    "model_group": null,
+    "sha256": null,
+    "info": null,
+    "conformance": null,
+    "eligible": true
+  },
+  {
+    "name": "ornith-15-9b-pp15/gen-3",
+    "kind": "docker",
+    "spec": "results/2026-12-22-ollama-9models/players/ornith-15-9b-pp15/gen-3",
+    "model_group": "ornith-15-9b-pp15",
+    "sha256": "e89a4ec0c7f4beb976135bcaf48f276e720e0ae0485001d0fabc3c09cb1443a4",
+    "info": {
+      "name": "ornith-othello",
+      "version": "1.0",
+      "author_model": "ornith-1.5:9b-ctx256k",
+      "protocol": 1
+    },
+    "conformance": {
+      "player": "ornith-15-9b-pp15/gen-3",
+      "passed": true,
+      "info": {
+        "name": "ornith-othello",
+        "version": "1.0",
+        "author_model": "ornith-1.5:9b-ctx256k",
+        "protocol": 1
+      },
+      "latency_ms": {
+        "median": 1,
+        "p95": 1,
+        "max": 1.7302570049650967
+      },
+      "checks": [
+        {
+          "name": "startup and /health",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "/info",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [after-pass] (6/6 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [basic] (3/3 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [endgame] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [midgame] (30/30 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [opening] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [single] (11/11 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [trap] (7/7 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "accepts legal_moves field (assisted track)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ignores unknown request fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "handles concurrent requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "full game vs random as black (main track)",
+          "passed": true,
+          "detail": "result B, 44-20"
+        },
+        {
+          "name": "full game vs random as white (main track)",
+          "passed": true,
+          "detail": "result B, 40-24"
+        },
+        {
+          "name": "full game vs random as black (assisted track)",
+          "passed": true,
+          "detail": "result B, 41-23"
+        },
+        {
+          "name": "full game vs random as white (assisted track)",
+          "passed": true,
+          "detail": "result W, 21-43"
+        }
+      ]
+    },
+    "eligible": true
+  },
+  {
+    "name": "positional",
+    "kind": "baseline",
+    "spec": "positional",
+    "model_group": null,
+    "sha256": null,
+    "info": null,
+    "conformance": null,
+    "eligible": true
+  },
+  {
+    "name": "random",
+    "kind": "baseline",
+    "spec": "random",
+    "model_group": null,
+    "sha256": null,
+    "info": null,
+    "conformance": null,
+    "eligible": true
+  },
+  {
+    "name": "reference",
+    "kind": "docker",
+    "spec": "players/reference",
+    "model_group": "human",
+    "sha256": "d47dc7383a0438a3d4822ef80685a13f731d474f1e340107b6c32fc4b701b1d4",
+    "info": {
+      "name": "reference-positional",
+      "version": "1.0",
+      "author_model": "human-reference",
+      "protocol": 1
+    },
+    "conformance": {
+      "player": "reference",
+      "passed": true,
+      "info": {
+        "name": "reference-positional",
+        "version": "1.0",
+        "author_model": "human-reference",
+        "protocol": 1
+      },
+      "latency_ms": {
+        "median": 0.8292509883176535,
+        "p95": 1,
+        "max": 2
+      },
+      "checks": [
+        {
+          "name": "startup and /health",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "/info",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [after-pass] (6/6 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [basic] (3/3 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [endgame] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [midgame] (30/30 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [opening] (10/10 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [single] (11/11 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positions [trap] (7/7 legal)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "accepts legal_moves field (assisted track)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ignores unknown request fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "handles concurrent requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "full game vs random as black (main track)",
+          "passed": true,
+          "detail": "result B, 46-18"
+        },
+        {
+          "name": "full game vs random as white (main track)",
+          "passed": true,
+          "detail": "result W, 28-36"
+        },
+        {
+          "name": "full game vs random as black (assisted track)",
+          "passed": true,
+          "detail": "result W, 30-34"
+        },
+        {
+          "name": "full game vs random as white (assisted track)",
+          "passed": true,
+          "detail": "result W, 18-46"
+        }
+      ]
+    },
+    "eligible": true
+  }
+]

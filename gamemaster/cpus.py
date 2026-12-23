@@ -11,17 +11,22 @@ from __future__ import annotations
 
 import asyncio
 import os
+from collections.abc import Iterable
 from pathlib import Path
 
 SYS_CPU = Path("/sys/devices/system/cpu")
 
 
-def max_freqs(sys_cpu: Path = SYS_CPU) -> dict[int, int]:
-    """Maximum frequency (kHz) of each online CPU this process may use; empty if unknown."""
-    try:
-        allowed = os.sched_getaffinity(0)
-    except (AttributeError, OSError):
-        allowed = set(range(os.cpu_count() or 1))
+def max_freqs(sys_cpu: Path = SYS_CPU, cpus: Iterable[int] | None = None) -> dict[int, int]:
+    """Maximum frequency (kHz) of each CPU in `cpus` (default: every CPU this process may
+    use); empty if unknown."""
+    if cpus is not None:
+        allowed = set(cpus)
+    else:
+        try:
+            allowed = os.sched_getaffinity(0)
+        except (AttributeError, OSError):
+            allowed = set(range(os.cpu_count() or 1))
     out = {}
     for cpu in sorted(allowed):
         f = sys_cpu / f"cpu{cpu}" / "cpufreq" / "cpuinfo_max_freq"

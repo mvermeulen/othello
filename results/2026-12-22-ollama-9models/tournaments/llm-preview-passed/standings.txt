@@ -1,0 +1,32 @@
+Tournament llm-preview-passed (finished)
+
+Track: main   (90 games; rating = Bradley-Terry on the Elo scale, random = 0)
+   #  player                    rating  games        W-D-L     pts   discs  infractions
+   1  minimax4                     393     18       17-0-1    17.0   +29.4  -
+   2  gemma4-12b/gen-2             269     18       13-0-5    13.0   +15.7  -
+   3  gemma4-12b/gen-3             269     18       13-0-5    13.0   +17.1  -
+   4  minimax2                     269     18       13-0-5    13.0   +10.4  -
+   5  positional                   137     18       8-0-10     8.0    -4.9  -
+   6  reference                    137     18       8-0-10     8.0    +2.3  -
+   7  gemma4-12b/gen-1              57     18       5-0-13     5.0   -15.9  -
+   8  greedy                        57     18       5-0-13     5.0   -15.4  -
+   9  ornith-15-9b-pp15/gen-3       57     18       5-0-13     5.0   -18.7  -
+  10  random                         0     18       3-0-15     3.0   -20.1  -
+
+  by model group (best / median rating):
+    gemma4-12b               players=3  best=269.2 (gemma4-12b/gen-2)  median=269.2
+    human                    players=1  best=136.9 (reference)  median=136.9
+    ornith-15-9b-pp15        players=1  best=57.3 (ornith-15-9b-pp15/gen-3)  median=57.3
+
+  cross-table (row vs column, W-D-L):
+                                  1       2       3       4       5       6       7       8       9      10
+  minimax4                        ·   1-0-1   2-0-0   2-0-0   2-0-0   2-0-0   2-0-0   2-0-0   2-0-0   2-0-0
+  gemma4-12b/gen-2            1-0-1       ·   1-0-1   1-0-1   1-0-1   1-0-1   2-0-0   2-0-0   2-0-0   2-0-0
+  gemma4-12b/gen-3            0-0-2   1-0-1       ·   1-0-1   2-0-0   1-0-1   2-0-0   2-0-0   2-0-0   2-0-0
+  minimax2                    0-0-2   1-0-1   1-0-1       ·   2-0-0   2-0-0   2-0-0   2-0-0   2-0-0   1-0-1
+  positional                  0-0-2   1-0-1   0-0-2   0-0-2       ·   2-0-0   1-0-1   1-0-1   1-0-1   2-0-0
+  reference                   0-0-2   1-0-1   1-0-1   0-0-2   0-0-2       ·   2-0-0   1-0-1   2-0-0   1-0-1
+  gemma4-12b/gen-1            0-0-2   0-0-2   0-0-2   0-0-2   1-0-1   0-0-2       ·   1-0-1   1-0-1   2-0-0
+  greedy                      0-0-2   0-0-2   0-0-2   0-0-2   1-0-1   1-0-1   1-0-1       ·   1-0-1   1-0-1
+  ornith-15-9b-pp15/gen-3     0-0-2   0-0-2   0-0-2   0-0-2   1-0-1   0-0-2   1-0-1   1-0-1       ·   2-0-0
+  random                      0-0-2   0-0-2   0-0-2   1-0-1   0-0-2   1-0-1   0-0-2   1-0-1   0-0-2       ·

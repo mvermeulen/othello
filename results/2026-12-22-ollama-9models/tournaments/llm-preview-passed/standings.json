@@ -1,0 +1,414 @@
+{
+  "tournament": {
+    "id": "llm-preview-passed",
+    "name": "llm-preview-passed",
+    "status": "finished",
+    "created_at": 1798052018.8576617,
+    "finished_at": 1798052172.6036751
+  },
+  "anchor": "random",
+  "players": [
+    {
+      "name": "gemma4-12b/gen-1",
+      "kind": "docker",
+      "model_group": "gemma4-12b",
+      "eligible": true,
+      "sha256": "9e1e2a2ff83ca58060e2b71838fafc1cbe18576531f87c26a072a7eb94ff9c06",
+      "info": {
+        "name": "GemmaOthello",
+        "version": "1.0",
+        "author_model": "gemma4:12b-ctx256k",
+        "protocol": 1
+      },
+      "conformance_passed": true
+    },
+    {
+      "name": "gemma4-12b/gen-2",
+      "kind": "docker",
+      "model_group": "gemma4-12b",
+      "eligible": true,
+      "sha256": "8cc0d9988476d70501286e1f6fbdb9bb38ed344ab807a31d11f2b3a7eaeebffe",
+      "info": {
+        "name": "gemma4-othello",
+        "version": "1.0",
+        "author_model": "gemma4:12b-ctx256k",
+        "protocol": 1
+      },
+      "conformance_passed": true
+    },
+    {
+      "name": "gemma4-12b/gen-3",
+      "kind": "docker",
+      "model_group": "gemma4-12b",
+      "eligible": true,
+      "sha256": "e189859316d5d2c5fe94332bd1865fec1b63e98debcc6ecbe09ddabcd6f3e869",
+      "info": {
+        "name": "GemmaOthello",
+        "version": "1.0",
+        "author_model": "gemma4:12b-ctx256k",
+        "protocol": 1
+      },
+      "conformance_passed": true
+    },
+    {
+      "name": "greedy",
+      "kind": "baseline",
+      "model_group": null,
+      "eligible": true,
+      "sha256": null,
+      "info": null,
+      "conformance_passed": null
+    },
+    {
+      "name": "minimax2",
+      "kind": "baseline",
+      "model_group": null,
+      "eligible": true,
+      "sha256": null,
+      "info": null,
+      "conformance_passed": null
+    },
+    {
+      "name": "minimax4",
+      "kind": "baseline",
+      "model_group": null,
+      "eligible": true,
+      "sha256": null,
+      "info": null,
+      "conformance_passed": null
+    },
+    {
+      "name": "ornith-15-9b-pp15/gen-3",
+      "kind": "docker",
+      "model_group": "ornith-15-9b-pp15",
+      "eligible": true,
+      "sha256": "e89a4ec0c7f4beb976135bcaf48f276e720e0ae0485001d0fabc3c09cb1443a4",
+      "info": {
+        "name": "ornith-othello",
+        "version": "1.0",
+        "author_model": "ornith-1.5:9b-ctx256k",
+        "protocol": 1
+      },
+      "conformance_passed": true
+    },
+    {
+      "name": "positional",
+      "kind": "baseline",
+      "model_group": null,
+      "eligible": true,
+      "sha256": null,
+      "info": null,
+      "conformance_passed": null
+    },
+    {
+      "name": "random",
+      "kind": "baseline",
+      "model_group": null,
+      "eligible": true,
+      "sha256": null,
+      "info": null,
+      "conformance_passed": null
+    },
+    {
+      "name": "reference",
+      "kind": "docker",
+      "model_group": "human",
+      "eligible": true,
+      "sha256": "d47dc7383a0438a3d4822ef80685a13f731d474f1e340107b6c32fc4b701b1d4",
+      "info": {
+        "name": "reference-positional",
+        "version": "1.0",
+        "author_model": "human-reference",
+        "protocol": 1
+      },
+      "conformance_passed": true
+    }
+  ],
+  "tracks": [
+    {
+      "track": "main",
+      "games": 90,
+      "standings": [
+        {
+          "player": "minimax4",
+          "group": null,
+          "games": 18,
+          "wins": 17,
+          "draws": 0,
+          "losses": 1,
+          "points": 17.0,
+          "avg_disc_diff": 29.44,
+          "infractions": {},
+          "rating": 393.0
+        },
+        {
+          "player": "gemma4-12b/gen-2",
+          "group": "gemma4-12b",
+          "games": 18,
+          "wins": 13,
+          "draws": 0,
+          "losses": 5,
+          "points": 13.0,
+          "avg_disc_diff": 15.67,
+          "infractions": {},
+          "rating": 269.2
+        },
+        {
+          "player": "gemma4-12b/gen-3",
+          "group": "gemma4-12b",
+          "games": 18,
+          "wins": 13,
+          "draws": 0,
+          "losses": 5,
+          "points": 13.0,
+          "avg_disc_diff": 17.11,
+          "infractions": {},
+          "rating": 269.2
+        },
+        {
+          "player": "minimax2",
+          "group": null,
+          "games": 18,
+          "wins": 13,
+          "draws": 0,
+          "losses": 5,
+          "points": 13.0,
+          "avg_disc_diff": 10.44,
+          "infractions": {},
+          "rating": 269.2
+        },
+        {
+          "player": "positional",
+          "group": null,
+          "games": 18,
+          "wins": 8,
+          "draws": 0,
+          "losses": 10,
+          "points": 8.0,
+          "avg_disc_diff": -4.89,
+          "infractions": {},
+          "rating": 136.9
+        },
+        {
+          "player": "reference",
+          "group": "human",
+          "games": 18,
+          "wins": 8,
+          "draws": 0,
+          "losses": 10,
+          "points": 8.0,
+          "avg_disc_diff": 2.33,
+          "infractions": {},
+          "rating": 136.9
+        },
+        {
+          "player": "gemma4-12b/gen-1",
+          "group": "gemma4-12b",
+          "games": 18,
+          "wins": 5,
+          "draws": 0,
+          "losses": 13,
+          "points": 5.0,
+          "avg_disc_diff": -15.89,
+          "infractions": {},
+          "rating": 57.3
+        },
+        {
+          "player": "greedy",
+          "group": null,
+          "games": 18,
+          "wins": 5,
+          "draws": 0,
+          "losses": 13,
+          "points": 5.0,
+          "avg_disc_diff": -15.44,
+          "infractions": {},
+          "rating": 57.3
+        },
+        {
+          "player": "ornith-15-9b-pp15/gen-3",
+          "group": "ornith-15-9b-pp15",
+          "games": 18,
+          "wins": 5,
+          "draws": 0,
+          "losses": 13,
+          "points": 5.0,
+          "avg_disc_diff": -18.67,
+          "infractions": {},
+          "rating": 57.3
+        },
+        {
+          "player": "random",
+          "group": null,
+          "games": 18,
+          "wins": 3,
+          "draws": 0,
+          "losses": 15,
+          "points": 3.0,
+          "avg_disc_diff": -20.11,
+          "infractions": {},
+          "rating": 0.0
+        }
+      ],
+      "groups": [
+        {
+          "group": "gemma4-12b",
+          "players": 3,
+          "best": "gemma4-12b/gen-2",
+          "best_rating": 269.2,
+          "median_rating": 269.2
+        },
+        {
+          "group": "human",
+          "players": 1,
+          "best": "reference",
+          "best_rating": 136.9,
+          "median_rating": 136.9
+        },
+        {
+          "group": "ornith-15-9b-pp15",
+          "players": 1,
+          "best": "ornith-15-9b-pp15/gen-3",
+          "best_rating": 57.3,
+          "median_rating": 57.3
+        }
+      ],
+      "cross_table": {
+        "players": [
+          "minimax4",
+          "gemma4-12b/gen-2",
+          "gemma4-12b/gen-3",
+          "minimax2",
+          "positional",
+          "reference",
+          "gemma4-12b/gen-1",
+          "greedy",
+          "ornith-15-9b-pp15/gen-3",
+          "random"
+        ],
+        "cells": [
+          [
+            "\u00b7",
+            "1-0-1",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0"
+          ],
+          [
+            "1-0-1",
+            "\u00b7",
+            "1-0-1",
+            "1-0-1",
+            "1-0-1",
+            "1-0-1",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0"
+          ],
+          [
+            "0-0-2",
+            "1-0-1",
+            "\u00b7",
+            "1-0-1",
+            "2-0-0",
+            "1-0-1",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0"
+          ],
+          [
+            "0-0-2",
+            "1-0-1",
+            "1-0-1",
+            "\u00b7",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "2-0-0",
+            "1-0-1"
+          ],
+          [
+            "0-0-2",
+            "1-0-1",
+            "0-0-2",
+            "0-0-2",
+            "\u00b7",
+            "2-0-0",
+            "1-0-1",
+            "1-0-1",
+            "1-0-1",
+            "2-0-0"
+          ],
+          [
+            "0-0-2",
+            "1-0-1",
+            "1-0-1",
+            "0-0-2",
+            "0-0-2",
+            "\u00b7",
+            "2-0-0",
+            "1-0-1",
+            "2-0-0",
+            "1-0-1"
+          ],
+          [
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "1-0-1",
+            "0-0-2",
+            "\u00b7",
+            "1-0-1",
+            "1-0-1",
+            "2-0-0"
+          ],
+          [
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "1-0-1",
+            "1-0-1",
+            "1-0-1",
+            "\u00b7",
+            "1-0-1",
+            "1-0-1"
+          ],
+          [
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "1-0-1",
+            "0-0-2",
+            "1-0-1",
+            "1-0-1",
+            "\u00b7",
+            "2-0-0"
+          ],
+          [
+            "0-0-2",
+            "0-0-2",
+            "0-0-2",
+            "1-0-1",
+            "0-0-2",
+            "1-0-1",
+            "0-0-2",
+            "1-0-1",
+            "0-0-2",
+            "\u00b7"
+          ]
+        ]
+      }
+    }
+  ]
+}

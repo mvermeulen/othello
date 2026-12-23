@@ -260,10 +260,19 @@ def _cmd_tournament_standings(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_tournament_archive(args: argparse.Namespace) -> int:
+    from .storage import Storage
+    from .tournament_archive import export_tournament
+
+    dest = export_tournament(Storage(args.data), args.id, args.run)
+    print(f"archived to {dest}")
+    return 0
+
+
 def _cmd_docker_cleanup(args: argparse.Namespace) -> int:
     from .players.docker import cleanup_containers
 
-    n = asyncio.run(cleanup_containers())
+    n = asyncio.run(cleanup_containers("all" if args.all else "mine"))
     print(f"removed {n} container(s)")
     return 0
 
@@ -397,6 +406,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.add_argument("--data", default="data")
     p.set_defaults(func=_cmd_tournament_standings)
+    p = tsub.add_parser("archive", help="add a finished tournament to an archived run (results/RUN)")
+    p.add_argument("id")
+    p.add_argument("run", help="archived run under results/, e.g. 2026-12-22-ollama-9models")
+    p.add_argument("--data", default="data")
+    p.set_defaults(func=_cmd_tournament_archive)
 
     p = sub.add_parser("serve", help="serve the web viewer for stored results")
     p.add_argument("--data", default="data")
@@ -432,6 +446,8 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("docker", help="Docker helpers")
     dsub = d.add_subparsers(dest="docker_command", required=True)
     p = dsub.add_parser("cleanup", help="remove leftover player containers")
+    p.add_argument("--all", action="store_true",
+                   help="also remove containers of tournaments that are still running")
     p.set_defaults(func=_cmd_docker_cleanup)
     return parser
 

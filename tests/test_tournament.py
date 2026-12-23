@@ -243,3 +243,37 @@ def test_docker_tournament(tmp_path):
     env = storage.get_tournament("dockerized")["environment"]
     assert env["launcher"] == "docker" and env["player_image_id"].startswith("sha256:")
     assert all(g["termination"] == "normal" for g in storage.games("dockerized"))
+
+
+def test_archive_finished_tournament_into_run(tmp_path):
+    import gzip
+    import json
+
+    from gamemaster.generation.archive import Scrubber
+    from gamemaster.tournament_archive import export_tournament
+
+    body = """
+        name: small
+        opening_ids: [standard]
+        launcher: subprocess
+        players:
+          - baseline: random
+          - baseline: greedy
+    """
+    storage = Storage(tmp_path / "data")
+    _run(load_config(write_config(tmp_path, body)), storage)
+    results = tmp_path / "results"
+    (results / "run-1").mkdir(parents=True)
+    sc = Scrubber(root=tmp_path, home=tmp_path / "nohome", host="secrethost")
+    dest = export_tournament(storage, "small", "run-1", results_root=results, scrubber=sc,
+                             standings_text="Tournament small on secrethost\n")
+    assert dest == results / "run-1" / "tournaments" / "small"
+    assert (dest / "standings.txt").read_text() == "Tournament small on local\n"
+    assert json.loads((dest / "tournament.json").read_text())["environment"]["host"] == "local"
+    assert len((dest / "games.csv").read_text().splitlines()) == 3   # header + 2 games
+    with gzip.open(dest / "games.jsonl.gz", "rt") as f:
+        assert [json.loads(line)["tournament_id"] for line in f] == ["small", "small"]
+    standings = json.loads((dest / "standings.json").read_text())
+    assert {s["player"] for s in standings["tracks"][0]["standings"]} == {"random", "greedy"}
+    with pytest.raises(ValueError, match="already exists"):
+        export_tournament(storage, "small", "run-1", results_root=results, scrubber=sc, standings_text="")

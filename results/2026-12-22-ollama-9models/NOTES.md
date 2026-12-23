@@ -50,11 +50,52 @@ the exception, at about 19 tok/s from an 8 GB file, so it must read far less tha
 file per token. At about 9 to 12 tok/s for the 9B models, one 16,384-token response takes
 roughly 25 minutes of the 60-minute budget.
 
-## Preliminary play strength
+## Tournament results
 
-Before this archive, the three gemma4 players were tried against the baselines in small test
-tournaments (not part of this record): gen-1 rated about 62 (random = 0, greedy about 0 to 70),
-gen-2 about 352 (above positional), and gen-3 failed the tournament conformance gate on one
-position by going over 5 s per move (fixed-depth search with no clock). The tournament configs
-`configs/llm-preview.yaml` and `configs/llm-tournament.yaml` now read their players from this
-archive.
+The 4 players that passed generation (gemma4 gens 1 to 3, ornith-pp15 gen-3) played the
+reference ladder in two tournaments, both archived under [tournaments/](tournaments/)
+(standings, every game, players and environment):
+
+- [llm-v1-passed](tournaments/llm-v1-passed/standings.txt): the full tournament
+  (`configs/llm-tournament-passed.yaml`), 10 players, 9 openings x 2 colours, 810 games.
+- [llm-preview-passed](tournaments/llm-preview-passed/standings.txt): the preview
+  (`configs/llm-preview-passed.yaml`), standard start only, 90 games. Its ratings bunch into
+  equal values because deterministic players repeat the same game; use the full tournament.
+
+Full tournament (Bradley-Terry on the Elo scale, random = 0; 162 games each):
+
+| # | player | rating | W-D-L | avg disc margin |
+|---|---|---|---|---|
+| 1 | minimax4 (baseline) | 644 | 148-2-12 | +25.5 |
+| 2 | minimax2 (baseline) | 473 | 125-1-36 | +13.3 |
+| 3 | **gemma4-12b/gen-3** | **394** | 112-0-50 | +18.5 |
+| 4 | **gemma4-12b/gen-2** | **353** | 104-1-57 | +11.8 |
+| 5 | positional (baseline) | 300 | 93-3-66 | +3.6 |
+| 6 | reference (hand-written) | 251 | 84-2-76 | −0.4 |
+| 7 | random (baseline) | 0 | 37-3-122 | −15.8 |
+| 8 | **gemma4-12b/gen-1** | **−12** | 35-3-124 | −18.4 |
+| 9 | **ornith-15-9b-pp15/gen-3** | **−24** | 33-3-126 | −18.7 |
+| 10 | greedy (baseline) | −52 | 30-0-132 | −19.4 |
+
+By model (best / median of its generations): gemma4-12b 394 / 353; ornith-15-9b-pp15 −24 / −24
+(its only passing generation). Every other model has no player.
+
+- gemma4 gen-2 and gen-3 play between positional and minimax2. gen-3 searches to a fixed depth
+  with no clock (slowest move 2.5 s here, within the 5 s limit). gen-2 has a colour bug: 75-6
+  as Black but 29-51 as White (its search window is inverted for White), and its slowest move
+  took 4.5 s, close to the limit.
+- gemma4 gen-1 and ornith-pp15 gen-3 are legal but weak: level with random and greedy. gen-1's
+  square weights are backwards (X- and C-squares scored as good).
+- No player broke a rule or ran out of time in either tournament.
+
+**Replayed games.** In the first pass of the full tournament, 8 games (gemma4 gen-2 vs
+positional x 7, gemma4 gen-3 vs positional x 1) ended as "crash" within the same 4 seconds.
+They were caused by the operator, not the players: a test suite run at the same time started
+its own Docker tournament, whose container cleanup removed every player container on the
+machine, including the live ones. The 8 games were removed and replayed (all 810 games now
+ended normally), and cleanup now only removes a run's own containers and those of dead
+processes. Before the replay gen-2 was rated 321 and gen-3 388.
+
+Both tournaments' `tournament.json` also corrects `core_max_khz`: as recorded it listed the
+game master's own (3.5 GHz) cores instead of the game cores (5.09 GHz), a reporting bug since
+fixed; the games themselves ran on the fast cores.

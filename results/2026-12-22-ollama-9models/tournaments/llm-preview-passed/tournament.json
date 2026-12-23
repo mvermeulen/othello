@@ -1,0 +1,102 @@
+{
+  "id": "llm-preview-passed",
+  "name": "llm-preview-passed",
+  "config": {
+    "anchor": "random",
+    "concurrency": 4,
+    "docker": {
+      "cpus": 1,
+      "memory": "512m"
+    },
+    "launcher": "docker",
+    "malformed_retries": 1,
+    "name": "llm-preview-passed",
+    "opening_ids": [
+      "standard"
+    ],
+    "openings": "openings/v1.json",
+    "openings_version": 1,
+    "players": [
+      {
+        "baseline": "random"
+      },
+      {
+        "baseline": "greedy"
+      },
+      {
+        "baseline": "positional"
+      },
+      {
+        "baseline": "minimax2"
+      },
+      {
+        "baseline": "minimax4"
+      },
+      {
+        "group": "human",
+        "name": "reference",
+        "path": "players/reference"
+      },
+      {
+        "group": "gemma4-12b",
+        "name": "gemma4-12b/gen-1",
+        "path": "results/2026-12-22-ollama-9models/players/gemma4-12b/gen-1"
+      },
+      {
+        "group": "gemma4-12b",
+        "name": "gemma4-12b/gen-2",
+        "path": "results/2026-12-22-ollama-9models/players/gemma4-12b/gen-2"
+      },
+      {
+        "group": "gemma4-12b",
+        "name": "gemma4-12b/gen-3",
+        "path": "results/2026-12-22-ollama-9models/players/gemma4-12b/gen-3"
+      },
+      {
+        "group": "ornith-15-9b-pp15",
+        "name": "ornith-15-9b-pp15/gen-3",
+        "path": "results/2026-12-22-ollama-9models/players/ornith-15-9b-pp15/gen-3"
+      }
+    ],
+    "require_conformance": true,
+    "time_per_move_ms": 5000,
+    "tracks": [
+      "main"
+    ]
+  },
+  "status": "finished",
+  "created_at": 1798052018.8576617,
+  "finished_at": 1798052172.6036751,
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "cpus": 16,
+    "python": "3.14.4",
+    "git_commit": "1bddf78be31e48c07617c2f7ab00579bed85eed0",
+    "launcher": "docker",
+    "player_image_id": "sha256:73f2e452253803b192e09f0fd01e345fd6342b96e83e175281f62d95b8dae8d0",
+    "game_cores": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "core_max_khz": {
+      "0": 5090910,
+      "2": 5090910,
+      "4": 5090910,
+      "6": 5090910
+    },
+    "core_max_khz_as_recorded": {
+      "1": 3506494,
+      "3": 3506494,
+      "5": 3506494,
+      "7": 3506494,
+      "9": 3506494,
+      "11": 3506494,
+      "13": 3506494,
+      "15": 3506494
+    },
+    "core_max_khz_note": "as recorded, these were the game master's own cores, not the game cores; core_max_khz was re-read for the game cores when archiving"
+  }
+}

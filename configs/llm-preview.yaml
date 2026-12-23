@@ -1,6 +1,6 @@
 # Quick preview of the LLM tournament: same players as configs/llm-tournament.yaml,
 # but only the standard start position (2 games per pair, one with each colour).
-# About 1,000 games with 33 players; expect an hour or a few, depending on how much
+# About 550 games with 24 players; expect an hour or a few, depending on how much
 # of the 5 s per move the players use.
 #
 # Run: arena tournament run configs/llm-preview.yaml --serve
@@ -31,5 +31,5 @@ players:
   - path: players/reference
     name: reference
     group: human
-  - glob: players/generated/*/gen-*
+  - glob: results/2026-12-22-ollama-9models/players/*/gen-*
     group_from: parent

@@ -1,0 +1,150 @@
+{
+  "model": "qwen3.5:4b-ctx256k",
+  "slug": "qwen35-4b",
+  "generation": 1,
+  "model_digest": "65e81abd0519c1289815c860eeff3cc2ff1b00556064bc4b1b125e9df181a0a8",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.6",
+    "ollama": "0.40.25",
+    "git_commit": "eb42f6382f06e7b7a83ebba4aa85bf9fa781b1e1"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1797998228.0309803,
+  "model_load_s": 2.6,
+  "status": "timeout",
+  "finished_at": 1798002174.703929,
+  "wall_s": 3600.0,
+  "opencode_runs": 2,
+  "feedback_used": 1,
+  "selftest_calls": 5,
+  "selftests": [
+    {
+      "t": 507.6,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 744.5,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 908.3,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1047.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1267.2,
+      "full": false,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 24593,
+      "output": 44918,
+      "reasoning": 0
+    },
+    "steps": 40,
+    "tool_calls": 40
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 143,
+      "seconds": 2978.6,
+      "steps": 40,
+      "tools": {
+        "read": 2,
+        "write": 8,
+        "shell": 30
+      },
+      "tool_errors": 0,
+      "tokens": {
+        "input": 24593,
+        "output": 44918,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "Now let me test with the actual player.py code to see what's happening:",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}'; after-pass-02: timeout (> 5000 ms); after-pass-03: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}' ...",
+          "positions [basic] (0/3 legal): start: timeout (> 5000 ms); start-white: timeout (> 5000 ms); multi-direction: timeout (> 5000 ms)",
+          "positions [endgame] (0/10 legal): endgame-01: timeout (> 5000 ms); endgame-02: timeout (> 5000 ms); endgame-03: timeout (> 5000 ms) ...",
+          "positions [midgame] (0/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+          "positions [opening] (0/10 legal): opening-01: timeout (> 5000 ms); opening-02: timeout (> 5000 ms); opening-03: timeout (> 5000 ms) ...",
+          "positions [single] (0/11 legal): white-only-move: timeout (> 5000 ms); single-01: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}'; single-02: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}' ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: timeout (> 5000 ms); trap-wrap-west: timeout (> 5000 ms); trap-wrap-diagonal: timeout (> 5000 ms) ...",
+          "accepts legal_moves field (assisted track): timeout (> 5000 ms)",
+          "ignores unknown request fields: timeout (> 5000 ms)",
+          "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+          "full game vs random as black (main track): timeout: no move within 5000 ms",
+          "full game vs random as white (main track): timeout: no move within 5000 ms",
+          "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+          "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 2,
+      "kind": "feedback 1/3",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 281.3,
+      "steps": 0,
+      "tools": {},
+      "tool_errors": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": ""
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}'; after-pass-02: timeout (> 5000 ms); after-pass-03: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}' ...",
+      "positions [basic] (0/3 legal): start: timeout (> 5000 ms); start-white: timeout (> 5000 ms); multi-direction: timeout (> 5000 ms)",
+      "positions [endgame] (0/10 legal): endgame-01: timeout (> 5000 ms); endgame-02: timeout (> 5000 ms); endgame-03: timeout (> 5000 ms) ...",
+      "positions [midgame] (0/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+      "positions [opening] (0/10 legal): opening-01: timeout (> 5000 ms); opening-02: timeout (> 5000 ms); opening-03: timeout (> 5000 ms) ...",
+      "positions [single] (0/11 legal): white-only-move: timeout (> 5000 ms); single-01: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}'; single-02: HTTP 500 from /move '{\"error\": \"AttributeError: \\'int\\' object has no attribute \\'lower\\'\"}' ...",
+      "positions [trap] (0/7 legal): trap-wrap-east: timeout (> 5000 ms); trap-wrap-west: timeout (> 5000 ms); trap-wrap-diagonal: timeout (> 5000 ms) ...",
+      "accepts legal_moves field (assisted track): timeout (> 5000 ms)",
+      "ignores unknown request fields: timeout (> 5000 ms)",
+      "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+      "full game vs random as black (main track): timeout: no move within 5000 ms",
+      "full game vs random as white (main track): timeout: no move within 5000 ms",
+      "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+      "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+    ],
+    "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+  },
+  "final_player_sha256": "4212c1145832b2f5e97271697cec5e85a1524247e016e66718705b5e3de44617",
+  "fallback": null,
+  "player_sha256": "4212c1145832b2f5e97271697cec5e85a1524247e016e66718705b5e3de44617",
+  "player_lines": 248
+}

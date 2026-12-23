@@ -1,0 +1,120 @@
+{
+  "model": "qwen3.5:4b-ctx256k",
+  "slug": "qwen35-4b",
+  "generation": 3,
+  "model_digest": "65e81abd0519c1289815c860eeff3cc2ff1b00556064bc4b1b125e9df181a0a8",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.6",
+    "ollama": "0.40.25",
+    "git_commit": "eb42f6382f06e7b7a83ebba4aa85bf9fa781b1e1"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798006157.4618351,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1798009757.8803258,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 7,
+  "selftests": [
+    {
+      "t": 242.8,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 399.1,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 595.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1476.2,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2297.9,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2816.0,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 3043.6,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 86051,
+      "output": 59995,
+      "reasoning": 0
+    },
+    "steps": 125,
+    "tool_calls": 125
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 125,
+      "tools": {
+        "read": 10,
+        "write": 11,
+        "shell": 83,
+        "execute": 6,
+        "grep": 1,
+        "edit": 14
+      },
+      "tool_errors": 7,
+      "tokens": {
+        "input": 86051,
+        "output": 59995,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "I see the issue now. Let me trace through what's happening and fix the logic. The rule requires: [our placed piece] -> [opponent pieces] -> [another one of ours]. But I'm checking if our piece equals the cell BEFORE the last opponent piece, which is wrong. Let me fix this:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [basic] (1/3 legal): start-white: illegal move 'f4' (legal: c3, e3, c5); multi-direction: illegal move 'e2' (legal: c3)",
+      "positions [midgame] (28/30 legal): midgame-06: illegal move 'h5' (legal: e1, g1, g2, h2, h3, b4, a5, f6, c7, c8, d8, e8); midgame-20: illegal move 'c2' (legal: h1, g3, h3, g4, h4, h7, g8, h8)",
+      "positions [opening] (7/10 legal): opening-03: illegal move 'e6' (legal: c3, e3, c7, e7); opening-08: illegal move 'c5' (legal: b3, e3, f3, c4, f5, d6, g6); opening-09: illegal move 'c4' (legal: d2, e2, g2, e3, g3, g5)",
+      "positions [trap] (3/7 legal): trap-wrap-east: illegal move 'f4' (legal: e3); trap-wrap-diagonal: illegal move 'f4' (legal: e3); trap-negative-column: illegal move 'f4' (legal: e3) ...",
+      "handles concurrent requests: midgame-06: illegal move 'h5' (legal: e1, g1, g2, h2, h3, b4, a5, f6, c7, c8, d8, e8)",
+      "full game vs random as black (main track): illegal_move: e6 is not a legal move",
+      "full game vs random as white (main track): illegal_move: g6 is not a legal move",
+      "full game vs random as black (assisted track): illegal_move: e6 is not a legal move",
+      "full game vs random as white (assisted track): illegal_move: d6 is not a legal move"
+    ],
+    "result_line": "RESULT: FAIL (9 of 16 checks failed)"
+  },
+  "final_player_sha256": "c9190d3afae7b5d0e4dc545aef00f8fc91dd3c9b3b1dfa90b5285a276445d80b",
+  "fallback": null,
+  "player_sha256": "c9190d3afae7b5d0e4dc545aef00f8fc91dd3c9b3b1dfa90b5285a276445d80b",
+  "player_lines": 332
+}

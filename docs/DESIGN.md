@@ -19,7 +19,7 @@
 | D8 | **Models are config-driven:** the initial set is `qwen2.5-coder` (7B), `qwen3.5:9b` and `gemma4:12b`. Models are listed in `configs/models.yaml`, not in code (see §8.1), so other machines can run different models. |
 | D9 | **Generation budget:** **60 minutes of wall-clock time** per opencode run (`generation_timeout_min` in the config). With 3 models × 3 players, a full generation pass is about 9 hours, so it runs overnight. |
 | D10 | **Openings:** the standard start plus **8 balanced openings**, each played with both colours, so every pair plays 18 games. That is about 1,400 games per track with 13 players. The set is versioned in `openings/v1.json`. |
-| D11 | **Player packaging (made during phase 2):** a player is **one file, `player.py`, using the Python 3.12 standard library only**. There is no `requirements.txt` and no allow-list. Players start from `templates/python-player/player.py`, which already handles the HTTP side. This keeps the Docker image identical for every player and the comparison about code alone. |
+| D11 | **Player packaging (made during phase 2):** a player is **one file, `player.py`, using the Python 3.14 standard library only (3.12 until 2026-12-22; the player image and the generation checker both run 3.14)**. There is no `requirements.txt` and no allow-list. Players start from `templates/python-player/player.py`, which already handles the HTTP side. This keeps the Docker image identical for every player and the comparison about code alone. |
 | D12 | **Local launcher (made during phase 2):** before Docker is in place, `SubprocessPlayer` runs `player.py` as a local process on a free port. Docker becomes the tournament launcher in phase 3; the subprocess launcher stays for conformance self-tests and development. |
 | D13 | **Conformance set:** `conformance/positions-v1.json` holds 77 positions, generated deterministically by `conformance/generate.py`. It includes handcrafted trap positions for the usual rules bugs: row wrap-around in a flat array, Python negative indexes, lines with no anchor, and lines broken by a gap. |
 | D14 | **Fresh containers for every game (made during phase 3):** each game starts new containers for both players and removes them afterwards, which takes about 0.5 s per container. Games are therefore fully isolated: a crash or leak can't carry into another game, and parallel games never share one container's CPU quota. Containers run on the internal Docker network `othello-players`, which has no route out; the game master reaches each container by its IP. Limits: 1 CPU, 512 MB of memory, 64 processes, read-only root filesystem, all capabilities dropped, uid 65534. The base image `othello-player-python:2` (Python 3.14, the generation checker's version; it was 3.12 in image `:1`) is pinned by digest, and its ID is recorded with each tournament. |
@@ -298,7 +298,7 @@ models:
 
 | Concern | Choice | Rationale |
 |---|---|---|
-| Game master language | **Python 3.12** | Fast to build, good HTTP and async libraries, and easy for others to read. |
+| Game master language | **Python 3.14** | Fast to build, good HTTP and async libraries, and easy for others to read. |
 | Web framework | **FastAPI + uvicorn** | Async, so it can run many matches at once, and it has native WebSocket support and auto-generated OpenAPI docs for the player protocol. |
 | HTTP client | `httpx` (async) | Per-request timeouts. |
 | Storage | SQLite + JSON game files | Zero ops, and records are easy to inspect by hand. |

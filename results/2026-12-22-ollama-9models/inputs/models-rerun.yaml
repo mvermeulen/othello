@@ -1,0 +1,27 @@
+# Rerun condition "recommended settings" for the two models that stalled in the main
+# generation run (2026-12-22): every mimo and ornith run but one ended in a single 30-minute
+# response that never finished (likely runaway thinking). Same models, prompt, spec,
+# template, budget (60 min) and feedback turns as configs/models.yaml; only two things differ:
+#   presence_penalty 1.5   the value Ollama ships for qwen3.5 (same architecture), which did
+#                          not stall; mimo ships 0 and ornith sets nothing
+#   limit.output 16384     max_completion_tokens per response, thinking included, so a runaway
+#                          response ends instead of waiting for opencode's 30-minute timeout
+# Separate slugs (-pp15) keep these apart from the "as packaged" generations.
+#
+#   arena generate --registry configs/models-rerun.yaml
+
+provider: ollama
+ollama_url: http://127.0.0.1:11434
+generations_per_model: 3
+generation_timeout_min: 60
+feedback_turns: 3
+
+models:
+  - id: mimo-v2.6:9b-ctx256k
+    slug: mimo-v26-9b-pp15
+    options: {presence_penalty: 1.5}
+    limit: {output: 16384}
+  - id: ornith-1.5:9b-ctx256k
+    slug: ornith-15-9b-pp15
+    options: {presence_penalty: 1.5}
+    limit: {output: 16384}

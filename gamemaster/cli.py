@@ -324,6 +324,18 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_archive(args: argparse.Namespace) -> int:
+    from .generation.archive import archive
+
+    if not args.keep and _generation_running():
+        raise ValueError("a generation run is still going; archive it when it has finished (or use --keep)")
+    dest = archive(args.name, clear=not args.keep)
+    print(f"archived to {dest}")
+    if not args.keep:
+        print(f"raw logs moved to data/runs/{args.name}/; players/generated/ is empty for the next run")
+    return 0
+
+
 def _print_generation_report(reports: list[dict]) -> None:
     if not reports:
         print("no generations yet")
@@ -410,6 +422,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--report", action="store_true", help="only print the summary of existing generations")
     p.add_argument("--registry", default=None, help="registry file (default configs/models.yaml)")
     p.set_defaults(func=_cmd_generate)
+
+    p = sub.add_parser("archive", help="archive a finished generation run to results/NAME and clear it")
+    p.add_argument("name", help="folder name under results/, e.g. 2026-12-22-ollama")
+    p.add_argument("--keep", action="store_true",
+                   help="only write results/NAME; leave players/generated and data/generation in place")
+    p.set_defaults(func=_cmd_archive)
 
     d = sub.add_parser("docker", help="Docker helpers")
     dsub = d.add_subparsers(dest="docker_command", required=True)

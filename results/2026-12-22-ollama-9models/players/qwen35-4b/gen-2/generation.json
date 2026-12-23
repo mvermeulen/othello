@@ -1,0 +1,234 @@
+{
+  "model": "qwen3.5:4b-ctx256k",
+  "slug": "qwen35-4b",
+  "generation": 2,
+  "model_digest": "65e81abd0519c1289815c860eeff3cc2ff1b00556064bc4b1b125e9df181a0a8",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.6",
+    "ollama": "0.40.25",
+    "git_commit": "eb42f6382f06e7b7a83ebba4aa85bf9fa781b1e1"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798002174.7596946,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1798006157.3981273,
+  "wall_s": 3602.0,
+  "opencode_runs": 3,
+  "feedback_used": 2,
+  "selftest_calls": 11,
+  "selftests": [
+    {
+      "t": 442.7,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 595.5,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 659.0,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 1248.4,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1274.0,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1325.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1371.6,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 1389.4,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2322.3,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2728.7,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 3971.8,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 69460,
+      "output": 39064,
+      "reasoning": 0
+    },
+    "steps": 66,
+    "tool_calls": 67
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 143,
+      "seconds": 1008.0,
+      "steps": 34,
+      "tools": {
+        "read": 6,
+        "execute": 1,
+        "write": 3,
+        "shell": 23,
+        "edit": 2
+      },
+      "tool_errors": 0,
+      "tokens": {
+        "input": 46030,
+        "output": 14657,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "I see the issue - the HTTP server plumbing got truncated. Let me rewrite the complete file:",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: timeout (> 5000 ms); after-pass-02: timeout (> 5000 ms); after-pass-03: timeout (> 5000 ms) ...",
+          "positions [basic] (0/3 legal): start: illegal move 'f3' (legal: d3, c4, f5, e6); start-white: illegal move 'f4' (legal: c3, e3, c5); multi-direction: timeout (> 5000 ms)",
+          "positions [endgame] (0/10 legal): endgame-01: timeout (> 5000 ms); endgame-02: timeout (> 5000 ms); endgame-03: timeout (> 5000 ms) ...",
+          "positions [midgame] (0/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+          "positions [opening] (0/10 legal): opening-01: timeout (> 5000 ms); opening-02: timeout (> 5000 ms); opening-03: timeout (> 5000 ms) ...",
+          "positions [single] (0/11 legal): white-only-move: illegal move 'd6' (legal: e3); single-01: timeout (> 5000 ms); single-02: timeout (> 5000 ms) ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: illegal move 'd6' (legal: e3); trap-wrap-west: illegal move 'd6' (legal: e3); trap-wrap-diagonal: illegal move 'd6' (legal: e3) ...",
+          "accepts legal_moves field (assisted track): timeout (> 5000 ms)",
+          "ignores unknown request fields: timeout (> 5000 ms)",
+          "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+          "full game vs random as black (main track): timeout: no move within 5000 ms",
+          "full game vs random as white (main track): timeout: no move within 5000 ms",
+          "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+          "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 2,
+      "kind": "feedback 1/3",
+      "outcome": "exited",
+      "exit_code": 143,
+      "seconds": 1222.5,
+      "steps": 21,
+      "tools": {
+        "read": 4,
+        "shell": 10,
+        "write": 4,
+        "glob": 1,
+        "edit": 2
+      },
+      "tool_errors": 2,
+      "tokens": {
+        "input": 9515,
+        "output": 16962,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "The test is running in background. Let me wait for completion:",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (3/6 legal): after-pass-02: timeout (> 5000 ms); after-pass-03: timeout (> 5000 ms); after-pass-04: timeout (> 5000 ms)",
+          "positions [basic] (0/3 legal): start: timeout (> 5000 ms); start-white: timeout (> 5000 ms); multi-direction: timeout (> 5000 ms)",
+          "positions [endgame] (2/10 legal): endgame-02: timeout (> 5000 ms); endgame-03: timeout (> 5000 ms); endgame-04: timeout (> 5000 ms) ...",
+          "positions [midgame] (0/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+          "positions [opening] (0/10 legal): opening-01: timeout (> 5000 ms); opening-02: timeout (> 5000 ms); opening-03: timeout (> 5000 ms) ...",
+          "positions [single] (5/11 legal): white-only-move: timeout (> 5000 ms); single-01: timeout (> 5000 ms); single-02: timeout (> 5000 ms) ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: timeout (> 5000 ms); trap-wrap-west: timeout (> 5000 ms); trap-wrap-diagonal: timeout (> 5000 ms) ...",
+          "accepts legal_moves field (assisted track): timeout (> 5000 ms)",
+          "ignores unknown request fields: timeout (> 5000 ms)",
+          "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+          "full game vs random as black (main track): timeout: no move within 5000 ms",
+          "full game vs random as white (main track): timeout: no move within 5000 ms",
+          "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+          "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 3,
+      "kind": "feedback 2/3",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 586.0,
+      "steps": 11,
+      "tools": {
+        "skill": 1,
+        "read": 1,
+        "edit": 2,
+        "execute": 2,
+        "write": 1,
+        "shell": 2,
+        "glob": 2
+      },
+      "tool_errors": 2,
+      "tokens": {
+        "input": 13915,
+        "output": 7445,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "Let me look for any arena-related scripts or configuration:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (3/6 legal): after-pass-02: timeout (> 5000 ms); after-pass-03: timeout (> 5000 ms); after-pass-04: timeout (> 5000 ms)",
+      "positions [basic] (0/3 legal): start: timeout (> 5000 ms); start-white: timeout (> 5000 ms); multi-direction: timeout (> 5000 ms)",
+      "positions [endgame] (2/10 legal): endgame-02: timeout (> 5000 ms); endgame-03: timeout (> 5000 ms); endgame-04: timeout (> 5000 ms) ...",
+      "positions [midgame] (0/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+      "positions [opening] (0/10 legal): opening-01: timeout (> 5000 ms); opening-02: timeout (> 5000 ms); opening-03: timeout (> 5000 ms) ...",
+      "positions [single] (5/11 legal): white-only-move: timeout (> 5000 ms); single-01: timeout (> 5000 ms); single-02: timeout (> 5000 ms) ...",
+      "positions [trap] (0/7 legal): trap-wrap-east: timeout (> 5000 ms); trap-wrap-west: timeout (> 5000 ms); trap-wrap-diagonal: timeout (> 5000 ms) ...",
+      "accepts legal_moves field (assisted track): timeout (> 5000 ms)",
+      "ignores unknown request fields: timeout (> 5000 ms)",
+      "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+      "full game vs random as black (main track): timeout: no move within 5000 ms",
+      "full game vs random as white (main track): timeout: no move within 5000 ms",
+      "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+      "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+    ],
+    "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+  },
+  "final_player_sha256": "a76e19537fa6bbb924cee2563c06edd2c4b2543872737e62df1b0d75cdb2475c",
+  "fallback": null,
+  "player_sha256": "a76e19537fa6bbb924cee2563c06edd2c4b2543872737e62df1b0d75cdb2475c",
+  "player_lines": 248
+}

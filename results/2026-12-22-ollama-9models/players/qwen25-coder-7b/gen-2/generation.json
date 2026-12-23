@@ -1,0 +1,216 @@
+{
+  "model": "qwen2.5-coder:latest-ctx32k",
+  "slug": "qwen25-coder-7b",
+  "generation": 2,
+  "model_digest": "3efa0b65c9ea1d09340f4d337528efe3032c4b773734a019f9c904ca680f48ee",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.6",
+    "ollama": "0.40.25",
+    "git_commit": "eb42f6382f06e7b7a83ebba4aa85bf9fa781b1e1"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1797997661.2734015,
+  "model_load_s": 0.0,
+  "status": "no_player",
+  "finished_at": 1797998032.4787166,
+  "wall_s": 371.2,
+  "opencode_runs": 4,
+  "feedback_used": 3,
+  "selftest_calls": 0,
+  "selftests": [],
+  "totals": {
+    "tokens": {
+      "input": 1427,
+      "output": 2913,
+      "reasoning": 0
+    },
+    "steps": 4,
+    "tool_calls": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 25.9,
+      "steps": 1,
+      "tools": {},
+      "tool_errors": 0,
+      "tokens": {
+        "input": 308,
+        "output": 311,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "```python\n{\n  \"name\": \"write\",\n  \"arguments\": {\n    \"path\": \"PLAYER_SPEC.md\",\n    \"content\": \"The following is the specification for the Othello-playing program.\\n\\n## Specification\\n\\n### Requirements\\n\\n1. Implement the Othello rules in the `choose_move` function of `player.py`.\\n2. Use only the Python standard library.\\n3. Set `AUTHOR_MODEL = \\\"qwen2.5-coder:latest-ctx32k\\\"` and give `PLAYER_NAME` a name of your choice.\\n4. The `legal_moves` field is usually NOT present in requests.\\n\\n### Testing\\n\\nTest your player with the following command:\\n\\n    arena conformance .\\n\\nIt starts your player and checks the API, the rules (including tricky edge cases) and the response time. Add `--full` to also play four complete games. Fix every failure the test reports and run it again until it prints `RESULT: PASS`.\\n\\nOnce it passes, make the player as strong as you can within the time limit (for example alpha-beta search with a good evaluation function: corners, mobility, stability). Keep every move well under the 5 second limit. Run `arena conformance . --full` again after every change.\\n\\nYou are finished when `arena conformance . --full` prints `RESULT: PASS` and you are satisfied with the player's strength.\"\n  }\n}\n```",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [basic] (0/3 legal): start: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; start-white: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; multi-direction: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "positions [endgame] (0/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [opening] (0/10 legal): opening-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [single] (0/11 legal): white-only-move: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-west: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-diagonal: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "ignores unknown request fields: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 2,
+      "kind": "feedback 1/3",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 52.7,
+      "steps": 1,
+      "tools": {},
+      "tool_errors": 0,
+      "tokens": {
+        "input": 1117,
+        "output": 676,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "quest['board']\n    player = request['player']\n    \n    # Convert the board to a more usable format (e.g., a list of lists)\n    board_state = [list(row) for row in board]\n    \n    # Function to check if a move is valid\n    def is_valid_move(x, y):\n        if board_state[x][y] != '.':\n            return False\n        directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]\n        for dx, dy in directions:\n            x_check, y_check = x + dx, y + dy\n            if x_check < 0 or x_check >= 8 or y_check < 0 or y_check >= 8:\n                continue\n            if board_state[x_check][y_check] == player:\n                continue\n            while x_check < 0 or x_check >= 8 or y_check < 0 or y_check >= 8:\n                x_check += dx\n                y_check += dy\n                if board_state[x_check][y_check] == '.':\n                    break\n                if board_state[x_check][y_check] == player:\n                    return True\n        return False\n    \n    # Find all valid moves\n    valid_moves = []\n    for x in range(8):\n        for y in range(8):\n            if is_valid_move(x, y):\n                valid_moves.append((x, y))\n    \n    # Choose a valid move (for simplicity, we choose the first valid move)\n    if valid_moves:\n        move = valid_moves[0]\n        return {'move': move}\n    else:\n        return {'move': None}  # If no valid moves, pass\n\nif __name__ == '__main__':\n    import sys\n    import json\n    \n    request = json.loads(sys.stdin.read())\n    response = choose_move(request)\n    print(json.dumps(response))\n```\n\nThis script reads the request from standard input, processes it to determine valid moves, and outputs the chosen move. \n\nNext, let's run the `arena conformance . --full` command to confirm that all checks pass:\n\n```sh\narena conformance . --full\n```\n\nIf the script is correct, all checks should pass. If any checks fail, you may need to debug the implementation of the Othello rules or the logic for choosing a move.",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [basic] (0/3 legal): start: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; start-white: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; multi-direction: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "positions [endgame] (0/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [opening] (0/10 legal): opening-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [single] (0/11 legal): white-only-move: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-west: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-diagonal: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "ignores unknown request fields: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 3,
+      "kind": "feedback 2/3",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 171.2,
+      "steps": 1,
+      "tools": {},
+      "tool_errors": 0,
+      "tokens": {
+        "input": 1,
+        "output": 1126,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "                        break\n                    r, c = r + dr, c + dc\n\n        self.current_player = -self.current_player\n\n    def get_valid_moves(self):\n        valid_moves = []\n        for row in range(8):\n            for col in range(8):\n                if self.is_valid_move(row, col):\n                    valid_moves.append((row, col))\n        return valid_moves\n\n    def get_winner(self):\n        black_count = sum(row.count(1) for row in self.board)\n        white_count = sum(row.count(-1) for row in self.board)\n        if black_count > white_count:\n            return 1\n        elif white_count > black_count:\n            return -1\n        else:\n            return 0\n\ndef choose_move(request):\n    game = Othello()\n    game.current_player = request['player']\n    game.board = copy.deepcopy(request['board'])\n\n    valid_moves = game.get_valid_moves()\n    if not valid_moves:\n        raise ValueError(\"No valid moves available\")\n\n    # Choose a random valid move for simplicity\n    row, col = valid_moves[0]\n\n    return {\n        'move': {\n            'row': row,\n            'col': col\n        }\n    }\n\nif __name__ == \"__main__\":\n    import json\n    import sys\n\n    request = json.load(sys.stdin)\n    response = choose_move(request)\n    print(json.dumps(response))\n```\n\nThis implementation includes the following:\n1. **Board Initialization**: The board is initialized with the standard starting position of Othello.\n2. **Move Validation**: The `is_valid_move` method checks if a move is valid.\n3. **Move Execution**: The `make_move` method applies a valid move and flips the opponent's pieces.\n4. **Valid Moves**: The `get_valid_moves` method returns all valid moves for the current player.\n5. **Winner Determination**: The `get_winner` method determines the winner of the game.\n\nYou can test this implementation by running it and passing the necessary JSON request to simulate the game moves. The `choose_move` function will return a valid move based on the current board state and player.",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [basic] (0/3 legal): start: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; start-white: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; multi-direction: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "positions [endgame] (0/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [opening] (0/10 legal): opening-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [single] (0/11 legal): white-only-move: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-west: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-diagonal: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "ignores unknown request fields: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 4,
+      "kind": "feedback 3/3",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 120.4,
+      "steps": 1,
+      "tools": {},
+      "tool_errors": 0,
+      "tokens": {
+        "input": 1,
+        "output": 800,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "ve(board, i, j, player):\n                valid_moves.append((i, j))\n\n    # Return a random valid move if available\n    if valid_moves:\n        return random.choice(valid_moves)\n    else:\n        return None\n\ndef is_valid_move(board, row, col, player):\n    # Check if a move is valid\n    if board[row][col] != 0:\n        return False\n\n    directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]\n    opponent = 3 - player\n\n    for dr, dc in directions:\n        r, c = row + dr, col + dc\n        if 0 <= r < 8 and 0 <= c < 8 and board[r][c] == opponent:\n            r, c = r + dr, c + dc\n            while 0 <= r < 8 and 0 <= c < 8 and board[r][c] == opponent:\n                r, c = r + dr, c + dc\n            if 0 <= r < 8 and 0 <= c < 8 and board[r][c] == player:\n                return True\n\n    return False\n\ndef apply_move(board, row, col, player):\n    # Apply a move to the board\n    directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]\n    opponent = 3 - player\n\n    for dr, dc in directions:\n        r, c = row + dr, col + dc\n        if 0 <= r < 8 and 0 <= c < 8 and board[r][c] == opponent:\n            r, c = r + dr, c + dc\n            while 0 <= r < 8 and 0 <= c < 8 and board[r][c] == opponent:\n                r, c = r + dr, c + dc\n            if 0 <= r < 8 and 0 <= c < 8 and board[r][c] == player:\n                while row != r or col != c:\n                    row, col = row - dr, col - dc\n                    board[row][col] = player\n\ndef get_legal_moves(board, player):\n    # Return all valid moves for the player\n    legal_moves = []\n    for i in range(8):\n        for j in range(8):\n            if board[i][j] == 0 and is_valid_move(board, i, j, player):\n                legal_moves.append((i, j))\n    return legal_moves\n```\n\nTo confirm that the `player.py` file works correctly, you can run the `arena conformance . --full` command again. If everything is implemented correctly, the report should show all checks passing.",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [basic] (0/3 legal): start: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; start-white: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; multi-direction: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "positions [endgame] (0/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [opening] (0/10 legal): opening-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [single] (0/11 legal): white-only-move: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-west: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-diagonal: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+          "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "ignores unknown request fields: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+          "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+      "positions [basic] (0/3 legal): start: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; start-white: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; multi-direction: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+      "positions [endgame] (0/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+      "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+      "positions [opening] (0/10 legal): opening-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; opening-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+      "positions [single] (0/11 legal): white-only-move: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; single-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+      "positions [trap] (0/7 legal): trap-wrap-east: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-west: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; trap-wrap-diagonal: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}' ...",
+      "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+      "ignores unknown request fields: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+      "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NotImplementedError: TODO: implement choose_move\"}'",
+      "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+      "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+      "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+      "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+    ],
+    "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+  },
+  "final_player_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "fallback": null,
+  "player_sha256": null,
+  "player_lines": null
+}

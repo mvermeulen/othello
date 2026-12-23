@@ -158,7 +158,25 @@ def row(meta: dict[str, Any], rate: dict[str, Any]) -> dict[str, Any]:
         "final_check_passed": fc.get("passed"),
         "first_failed_check": ((fc.get("failed_checks") or [""])[0] or "")[:200],
         "model_digest": meta.get("model_digest"),
+        **_trial_columns(meta.get("trial")),
     }
+
+
+def _trial_columns(trial: dict[str, Any] | None) -> dict[str, Any]:
+    """Trial games (DESIGN.md D23) recorded by the harness, as W-D-L from the player's side."""
+    out: dict[str, Any] = {"trial_games": None}
+    for opp in ("random", "positional"):
+        for key, label in (("all", ""), ("B", "_as_black"), ("W", "_as_white")):
+            out[f"trial_{opp}{label}"] = None
+    if not trial or "opponents" not in trial:
+        return out
+    out["trial_games"] = trial.get("games")
+    for opp, t in trial["opponents"].items():
+        for key, label in (("all", ""), ("B", "_as_black"), ("W", "_as_white")):
+            x = t.get(key) or {}
+            if x:
+                out[f"trial_{opp}{label}"] = f"{x['wins']}-{x['draws']}-{x['losses']}"
+    return out
 
 
 # ---------------------------------------------------------------- report
@@ -219,12 +237,21 @@ def report(name: str, metas: list[dict[str, Any]], rows: list[dict[str, Any]],
     out += [_md_table(["model", "condition", "passed", "statuses (gen 1..n)", "median minutes",
                        "output tokens (all gens)", "median tok/s"], table), ""]
 
+    trials = any(r.get("trial_games") for r in rows)
     out += ["## Every generation", ""]
     out += [_md_table(["model", "condition", "gen", "status", "minutes", "runs", "self-tests (passed)",
-                       "output tokens", "tok/s", "lines"],
+                       "output tokens", "tok/s", "lines"]
+                      + (["trial vs random", "trial vs positional"] if trials else []),
                       [[r["model"], r["condition"], r["generation"], r["status"], r["minutes"],
                         r["opencode_runs"], f'{r["selftests"]} ({r["selftests_passed"]})',
-                        r["output_tokens"], r["tok_per_s"], r["player_lines"]] for r in rows]), ""]
+                        r["output_tokens"], r["tok_per_s"], r["player_lines"]]
+                       + ([r["trial_random"], r["trial_positional"]] if trials else [])
+                       for r in rows]), ""]
+    if trials:
+        out += ["Trial games (W-D-L from the player's side) are played by the harness after the "
+                "model is unloaded, for players that passed: as many games as fit in the time "
+                "budget against random and positional, alternating openings and colours. A "
+                "measurement only; the model never sees it.", ""]
 
     out += ["Statuses:", ""]
     out += [f"- **{s}**: {m}" for s, m in STATUS_MEANING.items() if any(r["status"] == s for r in rows)]

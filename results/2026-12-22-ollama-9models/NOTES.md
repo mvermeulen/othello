@@ -100,6 +100,24 @@ Both tournaments' `tournament.json` also corrects `core_max_khz`: as recorded it
 game master's own (3.5 GHz) cores instead of the game cores (5.09 GHz), a reporting bug since
 fixed; the games themselves ran on the fast cores.
 
+## Trial games
+
+Added after the tournament (DESIGN.md D23), [TRIALS.md](TRIALS.md) gives every archived player
+60 s of games against random and positional, alternating openings and colours, in the
+tournament's container pinned to a full-speed core. It reproduces the tournament's picture in
+a minute per player:
+
+- ornith-pp15 gen-3 went 40-5-27 against random (a near coin-flip) and 4-68 against
+  positional: its search doesn't work.
+- gemma4 gen-1 lost 9 of 10 to positional: a weak search.
+- gemma4 gen-2 won every game as Black and none as White against positional: the colour bug.
+- gemma4 gen-3 was unbeaten against random and 4-0-2 against positional.
+- The 14 players that failed generation broke a rule within their first few games (malformed
+  responses, illegal moves, timeouts), and mimo-pp15 gen-1 did not start.
+
+60 s gives the searching players only 9 to 21 games, which is enough to separate working from
+broken searches but not to rank players that are close; the tournament does that.
+
 ## Why they played as they did: a look at the code
 
 All four players use the same plan: a legal-move generator, a minimax search with alpha-beta

@@ -34,6 +34,7 @@ Generation (phase 5) needs Ollama, opencode (`~/.opencode/bin/opencode` or on PA
 .venv/bin/arena generate --model gemma4-12b --gen 1      # one model writes one player (up to 60 min)
 .venv/bin/arena generate                                 # every registry model x 3 generations
 .venv/bin/arena generate --report                        # status, time, tokens per generation
+.venv/bin/arena trial players/reference --docker         # 60 s of games vs random and positional
 .venv/bin/pytest                                         # run the tests
 ```
 
@@ -44,11 +45,19 @@ Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting
 
 ```bash
 .venv/bin/arena models check                                   # all registry models installed?
-.venv/bin/arena generate                                       # 9 models x 3 players, up to 60 min each (overnight)
+.venv/bin/arena generate                                       # 9 models x 3 players, up to 60 min each (overnight);
+                                                               # passing players also get 60 s of trial games
 .venv/bin/arena generate --report                              # which generations produced working players
-.venv/bin/arena tournament run configs/llm-preview.yaml --serve     # ~1,000 games: quick look
-.venv/bin/arena tournament run configs/llm-tournament.yaml --serve  # ~9,500 games: final result (resumable)
+.venv/bin/arena archive NAME                                   # move the run to results/NAME (scrubbed, with a report)
+.venv/bin/arena trial-archive NAME                             # trial games for every archived player
+.venv/bin/arena tournament run configs/llm-preview.yaml --serve     # quick look (standard start only)
+.venv/bin/arena tournament run configs/llm-tournament.yaml --serve  # final result: 9 openings x 2 colours (resumable)
+.venv/bin/arena tournament archive llm-v1 NAME                 # add the tournament to results/NAME
 ```
+
+Point the tournament configs' `glob:` at `results/NAME/players/*/gen-*` first. The first run is
+archived in [results/2026-12-22-ollama-9models](results/2026-12-22-ollama-9models/) (see its
+NOTES.md).
 
 ## Reference players
 

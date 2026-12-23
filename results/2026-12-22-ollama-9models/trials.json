@@ -1,0 +1,3741 @@
+{
+  "settings": {
+    "started_at": 1798055612.1083136,
+    "finished_at": 1798055686.6659865,
+    "budget_s": 60,
+    "opponents": [
+      "random",
+      "positional"
+    ],
+    "time_per_move_ms": 5000,
+    "launcher": "docker",
+    "python": "3.14.4",
+    "game_cores": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "core_max_khz": {
+      "0": 5090910,
+      "2": 5090910,
+      "4": 5090910,
+      "6": 5090910
+    }
+  },
+  "players": {
+    "gemma4-12b/gen-1": {
+      "budget_s": 60,
+      "elapsed_s": 60.4,
+      "games": 21,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 11,
+            "wins": 7,
+            "draws": 2,
+            "losses": 2,
+            "avg_margin": 8.0,
+            "score": 0.727
+          },
+          "B": {
+            "games": 6,
+            "wins": 4,
+            "draws": 1,
+            "losses": 1,
+            "avg_margin": 6.3,
+            "score": 0.75
+          },
+          "W": {
+            "games": 5,
+            "wins": 3,
+            "draws": 1,
+            "losses": 1,
+            "avg_margin": 10.0,
+            "score": 0.7
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 10,
+            "wins": 1,
+            "draws": 0,
+            "losses": 9,
+            "avg_margin": -20.2,
+            "score": 0.1
+          },
+          "B": {
+            "games": 5,
+            "wins": 0,
+            "draws": 0,
+            "losses": 5,
+            "avg_margin": -20.4,
+            "score": 0.0
+          },
+          "W": {
+            "games": 5,
+            "wins": 1,
+            "draws": 0,
+            "losses": 4,
+            "avg_margin": -20.0,
+            "score": 0.2
+          }
+        }
+      },
+      "infractions": {},
+      "stopped_early": false,
+      "hit_max_games": false,
+      "max_move_ms": 1053,
+      "median_think_s_per_game": 2.66,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 8,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 28,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        }
+      ],
+      "summary": "random 7-2-2 (as B 4-1-1, as W 3-1-1); positional 1-0-9 (as B 0-0-5, as W 1-0-4); 21 games in 60 s; slowest move 1.1 s",
+      "core": 0
+    },
+    "gemma4-12b/gen-2": {
+      "budget_s": 60,
+      "elapsed_s": 73.7,
+      "games": 9,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 5,
+            "wins": 4,
+            "draws": 1,
+            "losses": 0,
+            "avg_margin": 25.4,
+            "score": 0.9
+          },
+          "B": {
+            "games": 3,
+            "wins": 3,
+            "draws": 0,
+            "losses": 0,
+            "avg_margin": 36.3,
+            "score": 1.0
+          },
+          "W": {
+            "games": 2,
+            "wins": 1,
+            "draws": 1,
+            "losses": 0,
+            "avg_margin": 9.0,
+            "score": 0.75
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": 0.0,
+            "score": 0.5
+          },
+          "B": {
+            "games": 2,
+            "wins": 2,
+            "draws": 0,
+            "losses": 0,
+            "avg_margin": 19.0,
+            "score": 1.0
+          },
+          "W": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -19.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {},
+      "stopped_early": false,
+      "hit_max_games": false,
+      "max_move_ms": 2887,
+      "median_think_s_per_game": 9.25,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 57,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -28,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        }
+      ],
+      "summary": "random 4-1-0 (as B 3-0-0, as W 1-1-0); positional 2-0-2 (as B 2-0-0, as W 0-0-2); 9 games in 74 s; slowest move 2.9 s",
+      "core": 2
+    },
+    "gemma4-12b/gen-3": {
+      "budget_s": 60,
+      "elapsed_s": 60.6,
+      "games": 12,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 6,
+            "wins": 6,
+            "draws": 0,
+            "losses": 0,
+            "avg_margin": 39.2,
+            "score": 1.0
+          },
+          "B": {
+            "games": 3,
+            "wins": 3,
+            "draws": 0,
+            "losses": 0,
+            "avg_margin": 28.0,
+            "score": 1.0
+          },
+          "W": {
+            "games": 3,
+            "wins": 3,
+            "draws": 0,
+            "losses": 0,
+            "avg_margin": 50.3,
+            "score": 1.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 6,
+            "wins": 4,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": 9.5,
+            "score": 0.667
+          },
+          "B": {
+            "games": 3,
+            "wins": 1,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -5.0,
+            "score": 0.333
+          },
+          "W": {
+            "games": 3,
+            "wins": 3,
+            "draws": 0,
+            "losses": 0,
+            "avg_margin": 24.0,
+            "score": 1.0
+          }
+        }
+      },
+      "infractions": {},
+      "stopped_early": false,
+      "hit_max_games": false,
+      "max_move_ms": 1277,
+      "median_think_s_per_game": 5.11,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 13,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 53,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 44,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 48,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 52,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 2,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 46,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        }
+      ],
+      "summary": "random 6-0-0 (as B 3-0-0, as W 3-0-0); positional 4-0-2 (as B 1-0-2, as W 3-0-0); 12 games in 61 s; slowest move 1.3 s",
+      "core": 4
+    },
+    "llama32-3b/gen-1": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "llama32-3b/gen-2": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "mimo-v26-9b/gen-1": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "mimo-v26-9b-pp15/gen-1": {
+      "error": "did not start: PlayerUnavailable: mimo-v26-9b-pp15/gen-1: /health not OK after 10s (ConnectTimeout)\nTraceback (most recent call last):\n  File \"/player/player.py\", line 202, in <module>\n    print(choose_move(board, \"B\", {\"time_per_move_ms\": 5000}))\n          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    "mimo-v26-9b-pp15/gen-2": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "mimo-v26-9b-pp15/gen-3": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "ornith-15-9b-pp15/gen-1": {
+      "budget_s": 60,
+      "elapsed_s": 8.3,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 8 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "ornith-15-9b-pp15/gen-2": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "response must be a JSON object with a string \"move\""
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; infractions {'malformed_response': 4}",
+      "core": 6
+    },
+    "ornith-15-9b-pp15/gen-3": {
+      "budget_s": 60,
+      "elapsed_s": 5.8,
+      "games": 144,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 72,
+            "wins": 40,
+            "draws": 5,
+            "losses": 27,
+            "avg_margin": 4.7,
+            "score": 0.59
+          },
+          "B": {
+            "games": 36,
+            "wins": 22,
+            "draws": 4,
+            "losses": 10,
+            "avg_margin": 6.3,
+            "score": 0.667
+          },
+          "W": {
+            "games": 36,
+            "wins": 18,
+            "draws": 1,
+            "losses": 17,
+            "avg_margin": 3.1,
+            "score": 0.514
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 72,
+            "wins": 4,
+            "draws": 0,
+            "losses": 68,
+            "avg_margin": -23.9,
+            "score": 0.056
+          },
+          "B": {
+            "games": 36,
+            "wins": 0,
+            "draws": 0,
+            "losses": 36,
+            "avg_margin": -25.8,
+            "score": 0.0
+          },
+          "W": {
+            "games": 36,
+            "wins": 4,
+            "draws": 0,
+            "losses": 32,
+            "avg_margin": -22.0,
+            "score": 0.111
+          }
+        }
+      },
+      "infractions": {},
+      "stopped_early": false,
+      "hit_max_games": true,
+      "max_move_ms": 12,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 8,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 28,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -38,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "W",
+          "margin": 44,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -50,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -20,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -54,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 24,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 2,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 44,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -24,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -46,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -38,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "W",
+          "margin": 8,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -20,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -54,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "W",
+          "margin": 14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "W",
+          "margin": 26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -28,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 8,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 40,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "W",
+          "margin": 56,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -38,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "W",
+          "margin": 2,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "W",
+          "margin": 2,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -20,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -54,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "D",
+          "margin": 0,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -8,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "W",
+          "margin": 4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "W",
+          "margin": 12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -36,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -2,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 20,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 40,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -22,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "W",
+          "margin": 32,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "W",
+          "margin": 20,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -38,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "W",
+          "margin": 16,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o5",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "W",
+          "margin": 8,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o6",
+          "outcome": "L",
+          "margin": -20,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "W",
+          "margin": 30,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -54,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -14,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o7",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "W",
+          "margin": 34,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -26,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -42,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o8",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        }
+      ],
+      "summary": "random 40-5-27 (as B 22-4-10, as W 18-1-17); positional 4-0-68 (as B 0-0-36, as W 4-0-32); 144 games in 6 s; slowest move 0.0 s",
+      "core": 6
+    },
+    "qwen35-4b/gen-1": {
+      "budget_s": 60,
+      "elapsed_s": 20.1,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "timeout": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 20 s; infractions {'timeout': 4}",
+      "core": 6
+    },
+    "qwen35-4b/gen-2": {
+      "budget_s": 60,
+      "elapsed_s": 20.3,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -61.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "timeout": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": null,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -60,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "timeout",
+          "infraction": "timeout",
+          "detail": "no move within 5000 ms"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 20 s; infractions {'timeout': 4}",
+      "core": 6
+    },
+    "qwen35-4b/gen-3": {
+      "budget_s": 60,
+      "elapsed_s": 0.1,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -48.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -34.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -56.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -50.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "illegal_move": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": 7,
+      "median_think_s_per_game": 0.01,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -34,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "c5 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -50,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "d7 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "f4 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "f4 is not a legal move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; slowest move 0.0 s; infractions {'illegal_move': 4}",
+      "core": 0
+    },
+    "qwen35-9b/gen-1": {
+      "budget_s": 60,
+      "elapsed_s": 0.5,
+      "games": 17,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 9,
+            "wins": 2,
+            "draws": 0,
+            "losses": 7,
+            "avg_margin": -21.8,
+            "score": 0.222
+          },
+          "B": {
+            "games": 5,
+            "wins": 2,
+            "draws": 0,
+            "losses": 3,
+            "avg_margin": -3.6,
+            "score": 0.4
+          },
+          "W": {
+            "games": 4,
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "avg_margin": -44.5,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 8,
+            "wins": 0,
+            "draws": 0,
+            "losses": 8,
+            "avg_margin": -39.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 4,
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "avg_margin": -22.5,
+            "score": 0.0
+          },
+          "W": {
+            "games": 4,
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "avg_margin": -55.5,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "illegal_move": 12
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": 7,
+      "median_think_s_per_game": 0.01,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -24,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -18,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "h8 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -46,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "c7 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -50,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "b5 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -4,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -10,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -46,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "e2 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o1",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "b3 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "W",
+          "margin": 12,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -42,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "b6 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -50,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "c7 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o2",
+          "outcome": "L",
+          "margin": -58,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "b3 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "W",
+          "margin": 6,
+          "termination": "normal",
+          "infraction": null,
+          "detail": null
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -20,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "b7 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -36,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "a4 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "o3",
+          "outcome": "L",
+          "margin": -52,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "b3 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "o4",
+          "outcome": "L",
+          "margin": -8,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "a2 is not a legal move"
+        }
+      ],
+      "summary": "random 2-0-7 (as B 2-0-3, as W 0-0-4); positional 0-0-8 (as B 0-0-4, as W 0-0-4); 17 games in 0 s; slowest move 0.0 s; infractions {'illegal_move': 12}",
+      "core": 4
+    },
+    "qwen35-9b/gen-2": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -58.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -58.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "illegal_move": 4
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": 2,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -58,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "d6 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -58,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "e3 is not a legal move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "e6 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "e6 is not a legal move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; slowest move 0.0 s; infractions {'illegal_move': 4}",
+      "core": 0
+    },
+    "qwen35-9b/gen-3": {
+      "budget_s": 60,
+      "elapsed_s": 0.0,
+      "games": 4,
+      "time_per_move_ms": 5000,
+      "opponents": {
+        "random": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -58.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        },
+        "positional": {
+          "all": {
+            "games": 2,
+            "wins": 0,
+            "draws": 0,
+            "losses": 2,
+            "avg_margin": -60.0,
+            "score": 0.0
+          },
+          "B": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -58.0,
+            "score": 0.0
+          },
+          "W": {
+            "games": 1,
+            "wins": 0,
+            "draws": 0,
+            "losses": 1,
+            "avg_margin": -62.0,
+            "score": 0.0
+          }
+        }
+      },
+      "infractions": {
+        "malformed_response": 2,
+        "illegal_move": 2
+      },
+      "stopped_early": true,
+      "hit_max_games": false,
+      "max_move_ms": 1,
+      "median_think_s_per_game": 0.0,
+      "game_list": [
+        {
+          "opponent": "random",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -58,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "B",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -58,
+          "termination": "malformed_response",
+          "infraction": "malformed_response",
+          "detail": "HTTP 500 from /move"
+        },
+        {
+          "opponent": "random",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "c4 is not a legal move"
+        },
+        {
+          "opponent": "positional",
+          "colour": "W",
+          "opening": "standard",
+          "outcome": "L",
+          "margin": -62,
+          "termination": "illegal_move",
+          "infraction": "illegal_move",
+          "detail": "c4 is not a legal move"
+        }
+      ],
+      "summary": "random 0-0-2 (as B 0-0-1, as W 0-0-1); positional 0-0-2 (as B 0-0-1, as W 0-0-1); 4 games in 0 s; slowest move 0.0 s; infractions {'malformed_response': 2, 'illegal_move': 2}",
+      "core": 0
+    }
+  }
+}

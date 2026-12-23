@@ -51,7 +51,7 @@ def test_registry_output_dir(tmp_path):
 
 def test_niwot_registry():
     reg = load_registry(ROOT / "configs" / "models-niwot.yaml")
-    assert len(reg.models) == 21
+    assert len(reg.models) == 22
     assert reg.output_dir == ROOT / "players" / "generated-niwot"
     assert reg.find("qwen3-coder-30b").id == "qwen3-coder:30b-ctx192k"
 

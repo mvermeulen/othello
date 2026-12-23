@@ -4,12 +4,12 @@
 # so results from the two machines never mix.
 #
 # Prerequisite:  arena generate --registry configs/models-niwot.yaml
-#                (21 models x 3 generations -> players/generated-niwot/)
+#                (22 models x 3 generations -> players/generated-niwot/)
 # Run:           arena tournament run configs/llm-niwot-tournament.yaml --serve
 # Results:       arena tournament standings llm-niwot-v1     (or the web viewer)
 #
-# Size: with 63 generated players + 6 reference players = 69 players,
-# 2,346 pairs x 9 openings x 2 colours = about 42,000 games. That can take several days,
+# Size: with 66 generated players + 6 reference players = 72 players,
+# 2,556 pairs x 9 openings x 2 colours = about 46,000 games. That can take several days,
 # because search-based players may use up to 5 s per move. The run is resumable: stop it
 # with Ctrl-C and run the same command again to continue. Check the result first with
 # configs/llm-niwot-preview.yaml.

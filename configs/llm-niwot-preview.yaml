@@ -1,6 +1,6 @@
 # Quick preview of the niwot LLM tournament: same players as
 # configs/llm-niwot-tournament.yaml, but only the standard start position (2 games per
-# pair, one with each colour). About 4,700 games with 69 players.
+# pair, one with each colour). About 5,100 games with 72 players.
 #
 # Run: arena tournament run configs/llm-niwot-preview.yaml --serve
 #

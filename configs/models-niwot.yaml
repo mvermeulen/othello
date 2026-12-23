@@ -38,6 +38,8 @@ models:
     slug: laguna-xs-21-33b
   - id: gemma4:31b-ctx192k
     slug: gemma4-31b
+  - id: muse-glimmer:30b-ctx128k         # 21 GB on disk; GPU fit not yet measured
+    slug: muse-glimmer-30b
   - id: qwen3-coder:30b-ctx192k          # 28 GB
     slug: qwen3-coder-30b
   - id: glm-4.7-flash:latest-ctx198k     # 24 GB

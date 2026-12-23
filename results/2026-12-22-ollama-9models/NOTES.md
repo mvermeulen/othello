@@ -99,3 +99,63 @@ processes. Before the replay gen-2 was rated 321 and gen-3 388.
 Both tournaments' `tournament.json` also corrects `core_max_khz`: as recorded it listed the
 game master's own (3.5 GHz) cores instead of the game cores (5.09 GHz), a reporting bug since
 fixed; the games themselves ran on the fast cores.
+
+## Why they played as they did: a look at the code
+
+All four players use the same plan: a legal-move generator, a minimax search with alpha-beta
+pruning, and a hand-written evaluation. The differences in strength come from bugs in the
+search and from how much Othello knowledge the evaluation holds. The checks below were run
+against the archived `player.py` files and the full tournament's game records; for comparison,
+the minimax2/minimax4 baselines search 2 or 4 plies with a standard square-weight table
+(corners +100, X-squares b2/g2/b7/g7 −50, C-squares −20) plus 5 × mobility, and score the
+end of the game exactly.
+
+**gemma4 gen-3 (394): correct search, naive evaluation.** The rules engine and the search
+are correct and symmetric, so it plays equally well with either colour (57-24 as Black, 55-26
+as White). It searches a fixed 5 plies, deeper than minimax2, but its evaluation is mostly the
+disc count: corners are worth only +10, mobility only 0.5 per move, and the squares next to
+the corners are *rewarded* (+3) where they should be penalised. So it chases discs and gives
+away corners: 10% of its moves are X-squares, against 2 to 4% for minimax2. Depth makes up
+for some of that, which is why it finished above positional but below minimax2. There is no
+clock: depth 5 is fixed (slowest move 2.5 s here), and a side that must pass is scored ±∞
+instead of passing.
+
+**gemma4 gen-2 (353): the best evaluation, but only for Black.** Its evaluation is the most
+knowledgeable of the four: corners +100, X-squares −20, mobility × 20, a penalty for discs
+next to an opponent disc (a rough frontier measure) and the disc count, searched 5 plies deep
+with a time check. As Black that is the strongest player in the field: it beat minimax4 in 6
+of 9 games and minimax2 and gen-3 in 9 of 9. As White it won none of those games, because of
+one comparison: `best_score` starts at −∞ and White keeps a move only when `score <
+best_score`, which never happens. So White never uses its search at all and plays the first
+move of a list sorted corners first, then **X-squares**, then the rest: 12.0% of its White
+moves are X-squares, against 4.3% as Black. Fixing that comparison would very likely make it
+the strongest generated player. The file also holds three abandoned search functions with the
+model's reasoning in comments ("Wait, the move_scores were calculated with depth 1..."), and a
+depth-1 pre-scoring pass whose result is computed and then thrown away.
+
+**gemma4 gen-1 (−12): a search that corrupts its own board.** `apply_move` changes the board
+it is called on and returns it, and the copy (`OthelloBoard(...)`) is taken only afterwards.
+So during the search each candidate move is tried on a board that still holds the stones of
+the candidates tried before it, at the root and at every level below. Its choice differs from
+the same code with that one bug fixed in 39 of 60 midgame positions. The evaluation would not
+have helped much: its square table scores X- and C-squares as *good* (+10, +20) and ignores
+mobility, which it computes but never uses. It also returns `legal_moves[0]` whenever the
+assisted track supplies the list.
+
+**ornith-1.5:9b gen-3 with recommended settings (−24): an ambitious search that never runs.**
+On paper it is the most advanced design: negamax with alpha-beta, iterative deepening to 12
+plies, a deadline, and a transposition table keyed on all 8 board symmetries. In practice
+every search raises a `TypeError` within microseconds: `apply()` assigns into a string
+(`bd[row][col] = player`), and the evaluation indexes a flat 64-entry tuple as `EDGE[r][c]`
+(the deadline is also wrong: milliseconds added to a time in seconds). A catch-all `except`
+around the whole move choice then returns the first legal move in board order. In 100 of 100
+positions from the tournament it played exactly that move, which is why it plays at the level
+of random and its slowest move took 172 ms.
+
+**What the conformance check does and doesn't measure.** The self-test and the tournament
+gate check that every move is legal, well-formed and on time; they don't check that the search
+works. Bugs that keep moves legal survive them, and so do all four above. ornith's catch-all
+fallback turned a player whose search always crashes into one that passes every check. A
+self-test that asked for the obviously best move in a few positions (take a corner, avoid an
+X-square, find the winning endgame move) would have caught gen-1, gen-2's White side and
+ornith.

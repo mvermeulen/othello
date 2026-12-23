@@ -79,7 +79,9 @@ def opencode_config(model: ModelEntry, ollama_url: str) -> dict[str, Any]:
                 "name": "Ollama (local)",
                 # Inside the sandbox Ollama is reached through the relay on 127.0.0.1.
                 "options": {"baseURL": f"http://127.0.0.1:{_port(ollama_url)}/v1", "timeout": 1_800_000},
-                "models": {model.id: {"name": model.id, **({"options": model.options} if model.options else {})}},
+                "models": {model.id: {"name": model.id,
+                                      **({"options": model.options} if model.options else {}),
+                                      **({"limit": model.limit} if model.limit else {})}},
             }
         },
     }
@@ -255,7 +257,8 @@ async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: 
         "model": model.id, "slug": model.slug, "generation": n,
         "model_digest": (installed.get(model.id) or {}).get("digest"),
         "environment": _environment(opencode, ollama),
-        "settings": {"timeout_min": settings.timeout_min, "feedback_turns": settings.feedback_turns},
+        "settings": {"timeout_min": settings.timeout_min, "feedback_turns": settings.feedback_turns,
+                     "model_options": model.options, "model_limit": model.limit},
         "prompt_sha256": sha256(PROMPT), "spec_sha256": sha256(SPEC), "template_sha256": sha256(TEMPLATE),
         "started_at": time.time(),
     }

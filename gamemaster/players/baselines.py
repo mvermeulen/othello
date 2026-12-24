@@ -11,6 +11,7 @@ from typing import Any, Callable
 
 from ..engine import Position, square_name
 from ..engine.board import bits, legal_mask
+from .antigravity import AntigravityPlayer
 from .base import LocalPlayer
 
 # Classic static square weights: corners are good, the squares diagonally
@@ -134,6 +135,7 @@ BASELINES: dict[str, Callable[..., LocalPlayer]] = {
     "minimax2": lambda **kw: MinimaxPlayer(depth=2),
     "minimax4": lambda **kw: MinimaxPlayer(depth=4),
     "minimax6": lambda **kw: MinimaxPlayer(depth=6),
+    "antigravity": AntigravityPlayer,
 }
 
 

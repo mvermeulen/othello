@@ -112,6 +112,7 @@ They're built in (`gamemaster/players/baselines.py`) and run in-process, except 
 | `positional` | One ply deep: the best static square-weight score after the move. The weights favour corners (+100) and punish the squares diagonally next to them (−50) and beside them (−20). | 300 |
 | `minimax2`, `minimax4` | Fixed-depth (2 or 4 ply) alpha-beta negamax. It scores square weights plus 5 × the difference in mobility, handles passes, and scores finished games exactly by disc count. | 473, 644 |
 | `minimax6` | The same at depth 6. It's available for `arena play` but left out of the tournament configs, because it's slow. | – |
+| `antigravity` | Iterative-deepening PVS bitboard engine (`gamemaster/players/antigravity.py`) with precomputed edge and diagonal pattern tables, provable disc stability, concave/safe mobility, frontier and potential mobility, conservative Multi-ProbCut, an exact endgame solver, and strict wall-clock time management. | – |
 | `reference` | `players/reference/player.py`: a complete standard-library HTTP player, one ply deep, using square weights plus the number of discs flipped. It plays through the same HTTP and Docker path as the generated players (group `human`), so it also checks that pipeline end to end. | 251 |
 
 The ratings are from the first run's full tournament ([llm-v1-passed](results/2026-12-22-ollama-9models/tournaments/llm-v1-passed/standings.txt), main track, all 9 openings). They shift with the rest of the field: in earlier test runs `greedy` rated 0–70, `positional` 250–300 and `minimax4` up to 745.

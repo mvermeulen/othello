@@ -1,0 +1,112 @@
+{
+  "model": "gemma4:31b-ctx192k",
+  "slug": "gemma4-31b",
+  "generation": 1,
+  "model_digest": "966b8e457306e13ad0efc5fa3ce0e523149cc97fd35d15dfce8e1212bca5c847",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798001036.3046172,
+  "model_load_s": 13.1,
+  "status": "passed",
+  "finished_at": 1798004313.0089607,
+  "wall_s": 3263.4,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 6,
+  "selftests": [
+    {
+      "t": 771.4,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 784.3,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 1166.6,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 1872.2,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2871.7,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 3123.4,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-06.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 20768,
+      "output": 18455,
+      "reasoning": 0
+    },
+    "steps": 16,
+    "tool_calls": 15
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 3252.2,
+      "steps": 16,
+      "tools": {
+        "read": 2,
+        "write": 5,
+        "shell": 6,
+        "edit": 2
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 20768,
+        "output": 18455,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "I have implemented an Othello player in `player.py` that adheres to the specified protocol and rules.\n\n### Key Features:\n- **Game Logic**: Fully implemented Othello rules, including legal move detection and board flipping.\n- **Search Algorithm**: Uses a minimax search with **alpha-beta pruning** to look several moves ahead.\n- **Evaluation Function**: Employs a weighted position matrix to value corners and edges, and incorporates a **mobility heuristic** (comparing the number of legal moves available to each player).\n- **Optimization**: Implements **move ordering** based on position weights to improve pruning efficiency.\n- **Robustness**: Handles game passes and termination conditions correctly within the search tree.\n- **Performance**: The search depth is tuned to 4, ensuring that response times are well within the 5-second limit while maintaining a strong level of play.\n\nThe player has passed the `arena conformance . --full` test suite, confirming its correctness and API compliance.\n\n```bash\nRESULT: PASS\n```",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "1fcf992de8c4791325a3c9dc4c1766450c8a9a3a13982725ea160fb24041ea0f",
+  "fallback": null,
+  "player_sha256": "1fcf992de8c4791325a3c9dc4c1766450c8a9a3a13982725ea160fb24041ea0f",
+  "player_lines": 256
+}

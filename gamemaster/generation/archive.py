@@ -337,8 +337,9 @@ def archive(name: str, *, output_root: Path = OUTPUT_ROOT, data_root: Path = DAT
         info[n] = {"sha256": h, "matches": "yes" if recorded == {h} else
                    f"no: {len(recorded)} distinct hash(es) recorded"}
     for reg in registries or sorted(p for p in (ROOT / "configs").glob("models*.yaml") if ".local." not in p.name):
-        (tmp / "inputs" / reg.name).write_text(sc.text(reg.read_text()))
-        info[reg.name] = {"sha256": sha256(reg), "matches": "(registry)"}
+        reg_name = sc.text(reg.name)   # a machine-specific registry may carry the host name
+        (tmp / "inputs" / reg_name).write_text(sc.text(reg.read_text()))
+        info[reg_name] = {"sha256": sha256(reg), "matches": "(registry)"}
 
     with io.StringIO() as buf:
         w = csv.DictWriter(buf, fieldnames=list(rows[0]))

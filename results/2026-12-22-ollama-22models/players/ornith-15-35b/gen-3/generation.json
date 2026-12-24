@@ -1,0 +1,103 @@
+{
+  "model": "ornith-1.5:35b-ctx256k",
+  "slug": "ornith-15-35b",
+  "generation": 3,
+  "model_digest": "5d4b06282ba6bb941ffbade9bdc0cbcc28026d61604adf43405d3c7f9b1662f4",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1797987285.8452618,
+  "model_load_s": 0.0,
+  "status": "passed_after_timeout",
+  "finished_at": 1797990887.51441,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 5,
+  "selftests": [
+    {
+      "t": 1829.6,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1854.2,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 1862.0,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 2325.7,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-04.py"
+    },
+    {
+      "t": 3023.4,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 50800,
+      "output": 72528,
+      "reasoning": 0
+    },
+    "steps": 66,
+    "tool_calls": 66
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 66,
+      "tools": {
+        "read": 10,
+        "shell": 27,
+        "write": 11,
+        "edit": 16,
+        "execute": 2
+      },
+      "tool_errors": 3,
+      "tokens": {
+        "input": 50800,
+        "output": 72528,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "The profiler finished: greedy slowest move was 0.008s. The real per-move timing is confirmed fast. Let me stop chasing this and focus on strength. Let me read the full player.py first."
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "7758e25266de5dfc858211063ca964cab3ca3e18678c5d003ff1513bdeed6f5f",
+  "fallback": null,
+  "player_sha256": "7758e25266de5dfc858211063ca964cab3ca3e18678c5d003ff1513bdeed6f5f",
+  "player_lines": 425
+}

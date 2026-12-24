@@ -1,0 +1,102 @@
+{
+  "model": "qwen3.5:4b-ctx256k",
+  "slug": "qwen35-4b",
+  "generation": 2,
+  "model_digest": "65e81abd0519c1289815c860eeff3cc2ff1b00556064bc4b1b125e9df181a0a8",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798112271.1418872,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1798115871.6783335,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 3,
+  "selftests": [
+    {
+      "t": 662.3,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 712.9,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2540.3,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 69923,
+      "output": 34622,
+      "reasoning": 0
+    },
+    "steps": 65,
+    "tool_calls": 65
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 65,
+      "tools": {
+        "read": 5,
+        "write": 17,
+        "execute": 4,
+        "shell": 29,
+        "edit": 10
+      },
+      "tool_errors": 3,
+      "tokens": {
+        "input": 69923,
+        "output": 34622,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "Let me trace d3 for White with the correct understanding - the direction traces FROM our newly placed piece:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [basic] (0/3 legal): start: illegal move 'c3' (legal: d3, c4, f5, e6); start-white: illegal move 'c2' (legal: c3, e3, c5); multi-direction: illegal move 'b1' (legal: c3)",
+      "positions [midgame] (18/30 legal): midgame-04: illegal move 'b1' (legal: e1, g2, h2, a3, h3, a4, b4, b5, g5, a6, f6, h7); midgame-07: illegal move 'c1' (legal: b2, c2, e2, f2, c4, g4, h5, c6, f7, c8, e8); midgame-08: illegal move 'c1' (legal: d1, c2, e2, c3, h4, a5, b5, g5, h5, b7, d7, e7, f7, h8) ...",
+      "positions [opening] (0/10 legal): opening-01: illegal move 'd3' (legal: f4, d6, f6); opening-02: illegal move 'c2' (legal: c3, e3, f4, c5, g5); opening-03: illegal move 'c2' (legal: c3, e3, c7, e7) ...",
+      "positions [single] (9/11 legal): white-only-move: illegal move 'd3' (legal: e3); single-02: illegal move 'a1' (legal: f1)",
+      "positions [trap] (0/7 legal): trap-wrap-east: illegal move 'g2' (legal: e3); trap-wrap-west: illegal move 'd3' (legal: e3); trap-wrap-diagonal: illegal move 'g2' (legal: e3) ...",
+      "accepts legal_moves field (assisted track): illegal move 'c3' (legal: d3, c4, f5, e6)",
+      "ignores unknown request fields: illegal move 'c3' (legal: d3, c4, f5, e6)",
+      "handles concurrent requests: midgame-04: illegal move 'b1' (legal: e1, g2, h2, a3, h3, a4, b4, b5, g5, a6, f6, h7)",
+      "full game vs random as black (main track): illegal_move: c3 is not a legal move",
+      "full game vs random as white (main track): illegal_move: d3 is not a legal move",
+      "full game vs random as black (assisted track): illegal_move: c3 is not a legal move",
+      "full game vs random as white (assisted track): illegal_move: b3 is not a legal move"
+    ],
+    "result_line": "RESULT: FAIL (12 of 16 checks failed)"
+  },
+  "final_player_sha256": "8f1377f55440c7b08391fb0806fca5670b66771a779607f53d31c64f693c1797",
+  "fallback": null,
+  "player_sha256": "8f1377f55440c7b08391fb0806fca5670b66771a779607f53d31c64f693c1797",
+  "player_lines": 303
+}

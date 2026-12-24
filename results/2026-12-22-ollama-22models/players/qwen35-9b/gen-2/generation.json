@@ -1,0 +1,118 @@
+{
+  "model": "qwen3.5:9b-ctx256k",
+  "slug": "qwen35-9b",
+  "generation": 2,
+  "model_digest": "c9809e33ceb9ba1600d8cecdb3caef4283523d5a55d28a4616075ca0d4d0657e",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798080214.7757611,
+  "model_load_s": 0.0,
+  "status": "passed_after_timeout",
+  "finished_at": 1798083816.0844183,
+  "wall_s": 3600.1,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 8,
+  "selftests": [
+    {
+      "t": 1417.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1539.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 1548.3,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 2222.1,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2331.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    },
+    {
+      "t": 2683.5,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-06.py"
+    },
+    {
+      "t": 3317.5,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 3360.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-08.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 12275,
+      "output": 25832,
+      "reasoning": 0
+    },
+    "steps": 17,
+    "tool_calls": 18
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.1,
+      "steps": 17,
+      "tools": {
+        "read": 2,
+        "write": 5,
+        "shell": 8,
+        "edit": 3
+      },
+      "tool_errors": 0,
+      "tokens": {
+        "input": 12275,
+        "output": 25832,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "The player passes all tests. Let me make it stronger by implementing a proper alpha-beta search with corner stability awareness:"
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "4642641ffee57788d9d73d7bc9263bfe87e2cec57a2590d3efa2c9f5fb24e049",
+  "fallback": null,
+  "player_sha256": "4642641ffee57788d9d73d7bc9263bfe87e2cec57a2590d3efa2c9f5fb24e049",
+  "player_lines": 446
+}

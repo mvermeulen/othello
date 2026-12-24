@@ -3,13 +3,15 @@
 # Same rules as configs/llm-tournament.yaml (llm-v1), but a separate id and player set,
 # so results from the two machines never mix.
 #
-# Prerequisite:  arena generate --registry configs/models-niwot.yaml
-#                (22 models x 3 generations -> players/generated-niwot/)
+# Players: the archived generation run results/2026-12-22-ollama-22models
+#          (arena generate --registry configs/models-niwot.yaml, then arena archive --registry ...):
+#          22 models, 64 generations (muse-glimmer-30b stopped after gen-1).
 # Run:           arena tournament run configs/llm-niwot-tournament.yaml --serve
 # Results:       arena tournament standings llm-niwot-v1     (or the web viewer)
 #
-# Size: with 66 generated players + 6 reference players = 72 players,
-# 2,556 pairs x 9 openings x 2 colours = about 46,000 games. That can take several days,
+# Size: 42 of the 64 generations left a player.py and 31 passed generation; with the 6
+# reference players that is about 37 players after the conformance gate, 666 pairs x 9 openings
+# x 2 colours = about 12,000 games. That can take a few days,
 # because search-based players may use up to 5 s per move. The run is resumable: stop it
 # with Ctrl-C and run the same command again to continue. Check the result first with
 # configs/llm-niwot-preview.yaml.
@@ -37,8 +39,8 @@ players:
     name: reference
     group: human
 
-  # Every player generated on this machine: players/generated-niwot/<model-slug>/gen-<n>/.
+  # Every archived player: results/2026-12-22-ollama-22models/players/<model-slug>/gen-<n>/player.py.
   # Named <model-slug>/gen-<n> and grouped by model for the best/median table (D6).
   # Generations that produced no player.py are skipped.
-  - glob: players/generated-niwot/*/gen-*
+  - glob: results/2026-12-22-ollama-22models/players/*/gen-*
     group_from: parent

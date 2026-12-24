@@ -1,0 +1,121 @@
+{
+  "model": "qwen3.5:9b-ctx256k",
+  "slug": "qwen35-9b",
+  "generation": 3,
+  "model_digest": "c9809e33ceb9ba1600d8cecdb3caef4283523d5a55d28a4616075ca0d4d0657e",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798083816.1564207,
+  "model_load_s": 0.0,
+  "status": "passed",
+  "finished_at": 1798085826.709359,
+  "wall_s": 2010.5,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 7,
+  "selftests": [
+    {
+      "t": 1345.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 1354.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 1528.9,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 1907.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-04.py"
+    },
+    {
+      "t": 1983.1,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    },
+    {
+      "t": 1983.8,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-06.py"
+    },
+    {
+      "t": 1984.4,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-07.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 16450,
+      "output": 13566,
+      "reasoning": 0
+    },
+    "steps": 12,
+    "tool_calls": 12
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 2009.8,
+      "steps": 12,
+      "tools": {
+        "read": 3,
+        "edit": 2,
+        "write": 2,
+        "shell": 5
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 16450,
+        "output": 13566,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "The player is performing consistently well with strong results against random opponents. It:\n\n1. **Passes all conformance tests** - rules are implemented correctly including edge cases\n2. **Plays strongly** - winning ~60-75% of games against random opponents  \n3. **Responds quickly** - 2-4ms latency, well under the 5 second time limit\n4. **Uses solid heuristics**:\n   - Corner control (most important)\n   - Mobility advantage\n   - Territory/stability near edges\n   - Disc count\n\nThe player is ready for tournament play. The `arena conformance . --full` test passes consistently with strong performance across all tracks.",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "d5ac647fbd695032a87a5cd31f5a8e9ddb5aa098aa4984cc7ba778c381b61490",
+  "fallback": null,
+  "player_sha256": "d5ac647fbd695032a87a5cd31f5a8e9ddb5aa098aa4984cc7ba778c381b61490",
+  "player_lines": 247,
+  "run_dir": "/home/mev/source/othello/data/generation/qwen35-9b/gen-3"
+}

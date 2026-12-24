@@ -1,0 +1,93 @@
+{
+  "model": "ornith-1.5:9b-ctx256k",
+  "slug": "ornith-15-9b",
+  "generation": 1,
+  "model_digest": "1348072d947dfddecff04bdbbf5036e2d5508a278b865a43ad55284a1fcf0faf",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798096632.676751,
+  "model_load_s": 5.2,
+  "status": "timeout",
+  "finished_at": 1798100664.466802,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 1,
+  "selftests": [
+    {
+      "t": 1930.6,
+      "full": false,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 15687,
+      "output": 9928,
+      "reasoning": 0
+    },
+    "steps": 7,
+    "tool_calls": 8
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 7,
+      "tools": {
+        "read": 2,
+        "shell": 5,
+        "write": 1
+      },
+      "tool_errors": 0,
+      "tokens": {
+        "input": 15687,
+        "output": 9928,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "The black opening move is taking a while. Let me wait for it to complete."
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (0/6 legal): after-pass-01: timeout (> 5000 ms); after-pass-02: timeout (> 5000 ms); after-pass-03: timeout (> 5000 ms) ...",
+      "positions [basic] (0/3 legal): start: timeout (> 5000 ms); start-white: timeout (> 5000 ms); multi-direction: timeout (> 5000 ms)",
+      "positions [endgame] (0/10 legal): endgame-01: timeout (> 5000 ms); endgame-02: timeout (> 5000 ms); endgame-03: timeout (> 5000 ms) ...",
+      "positions [midgame] (0/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+      "positions [opening] (0/10 legal): opening-01: timeout (> 5000 ms); opening-02: timeout (> 5000 ms); opening-03: timeout (> 5000 ms) ...",
+      "positions [single] (0/11 legal): white-only-move: timeout (> 5000 ms); single-01: timeout (> 5000 ms); single-02: timeout (> 5000 ms) ...",
+      "positions [trap] (0/7 legal): trap-wrap-east: timeout (> 5000 ms); trap-wrap-west: timeout (> 5000 ms); trap-wrap-diagonal: timeout (> 5000 ms) ...",
+      "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"TypeError: unsupported operand type(s) for >>: \\'list\\' and \\'int\\'\"}'",
+      "ignores unknown request fields: timeout (> 5000 ms)",
+      "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+      "full game vs random as black (main track): timeout: no move within 5000 ms",
+      "full game vs random as white (main track): timeout: no move within 5000 ms",
+      "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+      "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+    ],
+    "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+  },
+  "final_player_sha256": "e26ac3731e97597fa0742c2027ea6aebd71980299ff0ae5b66ddc4892af980f5",
+  "fallback": null,
+  "player_sha256": "e26ac3731e97597fa0742c2027ea6aebd71980299ff0ae5b66ddc4892af980f5",
+  "player_lines": 382,
+  "run_dir": "/home/mev/source/othello/data/generation/ornith-15-9b/gen-1"
+}

@@ -1,0 +1,158 @@
+{
+  "model": "gemma4:26b-ctx256k",
+  "slug": "gemma4-26b",
+  "generation": 1,
+  "model_digest": "2afd498b82c8ccad1ccd9f7501dc406e16476cf361a932a8f4281996ccdc5c50",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798045277.7790694,
+  "model_load_s": 9.6,
+  "status": "passed_snapshot",
+  "finished_at": 1798049094.4534404,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 11,
+  "selftests": [
+    {
+      "t": 195.6,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 469.0,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 555.1,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 784.8,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1133.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1259.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1828.3,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1988.8,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2620.4,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3295.2,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3439.0,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 84053,
+      "output": 53277,
+      "reasoning": 0
+    },
+    "steps": 35,
+    "tool_calls": 35
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 35,
+      "tools": {
+        "read": 3,
+        "write": 9,
+        "shell": 14,
+        "edit": 9
+      },
+      "tool_errors": 5,
+      "tokens": {
+        "input": 84053,
+        "output": 53277,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": ""
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [basic] (1/3 legal): start: timeout (> 5000 ms); start-white: timeout (> 5000 ms)",
+      "positions [midgame] (12/30 legal): midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms) ...",
+      "positions [opening] (4/10 legal): opening-01: timeout (> 5000 ms); opening-03: timeout (> 5000 ms); opening-04: timeout (> 5000 ms) ...",
+      "accepts legal_moves field (assisted track): timeout (> 5000 ms)",
+      "ignores unknown request fields: timeout (> 5000 ms)",
+      "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-04: timeout (> 5000 ms)",
+      "full game vs random as black (main track): timeout: no move within 5000 ms",
+      "full game vs random as white (main track): timeout: no move within 5000 ms",
+      "full game vs random as black (assisted track): timeout: no move within 5000 ms",
+      "full game vs random as white (assisted track): timeout: no move within 5000 ms"
+    ],
+    "result_line": "RESULT: FAIL (10 of 16 checks failed)"
+  },
+  "final_player_sha256": "fe4d9c4b1565449c0f9c2d9e70bbcd6b6af7e6a5bdc1db19d0032ae5d9b7dd1d",
+  "fallback": {
+    "passed": true,
+    "snapshot": "selftest-01.py",
+    "selftest_t": 195.6,
+    "selftest_full": false,
+    "sha256": "6a3053288792a8ab2f90a1c5d8cdf26733ed933faaa52e50e8ddcb4ba517d855",
+    "check": {
+      "passed": true,
+      "failed_checks": [],
+      "result_line": "RESULT: PASS"
+    },
+    "tried": [
+      {
+        "snapshot": "selftest-01.py",
+        "passed": true
+      }
+    ]
+  },
+  "player_sha256": "6a3053288792a8ab2f90a1c5d8cdf26733ed933faaa52e50e8ddcb4ba517d855",
+  "player_lines": 158,
+  "run_dir": "/home/mev/source/othello/data/generation/gemma4-26b/gen-1"
+}

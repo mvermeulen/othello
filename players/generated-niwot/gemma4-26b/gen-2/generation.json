@@ -1,0 +1,96 @@
+{
+  "model": "gemma4:26b-ctx256k",
+  "slug": "gemma4-26b",
+  "generation": 2,
+  "model_digest": "2afd498b82c8ccad1ccd9f7501dc406e16476cf361a932a8f4281996ccdc5c50",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798049094.5223897,
+  "model_load_s": 0.0,
+  "status": "passed",
+  "finished_at": 1798050756.532137,
+  "wall_s": 1662.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 3,
+  "selftests": [
+    {
+      "t": 207.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 322.5,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 1014.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 33015,
+      "output": 11097,
+      "reasoning": 0
+    },
+    "steps": 16,
+    "tool_calls": 14
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 1101.5,
+      "steps": 16,
+      "tools": {
+        "read": 2,
+        "write": 4,
+        "shell": 8
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 33015,
+        "output": 11097,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "The player has passed the conformance tests with `RESULT: PASS`.\n\nThe current implementation uses:\n1.  **Iterative Deepening**: It tries to search deeper as time allows.\n2.  **Alpha-Beta Pruning**: It uses minimax with alpha-beta pruning to efficiently explore the game tree.\n3.  **Heuristic Evaluation**:\n    *   **Weight Table**: Uses a positional weight table (corners are high value, squares next to corners are low value).\n    *   **Mobility**: Considers the number of available moves for both players.\n4.  **Move Ordering**: Prioritizes moves based on their positional weight to improve alpha-beta pruning efficiency.\n\nThe latency is around 4 seconds, which is close to the 5-second limit. I am satisfied with the player's strength and correctness.\n\n```bash\narena conformance . --full\n```\n`RESULT: PASS`",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "52b7608d1143a83a25368ca1a14a34b5de3223555f8b6cac6ebab8aedcf2fbb2",
+  "fallback": null,
+  "player_sha256": "52b7608d1143a83a25368ca1a14a34b5de3223555f8b6cac6ebab8aedcf2fbb2",
+  "player_lines": 302,
+  "run_dir": "/home/mev/source/othello/data/generation/gemma4-26b/gen-2"
+}

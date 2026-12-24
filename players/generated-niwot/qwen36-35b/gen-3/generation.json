@@ -1,0 +1,142 @@
+{
+  "model": "qwen3.6:35b-ctx256k",
+  "slug": "qwen36-35b",
+  "generation": 3,
+  "model_digest": "ee8e427eee7f11f2171df50d2cc696fcedd6985e363792fc58b1b3e08ef20a11",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "958a6ccfd6f14a5c93dcb733cd4da51d523cfd87"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1797977107.4670074,
+  "model_load_s": 0.0,
+  "status": "passed",
+  "finished_at": 1797980519.3962796,
+  "wall_s": 3411.9,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 11,
+  "selftests": [
+    {
+      "t": 189.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 212.0,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 580.1,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 974.1,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1215.6,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1854.4,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-06.py"
+    },
+    {
+      "t": 1861.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-07.py"
+    },
+    {
+      "t": 2243.8,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2506.9,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-09.py"
+    },
+    {
+      "t": 3100.0,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-10.py"
+    },
+    {
+      "t": 3289.8,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-11.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 59280,
+      "output": 69504,
+      "reasoning": 0
+    },
+    "steps": 48,
+    "tool_calls": 48
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 3396.7,
+      "steps": 48,
+      "tools": {
+        "read": 5,
+        "write": 16,
+        "shell": 24,
+        "edit": 2,
+        "grep": 1
+      },
+      "tool_errors": 2,
+      "tokens": {
+        "input": 59280,
+        "output": 69504,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "The Othello player implementation is complete:\n\n- **`arena conformance . --full`** \u2192 `RESULT: PASS` (all 16 checks pass)\n- **Strength**: Dominant as Black (49-15, 41-23 vs random), correct move generation for all positions and edge cases\n- **Performance**: Median 30ms per move, well within the 5-second limit\n- **Correctness**: Handles passes, double-passes, all board orientations, and corner-edge boundary cases",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "9084df00bc3829732c8a2e1ca38b677701239f2edf2e17375e2c510a7332d54f",
+  "fallback": null,
+  "player_sha256": "9084df00bc3829732c8a2e1ca38b677701239f2edf2e17375e2c510a7332d54f",
+  "player_lines": 323,
+  "run_dir": "/home/mev/source/othello/data/generation/qwen36-35b/gen-3"
+}

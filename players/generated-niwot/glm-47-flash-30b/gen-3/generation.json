@@ -1,0 +1,121 @@
+{
+  "model": "glm-4.7-flash:latest-ctx198k",
+  "slug": "glm-47-flash-30b",
+  "generation": 3,
+  "model_digest": "dc3eb38124e7f985e7b27fd05fbe9a166cc2f753d7a663b5561615d0f9600cb8",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798019033.2900803,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1798022633.8267052,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 7,
+  "selftests": [
+    {
+      "t": 1641.6,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1979.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 2221.2,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 2590.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 2758.5,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3008.5,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3285.0,
+      "full": false,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 15875,
+      "output": 17880,
+      "reasoning": 0
+    },
+    "steps": 20,
+    "tool_calls": 21
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 20,
+      "tools": {
+        "read": 3,
+        "edit": 10,
+        "write": 1,
+        "shell": 7
+      },
+      "tool_errors": 2,
+      "tokens": {
+        "input": 15875,
+        "output": 17880,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "I see several errors. Let me fix them:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (2/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: a1\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}' ...",
+      "positions [endgame] (2/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: a1\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}'; endgame-04: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}' ...",
+      "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: a1\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: c1\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: g1\"}' ...",
+      "positions [opening] (9/10 legal): opening-05: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: f1\"}'",
+      "positions [single] (4/11 legal): single-02: illegal move 'a1' (legal: f1); single-03: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: d1\"}'; single-04: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}' ...",
+      "positions [trap] (5/7 legal): trap-negative-row: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}'; trap-gap: HTTP 500 from /move '{\"error\": \"IndexError: string index out of range\"}'",
+      "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: a1\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: c1\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"ValueError: Move out of bounds: g1\"}'",
+      "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+      "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+      "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+      "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+    ],
+    "result_line": "RESULT: FAIL (11 of 16 checks failed)"
+  },
+  "final_player_sha256": "8b44685743f8e6ac7b1f279d69b3a1a6b2baa276cc68cf7eaae6770d43ce2486",
+  "fallback": null,
+  "player_sha256": "8b44685743f8e6ac7b1f279d69b3a1a6b2baa276cc68cf7eaae6770d43ce2486",
+  "player_lines": 441,
+  "run_dir": "/home/mev/source/othello/data/generation/glm-47-flash-30b/gen-3"
+}

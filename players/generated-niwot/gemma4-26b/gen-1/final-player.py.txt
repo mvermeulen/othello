@@ -1,0 +1,288 @@
+"""Othello player: starter template.
+
+Implements the HTTP side of Player Protocol v1 (see PLAYER_SPEC.md) using
+only the Python standard library. Your job is to implement ``choose_move``.
+
+Run locally:   PORT=8080 python player.py
+"""
+
+import json
+import os
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+PLAYER_NAME = "Gemma's Othello"
+PLAYER_VERSION = "1.0"
+AUTHOR_MODEL = "gemma4:26b-ctx256k"
+
+# Constants
+EMPTY = 0
+BLACK = 1
+WHITE = 2
+
+# Precomputed data
+CHAR_TO_VAL = {'.': EMPTY, 'B': BLACK, 'W': WHITE}
+VAL_TO_CHAR = {EMPTY: '.', BLACK: 'B', WHITE: 'W'}
+
+DIRECTIONS = []
+for dr in [-1, 0, 1]:
+    for dc in [-1, 0, 1]:
+        if dr == 0 and dc == 0:
+            continue
+        DIRECTIONS.append((dr, dc))
+
+WEIGHTS = [0] * 64
+CORNERS = {0, 7, 56, 63}
+for i in range(64):
+    r, c = divmod(i, 8)
+    if i in CORNERS:
+        WEIGHTS[i] = 1000
+    elif r == 0 or r == 7 or c == 0 or c == 7:
+        WEIGHTS[i] = 10
+    else:
+        WEIGHTS[i] = 1
+
+def coord_to_pos(coord):
+    col = ord(coord[0]) - ord('a')
+    row = int(coord[1:]) - 1
+    return row, col
+
+def pos_to_coord(row, col):
+    return chr(ord('a') + col) + str(row + 1)
+
+def parse_board(board_strings):
+    board = []
+    for row_str in board_strings:
+        for char in row_str:
+            board.append(CHAR_TO_VAL[char])
+    return tuple(board)
+
+def get_legal_moves(board, to_move):
+    opponent = 3 - to_move
+    moves = []
+    for i in range(64):
+        if board[i] != EMPTY:
+            continue
+        
+        r, c = divmod(i, 8)
+        can_move = False
+        for dr, dc in DIRECTIONS:
+            nr, nc = r + dr, c + dc
+            found_opponent = False
+            while 0 <= nr < 8 and 0 <= nc < 8 and board[nr * 8 + nc] == opponent:
+                nr += dr
+                nc += dc
+                found_opponent = True
+            
+            if found_opponent and 0 <= nr < 8 and 0 <= nc < 8 and board[nr * 8 + nc] == to_move:
+                can_move = True
+                break
+        
+        if can_move:
+            moves.append(i)
+    return moves
+
+def make_move(board, move_idx, to_move):
+    opponent = 3 - to_move
+    new_board = list(board)
+    new_board[move_idx] = to_move
+    
+    r, c = divmod(move_idx, 8)
+    for dr, dc in DIRECTIONS:
+        nr, nc = r + dr, c + dc
+        path = []
+        while 0 <= nr < 8 and 0 <= nc < 8 and new_board[nr * 8 + nc] == opponent:
+            path.append(nr * 8 + nc)
+            nr += dr
+            nc += dc
+            
+        if path and 0 <= nr < 8 and 0 <= nc < 8 and new_board[nr * 8 + nc] == to_move:
+            for idx in path:
+                new_board[idx] = to_move
+                
+    return tuple(new_board)
+
+def evaluate(board, player, opponent):
+    score = 0
+    for i in range(64):
+        val = board[i]
+        if val == player:
+            score += WEIGHTS[i]
+        elif val == opponent:
+            score -= WEIGHTS[i]
+    return score
+
+# Transposition table flags
+EXACT = 0
+LOWERBOUND = 1
+UPPERBOUND = 2
+
+def minimax(board, depth, alpha, beta, to_move, player, opponent, start_time, time_limit, transposition_table):
+    state = (board, to_move, depth)
+    if state in transposition_table:
+        val, flag = transposition_table[state]
+        if flag == EXACT:
+            return val, None
+        elif flag == LOWERBOUND:
+            alpha = max(alpha, val)
+            if alpha >= beta:
+                return val, None
+        elif flag == UPPERBOUND:
+            beta = min(beta, val)
+            if alpha >= beta:
+                return val, None
+
+    if time.monotonic() - start_time > time_limit:
+        raise TimeoutError()
+
+    if depth == 0:
+        return evaluate(board, player, opponent), None
+
+    legal_moves = get_legal_moves(board, to_move)
+    if not legal_moves:
+        next_to_move = opponent
+        next_opponent = to_move
+        if not get_legal_moves(board, next_to_move):
+            return evaluate(board, player, opponent), None
+        else:
+            return minimax(board, depth - 1, alpha, beta, next_to_move, player, next_opponent, start_time, time_limit, transposition_table)
+
+    # Move ordering
+    def move_priority(idx):
+        if idx in (0, 7, 56, 63): return 0
+        r, c = divmod(idx, 8)
+        if r == 0 or r == 7 or c == 0 or c == 7: return 1
+        return 2
+    
+    legal_moves.sort(key=move_priority)
+
+    best_move = None
+    original_alpha = alpha
+    original_beta = beta
+
+    if to_move == player:
+        max_eval = -float('inf')
+        for idx in legal_moves:
+            new_board = make_move(board, idx, to_move)
+            eval_val, _ = minimax(new_board, depth - 1, alpha, beta, opponent, player, to_move, start_time, time_limit, transposition_table)
+            if eval_val > max_eval:
+                max_eval = eval_val
+                best_move = idx
+            alpha = max(alpha, eval_val)
+            if beta <= alpha:
+                break
+        
+        res_val = max_eval
+        if res_val <= original_alpha: flag = UPPERBOUND
+        elif res_val >= original_beta: flag = LOWERBOUND
+        else: flag = EXACT
+        transposition_table[state] = (res_val, flag)
+        return res_val, best_move
+    else:
+        min_eval = float('inf')
+        for idx in legal_moves:
+            new_board = make_move(board, idx, to_move)
+            eval_val, _ = minimax(new_board, depth - 1, alpha, beta, opponent, player, to_move, start_time, time_limit, transposition_table)
+            if eval_val < min_eval:
+                min_eval = eval_val
+                best_move = idx
+            beta = min(beta, eval_val)
+            if beta <= alpha:
+                break
+        
+        res_val = min_eval
+        if res_val <= original_alpha: flag = UPPERBOUND
+        elif res_val >= original_beta: flag = LOWERBOUND
+        else: flag = EXACT
+        transposition_table[state] = (res_val, flag)
+        return res_val, best_move
+
+def choose_move(board_strings, to_move_char, request):
+    time_limit = request.get("time_per_move_ms", 5000) / 1000.0
+    start_time = time.monotonic()
+    
+    to_move = CHAR_TO_VAL[to_move_char]
+    opponent = 3 - to_move
+    board = parse_board(board_strings)
+    
+    legal_moves = get_legal_moves(board, to_move)
+    if not legal_moves:
+        return "pass"
+    
+    best_move_idx = legal_moves[0]
+    transposition_table = {}
+    
+    try:
+        # Iterative deepening
+        for depth in range(1, 12):
+            if time.monotonic() - start_time > time_limit * 0.8:
+                break
+            _, move_idx = minimax(board, depth, -float('inf'), float('inf'), to_move, to_move, opponent, start_time, time_limit, transposition_table)
+            if move_idx is not None:
+                best_move_idx = move_idx
+            else:
+                break
+    except TimeoutError:
+        pass
+
+    r, c = divmod(best_move_idx, 8)
+    return pos_to_coord(r, c)
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    disable_nagle_algorithm = True
+
+    def _send(self, status, body):
+        data = json.dumps(body).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        return json.loads(self.rfile.read(length) or b"{}")
+
+    def do_GET(self):
+        if self.path == "/health":
+            self._send(200, {"ok": True})
+        elif self.path == "/info":
+            self._send(200, {"name": PLAYER_NAME, "version": PLAYER_VERSION,
+                             "author_model": AUTHOR_MODEL, "protocol": 1})
+        else:
+            self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        try:
+            body = self._read_json()
+        except ValueError:
+            self._send(400, {"error": "invalid JSON"})
+            return
+        if self.path == "/move":
+            try:
+                move = choose_move(body["board"], body["to_move"], body)
+            except Exception as e:
+                self._send(500, {"error": f"{type(e).__name__}: {e}"})
+                return
+            self._send(200, {"move": move})
+        elif self.path == "/game_over":
+            self._send(200, {"ok": True})
+        else:
+            self._send(404, {"error": "not found"})
+
+    def log_message(self, fmt, *args):
+        pass
+
+def main():
+    port = int(os.environ.get("PORT", "8080"))
+    server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    print(f"{PLAYER_NAME} listening on port {port}", file=sys.stderr, flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+if __name__ == "__main__":
+    main()

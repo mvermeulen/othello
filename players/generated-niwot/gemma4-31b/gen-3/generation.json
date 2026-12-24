@@ -1,0 +1,108 @@
+{
+  "model": "gemma4:31b-ctx192k",
+  "slug": "gemma4-31b",
+  "generation": 3,
+  "model_digest": "966b8e457306e13ad0efc5fa3ce0e523149cc97fd35d15dfce8e1212bca5c847",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798006011.7275429,
+  "model_load_s": 0.0,
+  "status": "passed",
+  "finished_at": 1798008134.353702,
+  "wall_s": 2122.6,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 5,
+  "selftests": [
+    {
+      "t": 1191.4,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 1216.4,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 1969.4,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2029.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-04.py"
+    },
+    {
+      "t": 2058.9,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 22565,
+      "output": 11677,
+      "reasoning": 0
+    },
+    "steps": 15,
+    "tool_calls": 15
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 2112.6,
+      "steps": 15,
+      "tools": {
+        "read": 3,
+        "write": 3,
+        "shell": 5,
+        "edit": 4
+      },
+      "tool_errors": 3,
+      "tokens": {
+        "input": 22565,
+        "output": 11677,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "I have implemented an Othello-playing program in `player.py`. \n\nThe player uses a minimax search with alpha-beta pruning to a depth of 4. It features a weighted evaluation function that prioritizes corners and board stability, as well as mobility (the number of available moves). To further increase strength, the player employs a shortcut that immediately selects a move if it captures a corner square.\n\nThe player is written using only the Python standard library and adheres to the specified HTTP API and Othello rules. It has been tested with `arena conformance . --full` and passed all checks, including rule conformance, concurrency, and response time.\n\n**Key Implementation Details:**\n- **Search**: Minimax with Alpha-Beta pruning.\n- **Evaluation**: Weighted square values (corners have high value, squares adjacent to corners have negative value) and mobility.\n- **Strategy**: Prioritizes corner captures and uses a search to maximize the evaluation score.\n- **Performance**: Responds well under the 5-second limit, with a median latency of ~12ms and maximum latency around 330ms.\n\nThe final result of the conformance test is `RESULT: PASS`.",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "a2f014d9c5b2743301f23d00e93e4a2b53c10988ea84b962345a637e10344f55",
+  "fallback": null,
+  "player_sha256": "a2f014d9c5b2743301f23d00e93e4a2b53c10988ea84b962345a637e10344f55",
+  "player_lines": 248,
+  "run_dir": "/home/mev/source/othello/data/generation/gemma4-31b/gen-3"
+}

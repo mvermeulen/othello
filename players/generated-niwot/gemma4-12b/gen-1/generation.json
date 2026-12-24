@@ -1,0 +1,166 @@
+{
+  "model": "gemma4:12b-ctx256k",
+  "slug": "gemma4-12b",
+  "generation": 1,
+  "model_digest": "8064c9e7799ba4ccd6b93459df912ae69ef3250f8dd531933d48aa91b9e40b7c",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798068490.7038064,
+  "model_load_s": 5.8,
+  "status": "passed_snapshot",
+  "finished_at": 1798072262.7930048,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 11,
+  "selftests": [
+    {
+      "t": 227.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 470.3,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 480.1,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 1267.3,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 1345.8,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    },
+    {
+      "t": 1522.2,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2040.1,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2352.1,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2768.1,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-09.py"
+    },
+    {
+      "t": 2866.8,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 3300.4,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 25211,
+      "output": 47477,
+      "reasoning": 0
+    },
+    "steps": 36,
+    "tool_calls": 36
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 36,
+      "tools": {
+        "read": 5,
+        "write": 7,
+        "shell": 11,
+        "edit": 13
+      },
+      "tool_errors": 5,
+      "tokens": {
+        "input": 25211,
+        "output": 47477,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": ""
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (0/6 legal): after-pass-01: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; after-pass-02: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; after-pass-03: response is not {\"move\": \"<square>\"}: \"{'move': None}\" ...",
+      "positions [basic] (0/3 legal): start: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; start-white: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; multi-direction: response is not {\"move\": \"<square>\"}: \"{'move': None}\"",
+      "positions [endgame] (0/10 legal): endgame-01: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; endgame-02: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; endgame-03: response is not {\"move\": \"<square>\"}: \"{'move': None}\" ...",
+      "positions [midgame] (0/30 legal): midgame-01: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; midgame-02: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; midgame-03: response is not {\"move\": \"<square>\"}: \"{'move': None}\" ...",
+      "positions [opening] (0/10 legal): opening-01: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; opening-02: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; opening-03: response is not {\"move\": \"<square>\"}: \"{'move': None}\" ...",
+      "positions [single] (0/11 legal): white-only-move: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; single-01: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; single-02: response is not {\"move\": \"<square>\"}: \"{'move': None}\" ...",
+      "positions [trap] (0/7 legal): trap-wrap-east: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; trap-wrap-west: response is not {\"move\": \"<square>\"}: \"{'move': None}\"; trap-wrap-diagonal: response is not {\"move\": \"<square>\"}: \"{'move': None}\" ...",
+      "accepts legal_moves field (assisted track): response is not {\"move\": \"<square>\"}: \"{'move': None}\"",
+      "ignores unknown request fields: response is not {\"move\": \"<square>\"}: \"{'move': None}\"",
+      "handles concurrent requests: midgame-01: timeout (> 5000 ms); midgame-02: timeout (> 5000 ms); midgame-03: timeout (> 5000 ms)",
+      "full game vs random as black (main track): malformed_response: response must be a JSON object with a string \"move\"",
+      "full game vs random as white (main track): malformed_response: response must be a JSON object with a string \"move\"",
+      "full game vs random as black (assisted track): malformed_response: response must be a JSON object with a string \"move\"",
+      "full game vs random as white (assisted track): malformed_response: response must be a JSON object with a string \"move\""
+    ],
+    "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+  },
+  "final_player_sha256": "b8231937cb2e3f1fc689d25e55c91ed5e51863556d16cc7be6807e630552ba4f",
+  "fallback": {
+    "passed": true,
+    "snapshot": "selftest-09.py",
+    "selftest_t": 2768.1,
+    "selftest_full": true,
+    "sha256": "cb2b381c9890d0408f808979a883eef31a2207cdf3e73f8ff2d9399c1976825e",
+    "check": {
+      "passed": true,
+      "failed_checks": [],
+      "result_line": "RESULT: PASS"
+    },
+    "tried": [
+      {
+        "snapshot": "selftest-09.py",
+        "passed": true
+      }
+    ]
+  },
+  "player_sha256": "cb2b381c9890d0408f808979a883eef31a2207cdf3e73f8ff2d9399c1976825e",
+  "player_lines": 273,
+  "run_dir": "/home/mev/source/othello/data/generation/gemma4-12b/gen-1"
+}

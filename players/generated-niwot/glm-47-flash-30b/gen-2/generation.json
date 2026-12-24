@@ -1,0 +1,129 @@
+{
+  "model": "glm-4.7-flash:latest-ctx198k",
+  "slug": "glm-47-flash-30b",
+  "generation": 2,
+  "model_digest": "dc3eb38124e7f985e7b27fd05fbe9a166cc2f753d7a663b5561615d0f9600cb8",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798015430.8162365,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1798019033.2119727,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 8,
+  "selftests": [
+    {
+      "t": 403.5,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 709.0,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 981.7,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 1513.9,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 1729.1,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2133.7,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 2610.9,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 3064.6,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 10924,
+      "output": 15531,
+      "reasoning": 0
+    },
+    "steps": 23,
+    "tool_calls": 24
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 23,
+      "tools": {
+        "read": 2,
+        "write": 1,
+        "shell": 8,
+        "edit": 13
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 10924,
+        "output": 15531,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "There are still illegal moves. Let me add explicit validity checking and debug the issue:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [after-pass] (5/6 legal): after-pass-05: not a square: 'pass'",
+      "positions [basic] (0/3 legal): start: illegal move 'c3' (legal: d3, c4, f5, e6); start-white: illegal move 'c4' (legal: c3, e3, c5); multi-direction: illegal move 'e2' (legal: c3)",
+      "positions [endgame] (8/10 legal): endgame-02: illegal move 'h8' (legal: h2, b8); endgame-05: not a square: 'pass'",
+      "positions [midgame] (15/30 legal): midgame-01: illegal move 'f1' (legal: a1, b1, c1, f2, b4, b5, b6, f6, c7, d7); midgame-04: illegal move 'h1' (legal: e1, g2, h2, a3, h3, a4, b4, b5, g5, a6, f6, h7); midgame-05: illegal move 'h1' (legal: b1, e1, g2, h2, h3, b4, a5, b5, g5, a6, f6, c8, d8, e8, g8) ...",
+      "positions [opening] (1/10 legal): opening-01: illegal move 'f3' (legal: f4, d6, f6); opening-02: illegal move 'c4' (legal: c3, e3, f4, c5, g5); opening-03: illegal move 'c4' (legal: c3, e3, c7, e7) ...",
+      "positions [single] (7/11 legal): white-only-move: illegal move 'e2' (legal: e3); single-02: illegal move 'a1' (legal: f1); single-04: not a square: 'pass' ...",
+      "positions [trap] (0/7 legal): trap-wrap-east: illegal move 'e2' (legal: e3); trap-wrap-west: illegal move 'e2' (legal: e3); trap-wrap-diagonal: illegal move 'e2' (legal: e3) ...",
+      "accepts legal_moves field (assisted track): illegal move 'c3' (legal: d3, c4, f5, e6)",
+      "ignores unknown request fields: illegal move 'c3' (legal: d3, c4, f5, e6)",
+      "handles concurrent requests: midgame-01: illegal move 'f1' (legal: a1, b1, c1, f2, b4, b5, b6, f6, c7, d7); midgame-04: illegal move 'h1' (legal: e1, g2, h2, a3, h3, a4, b4, b5, g5, a6, f6, h7); midgame-05: illegal move 'h1' (legal: b1, e1, g2, h2, h3, b4, a5, b5, g5, a6, f6, c8, d8, e8, g8)",
+      "full game vs random as black (main track): illegal_move: c3 is not a legal move",
+      "full game vs random as white (main track): illegal_move: f3 is not a legal move",
+      "full game vs random as black (assisted track): illegal_move: c3 is not a legal move",
+      "full game vs random as white (assisted track): illegal_move: c2 is not a legal move"
+    ],
+    "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+  },
+  "final_player_sha256": "15cdff59b01b596db5d90cd96a90dfec0ed064618ce5659cca88a844f4f6c632",
+  "fallback": null,
+  "player_sha256": "15cdff59b01b596db5d90cd96a90dfec0ed064618ce5659cca88a844f4f6c632",
+  "player_lines": 329,
+  "run_dir": "/home/mev/source/othello/data/generation/glm-47-flash-30b/gen-2"
+}

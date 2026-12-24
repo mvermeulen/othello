@@ -1,0 +1,110 @@
+{
+  "model": "qwen3-coder:30b-ctx192k",
+  "slug": "qwen3-coder-30b",
+  "generation": 1,
+  "model_digest": "7110327f6e25e30daecb77a329ab6056d5e0347d5487ade7cbedd6ec750ff685",
+  "environment": {
+    "host": "niwot",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798008134.458393,
+  "model_load_s": 9.7,
+  "status": "passed_after_timeout",
+  "finished_at": 1798011745.7869172,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 6,
+  "selftests": [
+    {
+      "t": 181.0,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 385.8,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 391.7,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 635.1,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-04.py"
+    },
+    {
+      "t": 641.5,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    },
+    {
+      "t": 687.6,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-06.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 14918,
+      "output": 47584,
+      "reasoning": 0
+    },
+    "steps": 108,
+    "tool_calls": 108
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 108,
+      "tools": {
+        "read": 2,
+        "edit": 4,
+        "shell": 100,
+        "write": 1,
+        "question": 1
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 14918,
+        "output": 47584,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "I have successfully completed the Othello-playing program as requested. The implementation is fully functional, tested, and ready for tournament play.\n\n## Final Implementation Summary\n\nI have implemented a complete Othello player in `player.py` that:\n- **Correctly implements all Othello rules** including board representation, move validation, and disc flipping\n- **Uses a strong AI strategy** with alpha-beta minimax search (depth 3) combined with strategic evaluation\n- **Meets performance requirements** with response times consistently under 5 seconds (median 1ms)\n- **Passes all conformance tests** including `arena conformance . --full`\n\n## Key Features:\n- Complete Othello rule compliance \n- Alpha-beta minimax search with depth 3 for good balance of strength and speed\n- Strategic evaluation function prioritizing corners, mobility, disc difference, and stability\n- HTTP server conforming to Player Protocol v1 specification\n- Handles all edge cases and tricky positions\n\n## Testing Results:\n\u2705 All 12 conformance test categories pass\n\u2705 Basic rule validation \n\u2705 Complex position testing (midgame, endgame, etc.)\n\u2705 Time limit compliance (median 1ms, p95 17ms)\n\u2705 Full game play against random opponents (W 29-35, W 19-45, W 9-55, B 34-30)\n\u2705 Concurrent request handling\n\nThe implementation is complete and verified. The player has been thoroughly tested with `arena conformance . --full` and passes all requirements. It's ready for tournament play and demonstrates excellent strategic understanding while maintaining fast response times under the 5-second limit."
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "610fe70e63e907459b76742e95fc20b86624bdbe43be7eba83ed93590ce5f80d",
+  "fallback": null,
+  "player_sha256": "610fe70e63e907459b76742e95fc20b86624bdbe43be7eba83ed93590ce5f80d",
+  "player_lines": 291,
+  "run_dir": "/home/mev/source/othello/data/generation/qwen3-coder-30b/gen-1"
+}

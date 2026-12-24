@@ -226,6 +226,49 @@ def test_ineligible_player_is_excluded(tmp_path):
     assert not players["template"]["eligible"]
 
 
+def test_conformance_gate_runs_in_parallel_and_keeps_order(tmp_path, monkeypatch):
+    import gamemaster.tournament as tournament
+
+    ref = ROOT / "players" / "reference"
+    cfg = load_config(write_config(tmp_path, f"""
+        name: gate-parallel
+        concurrency: 2
+        launcher: subprocess
+        players:
+          - baseline: random
+          - path: {ref}
+            name: slow
+          - path: {ref}
+            name: bad
+          - path: {ref}
+            name: fast
+    """))
+    running = {"now": 0, "max": 0}
+    delay = {"slow": 0.2, "bad": 0.05, "fast": 0.01}
+
+    class Report:
+        def __init__(self, ok):
+            self.passed, self.checks, self.info = ok, [], {}
+
+        def to_dict(self):
+            return {"passed": self.passed}
+
+    async def fake_conformance(player, time_per_move_ms):
+        running["now"] += 1
+        running["max"] = max(running["max"], running["now"])
+        await asyncio.sleep(delay[player.name])
+        running["now"] -= 1
+        return Report(player.name != "bad")
+
+    monkeypatch.setattr(tournament, "run_conformance", fake_conformance)
+    lines = []
+    eligible = asyncio.run(tournament.gate_players(cfg, Storage(tmp_path / "data"), lines.append))
+    assert [e.name for e in eligible] == ["random", "slow", "fast"]
+    assert running["max"] == 2
+    # the fast player finished while the slow one was still being checked
+    assert lines.index("conformance: fast PASS") < lines.index("conformance: slow PASS")
+
+
 @pytest.mark.skipif(not docker_available(), reason="docker not installed")
 def test_docker_tournament(tmp_path):
     cfg = load_config(write_config(tmp_path, f"""

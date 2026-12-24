@@ -313,11 +313,18 @@ async def _play_one(game: ScheduledGame, config: TournamentConfig,
 
 async def gate_players(config: TournamentConfig, storage: Storage, progress: Progress,
                        pool: cpus.CorePool | None = None) -> list[PlayerEntry]:
-    eligible = []
-    for entry in config.players:
-        report = None
-        ok = True
-        if entry.kind != "baseline" and config.require_conformance:
+    """Run the conformance suite for every non-baseline player.
+
+    Players are checked in parallel, up to ``config.concurrency`` at once (each on its own
+    pinned core when there is a pool), so slow searchers don't hold up the rest. Results are
+    stored and returned in config order.
+    """
+    sem = asyncio.Semaphore(max(1, config.concurrency))
+
+    async def check(entry: PlayerEntry):
+        if entry.kind == "baseline" or not config.require_conformance:
+            return None, True
+        async with sem:
             progress(f"conformance: {entry.name} ...")
             core = await pool.acquire() if pool else None
             try:
@@ -325,9 +332,13 @@ async def gate_players(config: TournamentConfig, storage: Storage, progress: Pro
             finally:
                 if pool:
                     pool.release(core)
-            ok = report.passed
-            failed = [c.name for c in report.checks if not c.passed]
-            progress(f"conformance: {entry.name} {'PASS' if ok else 'FAIL: ' + '; '.join(failed)}")
+        failed = [c.name for c in report.checks if not c.passed]
+        progress(f"conformance: {entry.name} {'PASS' if report.passed else 'FAIL: ' + '; '.join(failed)}")
+        return report, report.passed
+
+    results = await asyncio.gather(*(check(e) for e in config.players))
+    eligible = []
+    for entry, (report, ok) in zip(config.players, results):
         storage.save_player(config.id, name=entry.name, kind=entry.kind, spec=entry.spec,
                             model_group=entry.group, sha256=entry.sha256,
                             info=report.info if report else None,

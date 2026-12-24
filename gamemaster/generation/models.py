@@ -19,7 +19,8 @@ DEFAULT_OUTPUT_DIR = ROOT / "players" / "generated"
 class ModelEntry:
     id: str                       # Ollama model name, e.g. "gemma4:12b-ctx256k"
     slug: str                     # directory-safe name, e.g. "gemma4-12b"
-    options: dict[str, Any] = field(default_factory=dict)
+    options: dict[str, Any] = field(default_factory=dict)   # extra request fields, e.g. presence_penalty
+    limit: dict[str, int] = field(default_factory=dict)     # opencode model limit: context / output tokens
 
 
 @dataclass
@@ -60,7 +61,8 @@ def load_registry(path: str | Path | None = None) -> Registry:
         slug = item.get("slug") or slugify(item["id"])
         if slugify(slug) != slug:
             raise ValueError(f"slug {slug!r} may only contain lowercase letters, digits and '-'")
-        models.append(ModelEntry(item["id"], slug, dict(item.get("options") or {})))
+        models.append(ModelEntry(item["id"], slug, dict(item.get("options") or {}),
+                                 {k: int(v) for k, v in (item.get("limit") or {}).items()}))
     slugs = [m.slug for m in models]
     if len(set(slugs)) != len(slugs):
         raise ValueError("duplicate model slugs in the registry")

@@ -57,6 +57,7 @@ class GenerationSettings:
     timeout_min: float = 60
     feedback_turns: int = 3
     force: bool = False
+    trial_s: float = 60     # trial games per passing player after the model is unloaded; 0 = off
     data_root: Path = DATA_ROOT
     output_root: Path = OUTPUT_ROOT
 
@@ -79,7 +80,9 @@ def opencode_config(model: ModelEntry, ollama_url: str) -> dict[str, Any]:
                 "name": "Ollama (local)",
                 # Inside the sandbox Ollama is reached through the relay on 127.0.0.1.
                 "options": {"baseURL": f"http://127.0.0.1:{_port(ollama_url)}/v1", "timeout": 1_800_000},
-                "models": {model.id: {"name": model.id, **({"options": model.options} if model.options else {})}},
+                "models": {model.id: {"name": model.id,
+                                      **({"options": model.options} if model.options else {}),
+                                      **({"limit": model.limit} if model.limit else {})}},
             }
         },
     }
@@ -255,7 +258,8 @@ async def generate_one(model: ModelEntry, n: int, registry: Registry, settings: 
         "model": model.id, "slug": model.slug, "generation": n,
         "model_digest": (installed.get(model.id) or {}).get("digest"),
         "environment": _environment(opencode, ollama),
-        "settings": {"timeout_min": settings.timeout_min, "feedback_turns": settings.feedback_turns},
+        "settings": {"timeout_min": settings.timeout_min, "feedback_turns": settings.feedback_turns,
+                     "model_options": model.options, "model_limit": model.limit},
         "prompt_sha256": sha256(PROMPT), "spec_sha256": sha256(SPEC), "template_sha256": sha256(TEMPLATE),
         "started_at": time.time(),
     }
@@ -407,7 +411,50 @@ async def generate(registry: Registry, settings: GenerationSettings, models: lis
             Ollama(registry.ollama_url).unload(model.id)
         except Exception:
             pass
+        if settings.trial_s > 0:
+            await _trial_model(model, generations, settings, progress)
     return results
+
+
+PASSED_STATUSES = ("passed", "passed_after_timeout", "passed_snapshot")
+
+
+async def _trial_model(model: ModelEntry, generations: list[int], settings: GenerationSettings,
+                       progress: Progress) -> None:
+    """Trial games for this model's passing players (DESIGN.md D23). Runs after the model is
+    unloaded, so Ollama does not slow the players down. A measurement only: the model never
+    sees it. The result is added to each generation.json as "trial"."""
+    from ..players.docker import docker_available
+    from ..trial import TrialSettings, trial_players
+
+    todo = []
+    for n in generations:
+        out = settings.output_root / model.slug / f"gen-{n}"
+        meta_path = out / "generation.json"
+        if not meta_path.exists() or not (out / "player.py").exists():
+            continue
+        meta = json.loads(meta_path.read_text())
+        if meta.get("status") in PASSED_STATUSES and "trial" not in meta:
+            todo.append((f"{model.slug}/gen-{n}", out))
+    if not todo:
+        return
+    docker = docker_available()
+    progress(f"{model.slug}: trial games for {len(todo)} passing player(s), "
+             f"{settings.trial_s:g} s each ({'docker' if docker else 'subprocess'}) ...")
+    try:
+        results = await trial_players(todo, TrialSettings(budget_s=settings.trial_s), docker=docker,
+                                      progress=lambda msg: progress(f"  trial {msg}"))
+    except Exception as e:
+        progress(f"{model.slug}: trial games failed: {type(e).__name__}: {e}")
+        return
+    for name, out in todo:
+        meta_path = out / "generation.json"
+        meta = json.loads(meta_path.read_text())
+        r = dict(results.get(name) or {"error": "no result"})
+        r.pop("game_list", None)
+        r["launcher"] = "docker" if docker else "subprocess"
+        meta["trial"] = r
+        meta_path.write_text(json.dumps(meta, indent=2) + "\n")
 
 
 def load_reports(output_root: Path = OUTPUT_ROOT) -> list[dict[str, Any]]:

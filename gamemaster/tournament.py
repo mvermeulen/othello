@@ -235,7 +235,9 @@ def environment(config: TournamentConfig, image_id: str | None,
     return {"host": socket.gethostname(), "platform": platform.platform(), "cpus": os.cpu_count(),
             "python": platform.python_version(), "git_commit": commit, "launcher": config.launcher,
             "player_image_id": image_id, "game_cores": game_cores,
-            "core_max_khz": cpus.max_freqs() or None}
+            # Frequencies of the cores games run on. Not the process's own affinity: by now
+            # the game master has moved itself off the game cores (cpus.keep_off).
+            "core_max_khz": (cpus.max_freqs(cpus=game_cores) or None) if game_cores else None}
 
 
 def _forfeit_record(game: ScheduledGame, config: TournamentConfig, loser_color: str, detail: str) -> GameRecord:

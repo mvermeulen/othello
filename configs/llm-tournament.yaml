@@ -1,12 +1,14 @@
 # LLM tournament v1: every player written by the registry models (configs/models.yaml)
 # against each other and against a fixed ladder of reference players.
 #
-# Prerequisite:  arena generate          (9 models x 3 generations -> players/generated/)
+# Players: the archived generation run results/2026-12-22-ollama-9models (arena generate, then
+#          arena archive): 9 models x 3 generations, plus the mimo/ornith rerun (-pp15).
 # Run:           arena tournament run configs/llm-tournament.yaml --serve
 # Results:       arena tournament standings llm-v1     (or the web viewer)
 #
-# Size: with 27 generated players + 6 reference players = 33 players,
-# 528 pairs x 9 openings x 2 colours = about 9,500 games. That can take a day or more,
+# Size: 18 of the 33 archived generations left a player.py; with the 6 reference players
+# that is 24 players (fewer after the conformance gate), 276 pairs x 9 openings x 2 colours
+# = about 5,000 games. That can take most of a day,
 # because search-based players may use up to 5 s per move. The run is resumable: stop it
 # with Ctrl-C and run the same command again to continue. Check the result first with
 # configs/llm-preview.yaml.
@@ -34,8 +36,8 @@ players:
     name: reference
     group: human
 
-  # Every generated player: players/generated/<model-slug>/gen-<n>/player.py.
+  # Every archived player: results/2026-12-22-ollama-9models/players/<model-slug>/gen-<n>/player.py.
   # Named <model-slug>/gen-<n> and grouped by model for the best/median table (D6).
   # Generations that produced no player.py are skipped.
-  - glob: players/generated/*/gen-*
+  - glob: results/2026-12-22-ollama-9models/players/*/gen-*
     group_from: parent

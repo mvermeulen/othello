@@ -99,6 +99,15 @@ def _cmd_conformance(args: argparse.Namespace) -> int:
 
 def _generation_running() -> bool:
     """True if an `arena generate` process is running on this machine."""
+    return _arena_running(b"generate")
+
+
+def _tournament_running() -> bool:
+    """True if an `arena tournament run` process is running on this machine."""
+    return _arena_running(b"tournament", b"run")
+
+
+def _arena_running(*words: bytes) -> bool:
     me = os.getpid()
     for d in Path("/proc").glob("[0-9]*"):
         if int(d.name) == me:
@@ -107,7 +116,7 @@ def _generation_running() -> bool:
             argv = (d / "cmdline").read_bytes().split(b"\0")
         except OSError:
             continue
-        if any(a.endswith(b"arena") for a in argv) and b"generate" in argv:
+        if any(a.endswith(b"arena") for a in argv) and all(w in argv for w in words):
             return True
     return False
 
@@ -260,10 +269,19 @@ def _cmd_tournament_standings(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_tournament_archive(args: argparse.Namespace) -> int:
+    from .storage import Storage
+    from .tournament_archive import export_tournament
+
+    dest = export_tournament(Storage(args.data), args.id, args.run)
+    print(f"archived to {dest}")
+    return 0
+
+
 def _cmd_docker_cleanup(args: argparse.Namespace) -> int:
     from .players.docker import cleanup_containers
 
-    n = asyncio.run(cleanup_containers())
+    n = asyncio.run(cleanup_containers("all" if args.all else "mine"))
     print(f"removed {n} container(s)")
     return 0
 
@@ -311,7 +329,7 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     settings = GenerationSettings(
         timeout_min=args.timeout_min if args.timeout_min is not None else reg.generation_timeout_min,
         feedback_turns=args.feedback_turns if args.feedback_turns is not None else reg.feedback_turns,
-        force=args.force,
+        force=args.force, trial_s=args.trial_s,
         output_root=reg.output_dir)
     print(f"generating {len(models)} model(s) x {len(gens)} generation(s), "
           f"{settings.timeout_min:g} min each, up to {settings.feedback_turns} feedback turn(s)")
@@ -322,6 +340,58 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         return 130
     print()
     _print_generation_report(load_reports(reg.output_dir))
+    return 0
+
+
+def _cmd_archive(args: argparse.Namespace) -> int:
+    from .generation.archive import archive
+
+    if not args.keep and _generation_running():
+        raise ValueError("a generation run is still going; archive it when it has finished (or use --keep)")
+    dest = archive(args.name, clear=not args.keep)
+    print(f"archived to {dest}")
+    if not args.keep:
+        print(f"raw logs moved to data/runs/{args.name}/; players/generated/ is empty for the next run")
+    return 0
+
+
+def _trial_settings(args: argparse.Namespace):
+    from .trial import TrialSettings
+
+    return TrialSettings(budget_s=args.budget, time_per_move_ms=args.time_ms,
+                         opponents=tuple(o.strip() for o in args.opponents.split(",") if o.strip()))
+
+
+def _cmd_trial(args: argparse.Namespace) -> int:
+    from .trial import trial_players
+
+    if _generation_running() or _tournament_running():
+        print("warning: a generation or tournament is running; trial timings will be slower",
+              file=sys.stderr)
+    def name(p: Path) -> str:
+        d = p.resolve() if p.is_dir() else p.resolve().parent
+        return f"{d.parent.name}/{d.name}"
+
+    entries = [(name(Path(p)), Path(p)) for p in args.player]
+    results = asyncio.run(trial_players(entries, _trial_settings(args), docker=args.docker,
+                                        concurrency=args.concurrency))
+    if args.json:
+        print(json.dumps(results, indent=2))
+    return 0
+
+
+def _cmd_trial_archive(args: argparse.Namespace) -> int:
+    from .generation.archive import RESULTS_ROOT
+    from .trial import trial_archive
+
+    if _generation_running() or _tournament_running():
+        raise ValueError("a generation or tournament is running; trial it when that has finished")
+    run_dir = RESULTS_ROOT / args.run
+    if not run_dir.is_dir():
+        raise ValueError(f"no archived run {run_dir}")
+    out = trial_archive(run_dir, _trial_settings(args), docker=not args.subprocess,
+                        concurrency=args.concurrency)
+    print(f"wrote {out}, trials.json and trials.csv")
     return 0
 
 
@@ -386,6 +456,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.add_argument("--data", default="data")
     p.set_defaults(func=_cmd_tournament_standings)
+    p = tsub.add_parser("archive", help="add a finished tournament to an archived run (results/RUN)")
+    p.add_argument("id")
+    p.add_argument("run", help="archived run under results/, e.g. 2026-12-22-ollama-9models")
+    p.add_argument("--data", default="data")
+    p.set_defaults(func=_cmd_tournament_archive)
 
     p = sub.add_parser("serve", help="serve the web viewer for stored results")
     p.add_argument("--data", default="data")
@@ -408,13 +483,43 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout-min", type=float, default=None, help="time budget per generation (default 60)")
     p.add_argument("--feedback-turns", type=int, default=None, help="self-test feedback turns (default 3)")
     p.add_argument("--force", action="store_true", help="redo generations that already exist")
+    p.add_argument("--trial-s", type=float, default=60,
+                   help="trial games per passing player after each model, in seconds (0 = off)")
     p.add_argument("--report", action="store_true", help="only print the summary of existing generations")
     p.add_argument("--registry", default=None, help="registry file (default configs/models.yaml)")
     p.set_defaults(func=_cmd_generate)
 
+    def trial_options(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--budget", type=float, default=60, help="seconds of games per player (default 60)")
+        p.add_argument("--opponents", default="random,positional",
+                       help="comma-separated baselines (default random,positional)")
+        p.add_argument("--time-ms", type=int, default=5000, help="per-move time limit (default 5000)")
+        p.add_argument("--concurrency", type=int, default=4, help="players trialled at once (default 4)")
+
+    p = sub.add_parser("trial", help="trial games: play baselines for a fixed time and report the record")
+    p.add_argument("player", nargs="+", help="player directory or player.py")
+    trial_options(p)
+    p.add_argument("--docker", action="store_true", help="run in the tournament container, pinned to a fast core")
+    p.add_argument("--json", action="store_true", help="print the full results as JSON")
+    p.set_defaults(func=_cmd_trial)
+
+    p = sub.add_parser("trial-archive", help="trial every player of an archived run (results/RUN)")
+    p.add_argument("run", help="archived run under results/, e.g. 2026-12-22-ollama-9models")
+    trial_options(p)
+    p.add_argument("--subprocess", action="store_true", help="run players as local processes instead of Docker")
+    p.set_defaults(func=_cmd_trial_archive)
+
+    p = sub.add_parser("archive", help="archive a finished generation run to results/NAME and clear it")
+    p.add_argument("name", help="folder name under results/, e.g. 2026-12-22-ollama")
+    p.add_argument("--keep", action="store_true",
+                   help="only write results/NAME; leave players/generated and data/generation in place")
+    p.set_defaults(func=_cmd_archive)
+
     d = sub.add_parser("docker", help="Docker helpers")
     dsub = d.add_subparsers(dest="docker_command", required=True)
     p = dsub.add_parser("cleanup", help="remove leftover player containers")
+    p.add_argument("--all", action="store_true",
+                   help="also remove containers of tournaments that are still running")
     p.set_defaults(func=_cmd_docker_cleanup)
     return parser
 

@@ -1,0 +1,136 @@
+{
+  "model": "qwen3.5:9b-ctx256k",
+  "slug": "qwen35-9b",
+  "generation": 2,
+  "model_digest": "c9809e33ceb9ba1600d8cecdb3caef4283523d5a55d28a4616075ca0d4d0657e",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.6",
+    "ollama": "0.40.25",
+    "git_commit": "929741d17efaf4f0aca027b93b2a45ddaa9a2d5a"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1797968560.8881884,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1797972161.2914286,
+  "wall_s": 3600.0,
+  "opencode_runs": 2,
+  "feedback_used": 1,
+  "selftest_calls": 2,
+  "selftests": [
+    {
+      "t": 736.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 897.3,
+      "full": false,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 29875,
+      "output": 24202,
+      "reasoning": 0
+    },
+    "steps": 52,
+    "tool_calls": 53
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 137,
+      "seconds": 1116.8,
+      "steps": 23,
+      "tools": {
+        "read": 3,
+        "write": 2,
+        "shell": 19
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 13862,
+        "output": 8199,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "Let me start the server directly and test:",
+      "check": {
+        "passed": false,
+        "failed_checks": [
+          "positions [after-pass] (0/6 legal): after-pass-01: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; after-pass-02: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; after-pass-03: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}' ...",
+          "positions [basic] (0/3 legal): start: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; start-white: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; multi-direction: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'",
+          "positions [endgame] (0/10 legal): endgame-01: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; endgame-02: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; endgame-03: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}' ...",
+          "positions [midgame] (0/30 legal): midgame-01: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}' ...",
+          "positions [opening] (0/10 legal): opening-01: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; opening-02: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; opening-03: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}' ...",
+          "positions [single] (0/11 legal): white-only-move: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; single-01: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; single-02: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}' ...",
+          "positions [trap] (0/7 legal): trap-wrap-east: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; trap-wrap-west: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; trap-wrap-diagonal: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}' ...",
+          "accepts legal_moves field (assisted track): HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'",
+          "ignores unknown request fields: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'",
+          "handles concurrent requests: midgame-01: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; midgame-02: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'; midgame-03: HTTP 500 from /move '{\"error\": \"NameError: name \\'opponent\\' is not defined\"}'",
+          "full game vs random as black (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (main track): malformed_response: HTTP 500 from /move",
+          "full game vs random as black (assisted track): malformed_response: HTTP 500 from /move",
+          "full game vs random as white (assisted track): malformed_response: HTTP 500 from /move"
+        ],
+        "result_line": "RESULT: FAIL (14 of 16 checks failed)"
+      }
+    },
+    {
+      "turn": 2,
+      "kind": "feedback 1/3",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 2482.9,
+      "steps": 29,
+      "tools": {
+        "read": 5,
+        "edit": 11,
+        "execute": 1,
+        "shell": 12
+      },
+      "tool_errors": 3,
+      "tokens": {
+        "input": 16013,
+        "output": 16003,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "I see the issue - my `get_legal_moves` is returning too many legal moves. The problem is that it accepts empty squares as valid sandwich ends, but on an empty board this lets positions far from Black's piece be considered legal. Let me fix the logic more carefully:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [basic] (1/3 legal): start-white: illegal move 'e6' (legal: c3, e3, c5); multi-direction: illegal move 'e4' (legal: c3)",
+      "positions [endgame] (9/10 legal): endgame-02: illegal move 'h8' (legal: h2, b8)",
+      "positions [midgame] (22/30 legal): midgame-09: illegal move 'a1' (legal: b1, f1, g1, a2, g2, a3, b3, c3, h3, a4, h4, a5, b5, g5, h5, a6, h6, a7, b7, d7, e7, f7); midgame-10: illegal move 'h1' (legal: a1, f1, a2, g2, b5, g5, a6, e7, f7, c8, d8, e8); midgame-12: illegal move 'h8' (legal: e1, e2, g3, f4, c5, c7, e7, c8, e8) ...",
+      "positions [opening] (6/10 legal): opening-01: illegal move 'c4' (legal: f4, d6, f6); opening-04: illegal move 'f5' (legal: e2, b3, d3, f3, a5, c5); opening-05: illegal move 'f4' (legal: f1, e2, b3, c3, b4, b5) ...",
+      "positions [single] (10/11 legal): white-only-move: illegal move 'd3' (legal: e3)",
+      "positions [trap] (1/7 legal): trap-wrap-east: illegal move 'd4' (legal: e3); trap-wrap-diagonal: illegal move 'd4' (legal: e3); trap-negative-column: illegal move 'd3' (legal: e3) ...",
+      "full game vs random as black (main track): illegal_move: e3 is not a legal move",
+      "full game vs random as white (main track): illegal_move: c4 is not a legal move",
+      "full game vs random as black (assisted track): illegal_move: d6 is not a legal move",
+      "full game vs random as white (assisted track): illegal_move: f5 is not a legal move"
+    ],
+    "result_line": "RESULT: FAIL (10 of 16 checks failed)"
+  },
+  "final_player_sha256": "f5742a3b01509226dd75d55f3818e45481183a4d3a2cc2f669eb0d743bdbf79a",
+  "fallback": null,
+  "player_sha256": "f5742a3b01509226dd75d55f3818e45481183a4d3a2cc2f669eb0d743bdbf79a",
+  "player_lines": 228
+}

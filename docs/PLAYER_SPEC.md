@@ -12,7 +12,7 @@ Read the whole document before you start.
 ## 1. Deliverable
 
 - One file, **`player.py`**, in the current directory. Start from the provided template (`player.py` already contains the HTTP plumbing).
-- **Python 3.12, standard library only.** You may not install or import any third-party packages (no numpy, no flask, ...).
+- **Python 3.14, standard library only.** You may not install or import any third-party packages (no numpy, no flask, ...).
 - The server must listen on the TCP port given in the **`PORT` environment variable**, on all interfaces (`0.0.0.0`).
 - It must be ready to answer `GET /health` within **10 seconds** of starting.
 - It must not use the network apart from serving requests, and must not read or write files outside its own directory.

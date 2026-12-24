@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import os
 import shutil
 import uuid
 from dataclasses import dataclass
@@ -112,6 +113,7 @@ class DockerPlayer(HttpPlayer):
             "-e", f"PORT={CONTAINER_PORT}",
             "-v", f"{self.file}:/player/player.py:ro",
             "--label", "othello-arena=player",
+            "--label", f"othello-arena.owner={_owner()}",
             self.image,
         ]
         _, self.container = await _docker(*args)
@@ -156,10 +158,39 @@ class DockerPlayer(HttpPlayer):
             self.container = None
 
 
-async def cleanup_containers() -> int:
-    """Remove any leftover player containers (e.g. after an interrupted run)."""
-    _, out = await _docker("ps", "-aq", "--filter", "label=othello-arena=player", check=False)
-    ids = out.split()
+def _owner() -> str:
+    """Owner label for this process's containers: host-unique pid plus its start time,
+    so a recycled pid is not mistaken for the original owner."""
+    return f"{os.getpid()}-{_start_time(os.getpid())}"
+
+
+def _start_time(pid: int) -> str:
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19]
+    except (OSError, IndexError):
+        return "?"
+
+
+def _owner_alive(owner: str) -> bool:
+    pid, _, started = owner.partition("-")
+    return pid.isdigit() and _start_time(int(pid)) == started != "?"
+
+
+async def cleanup_containers(scope: str = "mine") -> int:
+    """Remove player containers. scope "mine": this process's own, plus leftovers whose
+    owning process is gone (e.g. after an interrupted run). Containers of other live runs
+    are never touched: a tournament or test starting or ending must not kill another
+    tournament's games. scope "all": every player container (arena docker cleanup --all)."""
+    _, out = await _docker("ps", "-a", "--filter", "label=othello-arena=player",
+                           "--format", '{{.ID}} {{.Label "othello-arena.owner"}}', check=False)
+    me = _owner()
+    ids = []
+    for line in out.splitlines():
+        cid, _, owner = line.strip().partition(" ")
+        if not cid:
+            continue
+        if scope == "all" or owner == me or not owner or not _owner_alive(owner):
+            ids.append(cid)
     if ids:
         await _docker("rm", "-f", *ids, check=False)
     return len(ids)

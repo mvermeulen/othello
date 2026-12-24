@@ -67,3 +67,11 @@ async def _core_pool():
     assert not waiter.done()
     pool.release(a)
     assert await waiter == a
+
+
+def test_max_freqs_of_the_game_cores_not_the_own_affinity(ryzen_ai_350, monkeypatch):
+    # After keep_off the game master runs on the slow cores; the record must still
+    # describe the cores the games run on.
+    monkeypatch.setattr(os, "sched_getaffinity", lambda pid: {1, 3, 5, 7})
+    assert set(cpus.max_freqs(ryzen_ai_350).values()) == {3506494}
+    assert cpus.max_freqs(ryzen_ai_350, cpus=[0, 2, 4, 6]) == dict.fromkeys([0, 2, 4, 6], 5090910)

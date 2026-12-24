@@ -1,0 +1,40 @@
+# Preview tournament with only the generated players that passed generation in the
+# archived run results/2026-12-22-ollama-9models (4 of 33), against the reference ladder.
+# Same rules as configs/llm-preview.yaml: standard start only, 2 games per pair.
+#
+# Run: arena tournament run configs/llm-preview-passed.yaml --serve
+
+name: llm-preview-passed
+tracks: [main]
+time_per_move_ms: 5000
+openings: openings/v1.json
+opening_ids: [standard]
+concurrency: 4                 # one game per full-speed physical core on this machine (DESIGN.md D22)
+launcher: docker
+require_conformance: true
+anchor: random
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+  - path: results/2026-12-22-ollama-9models/players/gemma4-12b/gen-1
+    name: gemma4-12b/gen-1
+    group: gemma4-12b
+  - path: results/2026-12-22-ollama-9models/players/gemma4-12b/gen-2
+    name: gemma4-12b/gen-2
+    group: gemma4-12b
+  - path: results/2026-12-22-ollama-9models/players/gemma4-12b/gen-3
+    name: gemma4-12b/gen-3
+    group: gemma4-12b
+  - path: results/2026-12-22-ollama-9models/players/ornith-15-9b-pp15/gen-3
+    name: ornith-15-9b-pp15/gen-3
+    group: ornith-15-9b-pp15

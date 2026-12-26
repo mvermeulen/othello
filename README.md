@@ -26,6 +26,41 @@ containers to its own full-speed core (DESIGN.md D22).
 
 ## Results so far
 
+Each run is archived under `results/` with the generated report, every player, the inputs the
+models saw, trial games, the tournaments, and a NOTES.md with the findings. Ratings are on the
+same scale in both runs: `positional`, `minimax2`, `minimax4` and `reference` landed within
+16 points of their run-1 ratings.
+
+### Run 2: 22 models, 3B to 40B
+
+The second run (2026-12-22 to 2026-12-25) used 22 local models, 3 generations each (muse-glimmer:30b
+was stopped after one). It ran on the same AMD Ryzen AI 7 350 processor, but in a machine with
+about 31 GB of memory for the GPU, so models up to 40B fit (`configs/models-niwot.yaml`). It is
+archived in [results/2026-12-22-ollama-22models](results/2026-12-22-ollama-22models/); see its
+[NOTES.md](results/2026-12-22-ollama-22models/NOTES.md). 31 of 64 generations passed, and
+those 31 played the full tournament
+([llm-niwot-v1](results/2026-12-22-ollama-22models/tournaments/llm-niwot-v1/standings.txt):
+37 players, 11,988 games).
+
+- **inkling-2-mini (26B MoE) gen-2 won with 904**, 270 points above `minimax4` (634). It lost
+  25 of 648 games and beat every reference player in every game. Behind it came
+  gemma4:26b gen-3 (773), inkling gen-3 (731) and flint-1.1:40b gen-2 (648). These four are
+  above `minimax4`, and 13 LLM players are above `minimax2` (474).
+- **The fast MoE models did best.** 22 of the 31 passes came from mixture-of-experts models with
+  about 3B active parameters (14–31 tok/s here). gemma4:31b was the most consistent model
+  (3 of 3, rated 468–615).
+- **Nothing below 9B passed.** The small models again couldn't drive the agent's tools, and slow
+  dense models (qwen3.8:27b, mimo-v2.6, ornith-1.5:9b, muse-glimmer) lost their hour to
+  single responses that hit opencode's 30-minute limit.
+- **Generations vary more than models:** gpt-oss:20b went from 594 to 21, and gemma4:26b from 773
+  to 20. Five passing players barely search (three just return the first legal move), three
+  have colour bugs, and one maximizes its opponent's score. The conformance check measures legality and timing, not play.
+- All 144 infractions were timeouts. Replayed once, 136 timed out again. Most come from two
+  deterministic bugs: a search with no depth limit after a pass, and a clock read only about
+  every 20 s.
+
+### Run 1: 9 models, 3B to 12B
+
 The first run (2026-12-22, 9 local models from 3B to 12B, 3 generations each, on an AMD Ryzen AI 7
 350 machine with 14 GB of shared memory) is archived in [results/2026-12-22-ollama-9models](results/2026-12-22-ollama-9models/):
 the generated report, every player, the tournaments, trial games and
@@ -95,9 +130,23 @@ Players are written against [docs/PLAYER_SPEC.md](docs/PLAYER_SPEC.md), starting
 .venv/bin/arena tournament archive llm-v1 NAME                 # add the tournament to results/NAME
 ```
 
-Point the tournament configs' `glob:` at `results/NAME/players/*/gen-*` first. The first run is
-archived in [results/2026-12-22-ollama-9models](results/2026-12-22-ollama-9models/) (see its
-NOTES.md).
+Point the tournament configs' `glob:` at `results/NAME/players/*/gen-*` first. The two runs so
+far are archived in [results/2026-12-22-ollama-9models](results/2026-12-22-ollama-9models/) and
+[results/2026-12-22-ollama-22models](results/2026-12-22-ollama-22models/) (see their NOTES.md).
+
+**A machine-specific registry.** A registry can set `output_dir`, so its players never mix with
+`players/generated/`. Pass the registry to each step. Run 2 did it this way:
+
+```bash
+.venv/bin/arena generate --registry configs/models-niwot.yaml          # players go to players/generated-niwot/
+.venv/bin/arena generate --registry configs/models-niwot.yaml --report
+.venv/bin/arena archive NAME --registry configs/models-niwot.yaml      # archives that output_dir, with that registry as input
+.venv/bin/arena tournament run configs/llm-niwot-tournament.yaml --serve
+```
+
+The tournament checks players with the conformance suite before it starts, up to `concurrency` at a
+time. A resumed tournament keeps each player's stored verdict as long as its code is unchanged,
+so the field can't change part-way through.
 
 ## Reference players
 
@@ -108,14 +157,14 @@ They're built in (`gamemaster/players/baselines.py`) and run in-process, except 
 | Player | How it plays | Typical rating |
 |---|---|---|
 | `random` | A uniformly random legal move. Seeded from the game and move number, so games replay exactly. | 0 (anchor) |
-| `greedy` | The move that flips the most discs. Ties go to the lowest square. | −52 |
-| `positional` | One ply deep: the best static square-weight score after the move. The weights favour corners (+100) and punish the squares diagonally next to them (−50) and beside them (−20). | 300 |
-| `minimax2`, `minimax4` | Fixed-depth (2 or 4 ply) alpha-beta negamax. It scores square weights plus 5 × the difference in mobility, handles passes, and scores finished games exactly by disc count. | 473, 644 |
+| `greedy` | The move that flips the most discs. Ties go to the lowest square. | −52 / 23 |
+| `positional` | One ply deep: the best static square-weight score after the move. The weights favour corners (+100) and punish the squares diagonally next to them (−50) and beside them (−20). | 300 / 284 |
+| `minimax2`, `minimax4` | Fixed-depth (2 or 4 ply) alpha-beta negamax. It scores square weights plus 5 × the difference in mobility, handles passes, and scores finished games exactly by disc count. | 473, 644 / 474, 634 |
 | `minimax6` | The same at depth 6. It's available for `arena play` but left out of the tournament configs, because it's slow. | – |
 | `antigravity` | Iterative-deepening PVS bitboard engine (`gamemaster/players/antigravity.py`) with precomputed edge and diagonal pattern tables, provable disc stability, concave/safe mobility, frontier and potential mobility, conservative Multi-ProbCut, an exact endgame solver, and strict wall-clock time management. | – |
-| `reference` | `players/reference/player.py`: a complete standard-library HTTP player, one ply deep, using square weights plus the number of discs flipped. It plays through the same HTTP and Docker path as the generated players (group `human`), so it also checks that pipeline end to end. | 251 |
+| `reference` | `players/reference/player.py`: a complete standard-library HTTP player, one ply deep, using square weights plus the number of discs flipped. It plays through the same HTTP and Docker path as the generated players (group `human`), so it also checks that pipeline end to end. | 251 / 259 |
 
-The ratings are from the first run's full tournament ([llm-v1-passed](results/2026-12-22-ollama-9models/tournaments/llm-v1-passed/standings.txt), main track, all 9 openings). They shift with the rest of the field: in earlier test runs `greedy` rated 0–70, `positional` 250–300 and `minimax4` up to 745.
+The ratings are from the two runs' full tournaments, run 1 / run 2 ([llm-v1-passed](results/2026-12-22-ollama-9models/tournaments/llm-v1-passed/standings.txt) with 10 players, [llm-niwot-v1](results/2026-12-22-ollama-22models/tournaments/llm-niwot-v1/standings.txt) with 37; main track, all 9 openings). They shift with the rest of the field: in earlier test runs `greedy` rated 0–70, `positional` 250–300 and `minimax4` up to 745.
 
 ## Layout
 
@@ -128,13 +177,13 @@ The ratings are from the first run's full tournament ([llm-v1-passed](results/20
 | `gamemaster/match.py` | Match runner and referee: auto-pass, time limit, forfeits, events, game record |
 | `gamemaster/conformance.py` | Conformance suite runner |
 | `gamemaster/trial.py` | Trial games: a timed strength check against `random` and `positional` (D23) |
-| `gamemaster/tournament.py` | Config loading, conformance gate, round-robin schedule, parallel resumable runs |
+| `gamemaster/tournament.py` | Config loading, parallel conformance gate (verdicts kept on resume), round-robin schedule, parallel resumable runs |
 | `gamemaster/cpus.py` | Picks the full-speed cores and pins player containers to them (D22) |
 | `gamemaster/storage.py` | SQLite (`data/arena.db`) plus one JSON record per game (`data/games/`) |
 | `gamemaster/ratings.py`, `report.py` | Standings, Bradley–Terry ratings (Elo scale, random = 0), best/median per model, cross-table |
 | `gamemaster/tournament_archive.py` | `arena tournament archive`: a finished tournament into a run archive |
 | `gamemaster/api/`, `gamemaster/viewer/` | FastAPI server (REST and WebSockets) and the web viewer |
-| `gamemaster/generation/` | Generation harness: model registry, bubblewrap sandbox, opencode runner, prompt, and `archive.py` (`arena archive`) |
+| `gamemaster/generation/` | Generation harness: model registry (with optional `output_dir`), bubblewrap sandbox, opencode runner, prompt, and `archive.py` (`arena archive [--registry]`) |
 | `gamemaster/cli.py` | The `arena` command |
 | `conformance/`, `openings/` | Versioned conformance positions and opening set, with their generators |
 | `templates/python-player/` | Starter template given to the models |
@@ -143,6 +192,7 @@ The ratings are from the first run's full tournament ([llm-v1-passed](results/20
 | `results/<run>/` | Archived runs: report, players, tournaments, trial games and notes (committed, scrubbed of host details) |
 | `data/` | Local and git-ignored: database, game records, and raw generation logs under `data/runs/<run>/` |
 | `configs/models.yaml`, `models-rerun.yaml` | Model registry (override per machine in `configs/models.local.yaml`), and the mimo/ornith rerun with recommended settings |
+| `configs/models-niwot.yaml`, `llm-niwot-*.yaml` | Run 2: a registry for a machine with more GPU memory (own `output_dir`) and its tournaments |
 | `configs/llm-*.yaml` | LLM tournaments: preview and full, over all archived players or only those that passed |
 | `configs/smoke.yaml`, `tournament.example.yaml` | Small test tournament and an annotated example config |
 | `docker/player-base/` | Shared player runtime image (Python 3.14, pinned digest) |

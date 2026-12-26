@@ -1,0 +1,58 @@
+Tournament llm-local-v1 (finished)
+Failed conformance (not playing): devstral-small-2-24b/gen-1, devstral-small-2-24b/gen-3, glm-47-flash-30b/gen-2, glm-47-flash-30b/gen-3, laguna-xs-21-33b/gen-3, ornith-15-35b/gen-2, ornith-15-9b/gen-1, qwen35-4b/gen-1, qwen35-4b/gen-2, qwen35-4b/gen-3, qwen35-9b/gen-1
+
+Track: main   (11988 games; rating = Bradley-Terry on the Elo scale, random = 0)
+   #  player                       rating  games        W-D-L     pts   discs  infractions
+   1  inkling-2-mini-26b/gen-2        904    648     616-7-25   619.5   +39.8  -
+   2  gemma4-26b/gen-3                773    648    571-14-63   578.0   +27.1  -
+   3  inkling-2-mini-26b/gen-3        731    648    556-10-82   561.0   +27.7  -
+   4  flint-11-40b/gen-2              648    648    518-9-121   522.5   +33.6  -
+   5  minimax4                        634    648   507-17-124   515.5   +16.5  -
+   6  gemma4-31b/gen-2                615    648   500-11-137   505.5   +15.0  -
+   7  gemma4-31b/gen-3                598    648   490-13-145   496.5   +14.8  -
+   8  gpt-oss-20b/gen-2               594    648    490-9-149   494.5   +26.1  -
+   9  laguna-xs-21-33b/gen-2          586    648    487-6-155   490.0   +15.7  -
+  10  qwen36-35b/gen-2                564    648   473-10-165   478.0   +18.0  timeout=2
+  11  qwen36-35b/gen-3                539    648    459-9-180   463.5   +16.6  -
+  12  flint-11-40b/gen-1              521    648   448-10-190   453.0   +21.1  -
+  13  qwen36-35b/gen-1                478    648   422-11-215   427.5   +14.5  timeout=14
+  14  minimax2                        474    648   419-12-217   425.0    +5.7  -
+  15  gemma4-31b/gen-1                468    648   415-12-221   421.0    +5.0  timeout=77
+  16  qwen3-coder-30b/gen-2           463    648    415-6-227   418.0   +16.3  -
+  17  gemma4-26b/gen-2                376    648    359-9-280   363.5    +3.3  -
+  18  positional                      284    648   297-14-337   304.0    -4.4  -
+  19  flint-11-40b/gen-3              270    648    293-5-350   295.5    +0.6  -
+  20  reference                       259    648   280-16-352   288.0    -6.9  -
+  21  gemma4-12b/gen-3                234    648    269-6-373   272.0    -2.9  -
+  22  ornith-15-35b/gen-1             233    648    267-9-372   271.5    -3.7  -
+  23  gpt-oss-20b/gen-1               182    648    235-7-406   238.5   -10.3  -
+  24  qwen35-9b/gen-3                 124    648   195-12-441   201.0   -14.6  -
+  25  laguna-xs-21-33b/gen-1          116    648   191-11-446   196.5   -13.6  -
+  26  devstral-small-2-24b/gen-2       66    648    162-7-479   165.5   -18.2  timeout=25
+  27  ornith-15-35b/gen-3              66    648   159-13-476   165.5   -18.7  timeout=18
+  28  qwen3-coder-30b/gen-3            63    648    160-8-480   164.0   -21.2  -
+  29  qwen3-coder-30b/gen-1            56    648    158-4-486   160.0   -20.0  -
+  30  glm-47-flash-30b/gen-1           31    648   139-13-496   145.5   -19.8  -
+  31  greedy                           23    648    136-9-503   140.5   -21.1  -
+  32  gpt-oss-20b/gen-3                21    648    135-9-504   139.5   -23.8  -
+  33  gemma4-26b/gen-1                 20    648   134-10-504   139.0   -23.9  -
+  34  qwen35-9b/gen-2                  18    648    134-8-506   138.0   -23.2  -
+  35  gemma4-12b/gen-2                 17    648    133-9-506   137.5   -24.2  -
+  36  random                            0    648   122-12-514   128.0   -21.3  -
+  37  gemma4-12b/gen-1               -132    648    57-17-574    65.5   -25.8  -
+
+  by model group (best / median rating):
+    inkling-2-mini-26b       players=2  best=904.5 (inkling-2-mini-26b/gen-2)  median=817.6
+    gemma4-31b               players=3  best=614.8 (gemma4-31b/gen-2)  median=597.9
+    qwen36-35b               players=3  best=564.5 (qwen36-35b/gen-2)  median=539.1
+    flint-11-40b             players=3  best=647.7 (flint-11-40b/gen-2)  median=521.1
+    gemma4-26b               players=3  best=772.9 (gemma4-26b/gen-3)  median=375.9
+    laguna-xs-21-33b         players=2  best=586.0 (laguna-xs-21-33b/gen-2)  median=351.2
+    human                    players=1  best=258.8 (reference)  median=258.8
+    gpt-oss-20b              players=3  best=594.2 (gpt-oss-20b/gen-2)  median=182.5
+    ornith-15-35b            players=2  best=233.4 (ornith-15-35b/gen-1)  median=149.5
+    qwen35-9b                players=2  best=123.5 (qwen35-9b/gen-3)  median=70.8
+    devstral-small-2-24b     players=1  best=65.6 (devstral-small-2-24b/gen-2)  median=65.6
+    qwen3-coder-30b          players=3  best=462.9 (qwen3-coder-30b/gen-2)  median=63.1
+    glm-47-flash-30b         players=1  best=31.4 (glm-47-flash-30b/gen-1)  median=31.4
+    gemma4-12b               players=3  best=234.2 (gemma4-12b/gen-3)  median=17.2

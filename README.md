@@ -45,7 +45,7 @@ those 31 played the full tournament
 - **inkling-2-mini (26B MoE) gen-2 won with 904**, 270 points above `minimax4` (634). It lost
   25 of 648 games and beat every reference player in every game. Behind it came
   gemma4:26b gen-3 (773), inkling gen-3 (731) and flint-1.1:40b gen-2 (648). These four are
-  above `minimax4`, and 13 LLM players are above `minimax2` (474).
+  above `minimax4`, and 12 LLM players are above `minimax2` (474).
 - **The fast MoE models did best.** 22 of the 31 passes came from mixture-of-experts models with
   about 3B active parameters (14–31 tok/s here). gemma4:31b was the most consistent model
   (3 of 3, rated 468–615).

@@ -160,7 +160,7 @@ By model (best / median): inkling 904 / 818 (2 players), gemma4:31b 615 / 598, g
 qwen3-coder 463 / 63, ornith-35b 233 / 150, gemma4:12b 234 / 17, qwen3.5:9b 124 / 71,
 devstral 66, glm 31.
 
-- **Four LLM players finished above minimax4, and 13 above minimax2.** inkling-2-mini gen-2
+- **Four LLM players finished above minimax4, and 12 above minimax2.** inkling-2-mini gen-2
   lost only 25 of 648 games. Against the reference ladder it was 90-0-0, including 18-0-0
   against minimax4.
 - **The rating scale carried over between runs.** The baselines landed close to their

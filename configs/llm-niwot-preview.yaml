@@ -1,0 +1,34 @@
+# Quick preview of the niwot LLM tournament: same players as
+# configs/llm-niwot-tournament.yaml, but only the standard start position (2 games per
+# pair, one with each colour). About 1,300 games with ~37 players.
+#
+# Run: arena tournament run configs/llm-niwot-preview.yaml --serve
+#
+# Deterministic players repeat the same game from the same start, so these ratings
+# are noisier than the full tournament's; use them to spot broken or very strong
+# players early, not as the final result.
+
+name: llm-niwot-preview
+tracks: [main]
+time_per_move_ms: 5000
+openings: openings/v1.json
+opening_ids: [standard]
+concurrency: 4                 # one game per full-speed physical core on this machine (DESIGN.md D22)
+launcher: docker
+require_conformance: true
+anchor: random
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+  - glob: results/2026-12-22-ollama-22models/players/*/gen-*
+    group_from: parent

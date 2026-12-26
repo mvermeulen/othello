@@ -1,0 +1,72 @@
+{
+  "id": "llm-local-v1",
+  "name": "llm-local-v1",
+  "config": {
+    "anchor": "random",
+    "concurrency": 4,
+    "docker": {
+      "cpus": 1,
+      "memory": "512m"
+    },
+    "launcher": "docker",
+    "malformed_retries": 1,
+    "name": "llm-local-v1",
+    "openings": "openings/v1.json",
+    "openings_version": 1,
+    "players": [
+      {
+        "baseline": "random"
+      },
+      {
+        "baseline": "greedy"
+      },
+      {
+        "baseline": "positional"
+      },
+      {
+        "baseline": "minimax2"
+      },
+      {
+        "baseline": "minimax4"
+      },
+      {
+        "group": "human",
+        "name": "reference",
+        "path": "players/reference"
+      },
+      {
+        "glob": "results/2026-12-22-ollama-22models/players/*/gen-*",
+        "group_from": "parent"
+      }
+    ],
+    "require_conformance": true,
+    "time_per_move_ms": 5000,
+    "tracks": [
+      "main"
+    ]
+  },
+  "status": "finished",
+  "created_at": 1798135818.3350415,
+  "finished_at": 1798254433.2573898,
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "cpus": 16,
+    "python": "3.14.4",
+    "git_commit": "82c8ba934f2fff0cff9b55be29cb17f5c5c254df",
+    "launcher": "docker",
+    "player_image_id": "sha256:278caf9315cd486e1802a630ed5725e0bde95bfef2a4ddd1a405af7a7170f9bf",
+    "game_cores": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "core_max_khz": {
+      "0": 5090910,
+      "2": 5090910,
+      "4": 5090910,
+      "6": 5090910
+    }
+  }
+}

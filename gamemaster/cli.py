@@ -317,19 +317,20 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     from .generation.models import load_registry
     from .generation.sandbox import bwrap_available
 
+    reg = load_registry(args.registry)
     if args.report:
-        _print_generation_report(load_reports())
+        _print_generation_report(load_reports(reg.output_dir))
         return 0
     if not bwrap_available():
         raise ValueError("bubblewrap (bwrap) is required for the generation sandbox: sudo apt install bubblewrap")
-    reg = load_registry(args.registry)
     models = [reg.find(k) for k in args.model] if args.model else reg.models
     count = args.generations or reg.generations_per_model
     gens = [args.gen] if args.gen else list(range(1, count + 1))
     settings = GenerationSettings(
         timeout_min=args.timeout_min if args.timeout_min is not None else reg.generation_timeout_min,
         feedback_turns=args.feedback_turns if args.feedback_turns is not None else reg.feedback_turns,
-        force=args.force, trial_s=args.trial_s)
+        force=args.force, trial_s=args.trial_s,
+        output_root=reg.output_dir)
     print(f"generating {len(models)} model(s) x {len(gens)} generation(s), "
           f"{settings.timeout_min:g} min each, up to {settings.feedback_turns} feedback turn(s)")
     try:
@@ -338,19 +339,24 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         print("interrupted; finished generations are kept, run again to continue", file=sys.stderr)
         return 130
     print()
-    _print_generation_report(load_reports())
+    _print_generation_report(load_reports(reg.output_dir))
     return 0
 
 
 def _cmd_archive(args: argparse.Namespace) -> int:
     from .generation.archive import archive
+    from .generation.models import ROOT, load_registry
 
     if not args.keep and _generation_running():
         raise ValueError("a generation run is still going; archive it when it has finished (or use --keep)")
-    dest = archive(args.name, clear=not args.keep)
+    reg_path = Path(args.registry) if args.registry else None
+    out_root = load_registry(reg_path).output_dir if reg_path else None
+    dest = archive(args.name, clear=not args.keep,
+                   **({"output_root": out_root, "registries": [reg_path]} if reg_path else {}))
     print(f"archived to {dest}")
     if not args.keep:
-        print(f"raw logs moved to data/runs/{args.name}/; players/generated/ is empty for the next run")
+        shown = out_root.relative_to(ROOT) if out_root else "players/generated"
+        print(f"raw logs moved to data/runs/{args.name}/; {shown}/ is empty for the next run")
     return 0
 
 
@@ -512,6 +518,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("name", help="folder name under results/, e.g. 2026-12-22-ollama")
     p.add_argument("--keep", action="store_true",
                    help="only write results/NAME; leave players/generated and data/generation in place")
+    p.add_argument("--registry", default=None,
+                   help="archive the run of this registry (its output_dir, e.g. configs/models-niwot.yaml); "
+                        "default: players/generated with every configs/models*.yaml as inputs")
     p.set_defaults(func=_cmd_archive)
 
     d = sub.add_parser("docker", help="Docker helpers")

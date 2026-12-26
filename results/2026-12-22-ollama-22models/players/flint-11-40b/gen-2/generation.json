@@ -1,0 +1,135 @@
+{
+  "model": "flint-1.1:40b-a2b-ctx256k",
+  "slug": "flint-11-40b",
+  "generation": 2,
+  "model_digest": "74ca4c988cf1074c901b86779d7c9340463bd9b1f1573b745095caced4979f75",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "9bd9c5d4386c04e54d417bd7e47889d829d7350b"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1797965828.7100494,
+  "model_load_s": 0.0,
+  "status": "passed",
+  "finished_at": 1797969736.6289878,
+  "wall_s": 3907.9,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 11,
+  "selftests": [
+    {
+      "t": 375.2,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 395.1,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 395.5,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 395.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 395.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 396.2,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 396.6,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1338.2,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-08.py"
+    },
+    {
+      "t": 1928.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-09.py"
+    },
+    {
+      "t": 2500.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-10.py"
+    },
+    {
+      "t": 3128.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-11.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 22850,
+      "output": 52093,
+      "reasoning": 0
+    },
+    "steps": 42,
+    "tool_calls": 40
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 3336.7,
+      "steps": 42,
+      "tools": {
+        "read": 2,
+        "shell": 38
+      },
+      "tool_errors": 1,
+      "tokens": {
+        "input": 22850,
+        "output": 52093,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "e/player/player.py`, stdlib only)\n\n**Engine (rules, self-contained):**\n- Board normalized to a flat list of 64 chars (`row*8+col`); square names via `abcdefgh[c] + str(r+1)`.\n- `gen_moves` enumerates legal moves (empty square, \u22651 direction with a contiguous opponent line ending in one of my discs) and returns each move's flip list; `apply_move` plays the move and flips all bracketed lines. Verified against an independent brute-force implementation on 60 random playouts, including flips.\n- Pass handling in search: if the side to move has no legal move, the turn passes (depth unchanged); terminal when neither side can move.\n\n**Strength (within the ~5 s limit):**\n- Negamax with alpha-beta pruning; iterative deepening (depth 1, 2, 3, \u2026), each iteration searched with a deadline check (every 256 nodes) so the search stops inside the time budget (budget = 0.8 \u00d7 `time_per_move_ms`, so worst-case response \u22484.0\u20134.1 s < 5 s).\n- Move ordering: more flips first, then better static score after the move; the previous iteration's best move is used as a hint and tried first.\n- Salvage: if the deadline cuts an iteration short, the best move found so far in that partial iteration is returned (instead of discarding it).\n- Evaluation: disc material with corner squares worth 10 (others 1) plus a mobility term (legal-move count difference, weight 1).\n- Search values cross-checked against brute-force full-window values on start and midgame positions (match at depths 2\u20134).\n\n**Config:** `PLAYER_NAME = \"FlintOthello\"`, `AUTHOR_MODEL = \"flint-1.1:40b-a2b-ctx256k\"`.\n\n## Test results\n- `arena conformance .` \u2192 `RESULT: PASS` (all rule/edge-case position groups legal, legal_moves field accepted, unknown fields ignored, concurrency OK, latency max \u22484.0 s).\n- `arena conformance . --full` \u2192 `RESULT: PASS`, with the final (salvage/hint) search: `result B, 62-1`, `result W, 0-64`, `result B, 50-14`, `result W, 8-56` \u2014 all four complete games won by the player; latency median \u22484.0 s, max \u22484.0 s (< 5 s).",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "4457f714c3094e9f0820e0b4556f50f98119af757f265ca8363ab6692a8a8ed4",
+  "fallback": null,
+  "player_sha256": "4457f714c3094e9f0820e0b4556f50f98119af757f265ca8363ab6692a8a8ed4",
+  "player_lines": 352
+}

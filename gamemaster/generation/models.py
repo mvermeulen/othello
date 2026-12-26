@@ -12,6 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY = ROOT / "configs" / "models.yaml"
+DEFAULT_OUTPUT_DIR = ROOT / "players" / "generated"
 
 
 @dataclass
@@ -30,6 +31,7 @@ class Registry:
     generation_timeout_min: float = 60
     feedback_turns: int = 3
     sources: list[str] = field(default_factory=list)
+    output_dir: Path = DEFAULT_OUTPUT_DIR    # where players go: <output_dir>/<slug>/gen-<n>/
 
     def find(self, key: str) -> ModelEntry:
         for m in self.models:
@@ -71,6 +73,7 @@ def load_registry(path: str | Path | None = None) -> Registry:
         generation_timeout_min=float(data.get("generation_timeout_min", 60)),
         feedback_turns=int(data.get("feedback_turns", 3)),
         sources=sources,
+        output_dir=ROOT / data["output_dir"] if data.get("output_dir") else DEFAULT_OUTPUT_DIR,
     )
 
 

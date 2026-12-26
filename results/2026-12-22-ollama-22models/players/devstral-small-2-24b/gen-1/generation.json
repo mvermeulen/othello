@@ -1,0 +1,94 @@
+{
+  "model": "devstral-small-2:24b-ctx128k",
+  "slug": "devstral-small-2-24b",
+  "generation": 1,
+  "model_digest": "ae21a2929d93e3cd167fb3b7623090549be335befbe866d19e08e17d5355ee28",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798052338.327664,
+  "model_load_s": 10.0,
+  "status": "timeout",
+  "finished_at": 1798056741.3945837,
+  "wall_s": 3602.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 3,
+  "selftests": [
+    {
+      "t": 1789.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3052.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 3945.8,
+      "full": true,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 41330,
+      "output": 8435,
+      "reasoning": 0
+    },
+    "steps": 23,
+    "tool_calls": 21
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 23,
+      "tools": {
+        "read": 4,
+        "edit": 4,
+        "write": 1,
+        "shell": 12
+      },
+      "tool_errors": 2,
+      "tokens": {
+        "input": 41330,
+        "output": 8435,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "Done."
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "handles concurrent requests: midgame-06: timeout (> 5000 ms)"
+    ],
+    "result_line": "RESULT: FAIL (1 of 16 checks failed)"
+  },
+  "final_player_sha256": "24d8fddff9d8aafae615c2f87d984afc16288ae82fc51e2f26f09b26c0bcf68e",
+  "fallback": {
+    "passed": false,
+    "tried": []
+  },
+  "player_sha256": "24d8fddff9d8aafae615c2f87d984afc16288ae82fc51e2f26f09b26c0bcf68e",
+  "player_lines": 327
+}

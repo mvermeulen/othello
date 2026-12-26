@@ -1,0 +1,133 @@
+{
+  "model": "qwen3.5:4b-ctx256k",
+  "slug": "qwen35-4b",
+  "generation": 3,
+  "model_digest": "65e81abd0519c1289815c860eeff3cc2ff1b00556064bc4b1b125e9df181a0a8",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798115871.7506173,
+  "model_load_s": 0.0,
+  "status": "timeout",
+  "finished_at": 1798119480.120739,
+  "wall_s": 3600.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 9,
+  "selftests": [
+    {
+      "t": 584.9,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 773.1,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1656.6,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1769.8,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1814.5,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 1926.7,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 2444.2,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3336.3,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 3480.4,
+      "full": false,
+      "passed": false
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 33417,
+      "output": 38367,
+      "reasoning": 0
+    },
+    "steps": 92,
+    "tool_calls": 93
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "timeout",
+      "exit_code": null,
+      "seconds": 3600.0,
+      "steps": 92,
+      "tools": {
+        "read": 17,
+        "write": 3,
+        "shell": 34,
+        "execute": 6,
+        "edit": 31,
+        "grep": 2
+      },
+      "tool_errors": 7,
+      "tokens": {
+        "input": 33417,
+        "output": 38367,
+        "reasoning": 0
+      },
+      "retries": 1,
+      "errors": [],
+      "final_text": "I see the issue - after the while loop, I check `row + dr, col + dc` but this should only happen if we actually found any opponent pieces. Let me fix this:"
+    }
+  ],
+  "final_check": {
+    "passed": false,
+    "failed_checks": [
+      "positions [basic] (1/3 legal): start: illegal move 'c3' (legal: d3, c4, f5, e6); start-white: illegal move 'e6' (legal: c3, e3, c5)",
+      "positions [midgame] (22/30 legal): midgame-02: illegal move 'e6' (legal: b1, c1, e1, f2, a3, b4, b5, b6, c6, f6, c7, d7); midgame-04: illegal move 'g1' (legal: e1, g2, h2, a3, h3, a4, b4, b5, g5, a6, f6, h7); midgame-07: illegal move 'd1' (legal: b2, c2, e2, f2, c4, g4, h5, c6, f7, c8, e8) ...",
+      "positions [opening] (2/10 legal): opening-01: illegal move 'c6' (legal: f4, d6, f6); opening-03: illegal move 'd2' (legal: c3, e3, c7, e7); opening-04: illegal move 'f4' (legal: e2, b3, d3, f3, a5, c5) ...",
+      "positions [single] (10/11 legal): single-10: illegal move 'b6' (legal: d2)",
+      "positions [trap] (0/7 legal): trap-wrap-east: illegal move 'd3' (legal: e3); trap-wrap-west: illegal move 'd3' (legal: e3); trap-wrap-diagonal: illegal move 'd3' (legal: e3) ...",
+      "accepts legal_moves field (assisted track): illegal move 'c3' (legal: d3, c4, f5, e6)",
+      "ignores unknown request fields: illegal move 'c3' (legal: d3, c4, f5, e6)",
+      "handles concurrent requests: midgame-02: illegal move 'e6' (legal: b1, c1, e1, f2, a3, b4, b5, b6, c6, f6, c7, d7); midgame-04: illegal move 'g1' (legal: e1, g2, h2, a3, h3, a4, b4, b5, g5, a6, f6, h7)",
+      "full game vs random as black (main track): illegal_move: c3 is not a legal move",
+      "full game vs random as white (main track): illegal_move: c6 is not a legal move",
+      "full game vs random as black (assisted track): illegal_move: c3 is not a legal move",
+      "full game vs random as white (assisted track): illegal_move: f5 is not a legal move"
+    ],
+    "result_line": "RESULT: FAIL (12 of 16 checks failed)"
+  },
+  "final_player_sha256": "2516337dee31a350d0e392566d9a2e8be2c6472b20422c8a231b008e25d00715",
+  "fallback": null,
+  "player_sha256": "2516337dee31a350d0e392566d9a2e8be2c6472b20422c8a231b008e25d00715",
+  "player_lines": 273
+}

@@ -107,3 +107,18 @@ def test_archive_refuses_a_player_with_private_strings(tmp_path: Path):
 def test_condition_and_token_rate_edge_cases(tmp_path: Path):
     assert condition({}) == "as packaged"
     assert token_rate(tmp_path) == {"tok_per_s": None, "timed_steps": 0}
+
+
+def test_cli_archive_registry_uses_its_output_dir(monkeypatch):
+    import gamemaster.cli as cli
+    import gamemaster.generation.archive as arc
+    from gamemaster.generation.models import ROOT
+
+    seen = {}
+    monkeypatch.setattr(cli, "_generation_running", lambda: False)
+    monkeypatch.setattr(arc, "archive", lambda name, **kw: seen.update(name=name, **kw) or ROOT / "results" / name)
+    args = cli.build_parser().parse_args(["archive", "run-x", "--keep", "--registry", "configs/models-niwot.yaml"])
+    assert args.func(args) == 0
+    assert seen["output_root"] == ROOT / "players" / "generated-niwot"
+    assert [p.name for p in seen["registries"]] == ["models-niwot.yaml"]
+    assert seen["clear"] is False

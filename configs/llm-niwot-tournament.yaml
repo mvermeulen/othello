@@ -1,0 +1,46 @@
+# LLM tournament for the "niwot" machine: every player written by the models in
+# configs/models-niwot.yaml against each other and the fixed reference ladder.
+# Same rules as configs/llm-tournament.yaml (llm-v1), but a separate id and player set,
+# so results from the two machines never mix.
+#
+# Players: the archived generation run results/2026-12-22-ollama-22models
+#          (arena generate --registry configs/models-niwot.yaml, then arena archive --registry ...):
+#          22 models, 64 generations (muse-glimmer-30b stopped after gen-1).
+# Run:           arena tournament run configs/llm-niwot-tournament.yaml --serve
+# Results:       arena tournament standings llm-niwot-v1     (or the web viewer)
+#
+# Size: 42 of the 64 generations left a player.py and 31 passed generation; with the 6
+# reference players that is about 37 players after the conformance gate, 666 pairs x 9 openings
+# x 2 colours = about 12,000 games. That can take a few days,
+# because search-based players may use up to 5 s per move. The run is resumable: stop it
+# with Ctrl-C and run the same command again to continue. Check the result first with
+# configs/llm-niwot-preview.yaml.
+
+name: llm-niwot-v1
+tracks: [main]                 # D1: players must implement the rules (no legal_moves)
+time_per_move_ms: 5000         # D5
+openings: openings/v1.json     # D10: standard start + 8 balanced openings, both colours
+concurrency: 4                 # one game per full-speed physical core on this machine (DESIGN.md D22)
+launcher: docker               # D3/D14: fresh locked-down container per player per game
+require_conformance: true      # players that fail the full conformance suite are recorded, not played
+anchor: random                 # rating scale: random = 0
+docker:
+  cpus: 1
+  memory: 512m
+
+players:
+  # Reference ladder: fixed strength points that make ratings comparable across runs.
+  - baseline: random
+  - baseline: greedy
+  - baseline: positional
+  - baseline: minimax2
+  - baseline: minimax4
+  - path: players/reference
+    name: reference
+    group: human
+
+  # Every archived player: results/2026-12-22-ollama-22models/players/<model-slug>/gen-<n>/player.py.
+  # Named <model-slug>/gen-<n> and grouped by model for the best/median table (D6).
+  # Generations that produced no player.py are skipped.
+  - glob: results/2026-12-22-ollama-22models/players/*/gen-*
+    group_from: parent

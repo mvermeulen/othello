@@ -1,0 +1,102 @@
+{
+  "model": "glm-4.7-flash:latest-ctx198k",
+  "slug": "glm-47-flash-30b",
+  "generation": 1,
+  "model_digest": "dc3eb38124e7f985e7b27fd05fbe9a166cc2f753d7a663b5561615d0f9600cb8",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798014448.9990737,
+  "model_load_s": 9.5,
+  "status": "passed",
+  "finished_at": 1798015430.7120585,
+  "wall_s": 972.0,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 4,
+  "selftests": [
+    {
+      "t": 644.9,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-01.py"
+    },
+    {
+      "t": 660.4,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 845.3,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 891.6,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-04.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 10229,
+      "output": 6844,
+      "reasoning": 0
+    },
+    "steps": 8,
+    "tool_calls": 8
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 971.5,
+      "steps": 8,
+      "tools": {
+        "read": 2,
+        "write": 1,
+        "shell": 4,
+        "edit": 1
+      },
+      "tool_errors": 0,
+      "tokens": {
+        "input": 10229,
+        "output": 6844,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "Your Othello player is complete and ready! Here's what I implemented:\n\n## Summary\n\n**Player:** `smart-othello-player` by `glm-4.7-flash:latest-ctx198k`\n\n### Key Features:\n\n1. **Legal Move Generation** - Correctly implements Othello rules to find all legal moves for a player\n\n2. **Disc Flipping** - Properly flips opponent discs in all 8 directions according to Othello rules\n\n3. **Strong Evaluation Function** considers:\n   - **Corners** (a1, h1, a8, h8) - extremely valuable, never flipped\n   - **Dangerous squares** (b2, g2, etc.) - heavily penalized as they give corners to opponent\n   - **Mobility** - number of legal moves available (weighted higher in mid-game)\n   - **Disc advantage** - balanced throughout all game phases\n\n4. **Performance**: \n   - Median latency: **1ms**, p95: **2ms**, max: **2ms**\n   - Well under the 5 second time limit\n\n5. **Testing Results**:\n   - \u2705 All conformance tests pass\n   - \u2705 Edge cases handled (traps, endgame, passes)\n   - \u2705 4 complete games vs random: **4 wins**\n   - **RESULT: PASS**\n\nThe player uses only Python's standard library and is optimized for both correctness and strength. It's ready for the tournament!",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "ea5943a3111608f6b9066d4c87476041307942bd24ee20c3d5815841b12db894",
+  "fallback": null,
+  "player_sha256": "ea5943a3111608f6b9066d4c87476041307942bd24ee20c3d5815841b12db894",
+  "player_lines": 253
+}

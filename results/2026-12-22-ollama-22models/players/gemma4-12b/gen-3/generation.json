@@ -1,0 +1,124 @@
+{
+  "model": "gemma4:12b-ctx256k",
+  "slug": "gemma4-12b",
+  "generation": 3,
+  "model_digest": "8064c9e7799ba4ccd6b93459df912ae69ef3250f8dd531933d48aa91b9e40b7c",
+  "environment": {
+    "host": "local",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "opencode": "opencode v2.6.7",
+    "ollama": "0.40.21",
+    "git_commit": "a0c63f1d1c53daf8e8bac0f4620213d61aae4b19"
+  },
+  "settings": {
+    "timeout_min": 60.0,
+    "feedback_turns": 3
+  },
+  "prompt_sha256": "ad99076fd03bfdd90bb768d7451c700202de5d9d4fc5cda2e822f8984bbd0e3b",
+  "spec_sha256": "e7241cd6db078b3f2a5fed7035c937c8c35092dc16c087f00c6ef6c5d8cd9eef",
+  "template_sha256": "f64a17aa6aa6dfd1236de20c2269b071d092eb4740da67a1ef41cb0d4f1c1419",
+  "started_at": 1798075864.139393,
+  "model_load_s": 0.0,
+  "status": "passed",
+  "finished_at": 1798076609.2186062,
+  "wall_s": 745.1,
+  "opencode_runs": 1,
+  "feedback_used": 0,
+  "selftest_calls": 8,
+  "selftests": [
+    {
+      "t": 92.0,
+      "full": false,
+      "passed": false
+    },
+    {
+      "t": 236.0,
+      "full": false,
+      "passed": true,
+      "snapshot": "selftest-02.py"
+    },
+    {
+      "t": 240.5,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-03.py"
+    },
+    {
+      "t": 350.2,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-04.py"
+    },
+    {
+      "t": 406.8,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-05.py"
+    },
+    {
+      "t": 523.7,
+      "full": true,
+      "passed": false
+    },
+    {
+      "t": 577.0,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-07.py"
+    },
+    {
+      "t": 686.3,
+      "full": true,
+      "passed": true,
+      "snapshot": "selftest-08.py"
+    }
+  ],
+  "totals": {
+    "tokens": {
+      "input": 18841,
+      "output": 6300,
+      "reasoning": 0
+    },
+    "steps": 17,
+    "tool_calls": 16
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "initial prompt",
+      "outcome": "exited",
+      "exit_code": 0,
+      "seconds": 713.3,
+      "steps": 17,
+      "tools": {
+        "read": 3,
+        "shell": 8,
+        "write": 1,
+        "edit": 4
+      },
+      "tool_errors": 0,
+      "tokens": {
+        "input": 18841,
+        "output": 6300,
+        "reasoning": 0
+      },
+      "retries": 0,
+      "errors": [],
+      "final_text": "The Othello player has been implemented in `player.py`. It features a minimax search with alpha-beta pruning (depth 5) and a position-based evaluation function that prioritizes corners and mobility.\n\nThe player passed all conformance tests, including full games against a random opponent.\n\n```bash\n# Conformance test results:\nConformance report for gemma-othello\n  [PASS] startup and /health\n  [PASS] /info\n  [PASS] positions [after-pass] (6/6 legal)\n  [PASS] positions [basic] (3/3 legal)\n  [PASS] positions [endgame] (10/10 legal)\n  [PASS] positions [midgame] (30/30 legal)\n  [PASS] positions [opening] (10/10 legal)\n  [PASS] positions [single] (11/11 legal)\n  [PASS] positions [trap] (7/7 legal)\n  [PASS] accepts legal_moves field (assisted track)\n  [PASS] ignores unknown request fields\n  [PASS] handles concurrent requests\n  [PASS] full game vs random as black (main track): result B, 52-12\n  [PASS] full game vs random as white (main track): result B, 44-20\n  [PASS] full game vs random as black (assisted track): result B, 50-13\n  [PASS] full game vs random as white (assisted track): result B, 38-26\n  latency (ms): median=62, p95=557, max=2500\nRESULT: PASS\n```",
+      "check": {
+        "passed": true,
+        "failed_checks": [],
+        "result_line": "RESULT: PASS"
+      }
+    }
+  ],
+  "final_check": {
+    "passed": true,
+    "failed_checks": [],
+    "result_line": "RESULT: PASS"
+  },
+  "final_player_sha256": "524100383988ef7fda681723aaeb3d94eef3cd1d9ffdd7a699793c0b27a6f41e",
+  "fallback": null,
+  "player_sha256": "524100383988ef7fda681723aaeb3d94eef3cd1d9ffdd7a699793c0b27a6f41e",
+  "player_lines": 236
+}

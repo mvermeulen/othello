@@ -269,6 +269,49 @@ def test_conformance_gate_runs_in_parallel_and_keeps_order(tmp_path, monkeypatch
     assert lines.index("conformance: fast PASS") < lines.index("conformance: slow PASS")
 
 
+def test_resume_keeps_stored_conformance_verdict(tmp_path, monkeypatch):
+    import gamemaster.tournament as tournament
+
+    pdir = tmp_path / "p"
+    shutil.copytree(ROOT / "players" / "reference", pdir)
+    body = f"""
+        name: gate-resume
+        launcher: subprocess
+        players:
+          - baseline: random
+          - path: {pdir}
+            name: edge
+    """
+    verdict = {"ok": True, "calls": 0}
+
+    class Report:
+        checks, info = [], {}
+
+        def __init__(self, ok):
+            self.passed = ok
+
+        def to_dict(self):
+            return {"passed": self.passed}
+
+    async def fake_conformance(player, time_per_move_ms):
+        verdict["calls"] += 1
+        return Report(verdict["ok"])
+
+    monkeypatch.setattr(tournament, "run_conformance", fake_conformance)
+    storage = Storage(tmp_path / "data")
+    gate = lambda: [e.name for e in asyncio.run(tournament.gate_players(
+        load_config(write_config(tmp_path, body)), storage, lambda m: None))]
+    assert gate() == ["random", "edge"]
+    # A flaky second check would now fail, but the stored verdict for the same code stands.
+    verdict["ok"] = False
+    assert gate() == ["random", "edge"]
+    assert verdict["calls"] == 1
+    # Changed code is checked again.
+    (pdir / "player.py").write_text((pdir / "player.py").read_text() + "\n# changed\n")
+    assert gate() == ["random"]
+    assert verdict["calls"] == 2
+
+
 @pytest.mark.skipif(not docker_available(), reason="docker not installed")
 def test_docker_tournament(tmp_path):
     cfg = load_config(write_config(tmp_path, f"""

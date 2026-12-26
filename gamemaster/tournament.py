@@ -311,6 +311,18 @@ async def _play_one(game: ScheduledGame, config: TournamentConfig,
                 pass
 
 
+class _StoredReport:
+    """A conformance verdict already stored for this tournament (see gate_players)."""
+
+    def __init__(self, row: dict[str, Any]):
+        self.passed = bool(row["eligible"])
+        self.info = row.get("info")
+        self._data = row["conformance"]
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._data
+
+
 async def gate_players(config: TournamentConfig, storage: Storage, progress: Progress,
                        pool: cpus.CorePool | None = None) -> list[PlayerEntry]:
     """Run the conformance suite for every non-baseline player.
@@ -318,12 +330,21 @@ async def gate_players(config: TournamentConfig, storage: Storage, progress: Pro
     Players are checked in parallel, up to ``config.concurrency`` at once (each on its own
     pinned core when there is a pool), so slow searchers don't hold up the rest. Results are
     stored and returned in config order.
+
+    On a resume, a player already gated in this tournament with the same code (sha256) keeps
+    its stored verdict: a player near the time limit can pass one run and fail the next, and
+    re-gating would quietly change the field part-way through. New or changed players are checked.
     """
     sem = asyncio.Semaphore(max(1, config.concurrency))
+    stored = {p["name"]: p for p in storage.players(config.id)}
 
     async def check(entry: PlayerEntry):
         if entry.kind == "baseline" or not config.require_conformance:
             return None, True
+        prev = stored.get(entry.name)
+        if prev and prev.get("conformance") is not None and prev.get("sha256") == entry.sha256:
+            progress(f"conformance: {entry.name} {'PASS' if prev['eligible'] else 'FAIL'} (stored)")
+            return _StoredReport(prev), prev["eligible"]
         async with sem:
             progress(f"conformance: {entry.name} ...")
             core = await pool.acquire() if pool else None
